@@ -1,88 +1,80 @@
-<!DOCTYPE html>
-<!-- CPMG Website v1.7 (Nov 16, 2026, 3:01 PM Eastern), LIVE at /site/. v1.7: CC-163 (audit 3): the Contact line says "Call or text me anytime" (Randy's Nov 10 rule), same as the email and the short form. Earlier: v1.6 (Nov 16, 2026, 5:49 AM Eastern). LIVE copy of the test website v1.6, made Nov 16, 2026, 5:58 AM ET for the go-live bundle v1.0 (it goes live only with Randy's go-live OK). Same page; only the TEST version tags are dropped. REVISION LOG
-  v1.6 (Nov 16, 2026, 5:49 AM) CC-157: hours line now says order by 5 p.m. Eastern (3 p.m. Mountain) for a same-day proof; later orders are ready the next day (hours noon to 10 p.m. Eastern). Test copy only.
-  v1.5 (Nov 16, 2026, 3:25 AM) Go-live prep (audit v2.0 M8, CC-147, CC-150): the ORDER button is now /order/ (the live picker), so the live copy at /site/ needs no link change. On this test copy a small script points it at the test picker beside it (pick/ next to site/), as before; the script changes nothing on the live site. The Showcase sample pictures now load from /portfolio/img/ (the same pictures; the old ../../portfolio/img/ only worked because a browser stops at the top folder). Words and look unchanged.
-  v1.4 (Nov 16, 2026, 2:45 AM) CC-152: ORDER button line "Short form · Your first one is free" is now "Short form · Your first picture is free" (the short form now asks Phone, TV or Both). Same look.
-  v1.3 (Nov 16, 2026, 2:25 AM) CC-152: Randy approved $25 for one picture, $40 for a phone + TV pair, first picture free ($25 off). Price tiles: FREE Your first picture; $25 One picture, phone or TV (was "Each picture, phone + TV"); $40 Phone + TV pair (new tile); $99 5 pictures a month; $10 1-hour rush proof. Five tiles: FREE has its own row on phones, all 5 in one row on wide screens. Meta description no longer says $25 covers both sizes. How it works step 3 drops "phone and big-screen TV sizes included" (it said both sizes come with every order). Same look otherwise.
-  v1.2 (Nov 15, 2026, 11:58 PM) Price words match the approved email (Style A): "Your first picture", "Each picture, phone + TV", "5 pictures a month"; step 3 back to "phone and big-screen TV sizes included".
-  v1.1 (Nov 15, 2026, 11:56 PM) CC-147 test copy: hours, price, order button, pictures. Hours line now "Order by 12:30 p.m. Eastern (10:30 a.m. Mountain) for a same-day proof..."; prices say $25 per order (phone + TV picture), first one free; ORDER button points to test picker ../pick/ (live link at go-live stays /order/ once the picker is promoted there); pizza and steakhouse gold-frame pictures replaced with new holiday sample pictures; flagged -6 TV pictures hidden.
-  v1.0 (Nov 14, 2026, 1:45 PM): original live page. -->
-<!-- CPMG Website v1.0 (Nov 14, 2026, 1:45 PM): one-page site, order + call on top, prices, sample cards on the page (no scroll box), how it works, contact. Replaces the Google Sites layout. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClearPoint Media Group | Fast graphics for local businesses</title>
-<meta name="description" content="Fast, accurate graphics for local businesses. $25 a picture, $40 for a phone + TV pair, your first picture is free. Proof in about 5 hours.">
-<link rel="icon" href="/assets/cpmg-icon.svg" type="image/svg+xml">
+<!doctype html>
+<!-- CPMG FileCabinet CS service page v1.1 (Nov 30, 2026, 10:04 AM ET) - CC-507 (v1.1: added Common questions and Other help): one page for small CPA firms: who Randy Turner is, how the move works, the free test move, and the 6 questions. Text taken from the FileCabinet CS email. The questions button goes to the answers page (Apps Script CPMG_FCCS_FormAnswers). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving off FileCabinet CS · Randy Turner</title>
+<meta name="description" content="Help for small CPA firms moving client files out of FileCabinet CS before Thomson Reuters ends support after December 31, 2027. Copy, never move. Every document counted and proved.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7efdc;color:#2b2214;font:19px/1.4 system-ui,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:auto;padding:0 14px}
-header{background:#1e4d33;color:#fbf3e0;text-align:center;padding:18px 14px 20px}
-header img{width:84px;height:84px;border-radius:50%;display:block;margin:0 auto 8px}
-header h1{margin:0;font-size:28px}header p{margin:6px 0 0;font-size:19px;color:#dfe9d8}
-.btns{display:grid;gap:12px;margin:16px 0 6px}
-.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(#2e8b3e,#1f6a2e);border-radius:16px;padding:14px 10px;border-bottom:5px solid #164d21}
-.btn b{display:block;font-size:26px;letter-spacing:.5px}.btn span{font-size:17px}
-.call{background:linear-gradient(#2f5a3f,#234531);border-bottom-color:#18301f}
-h2{color:#1e4d33;font-size:26px;margin:26px 0 8px}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:10px}.price .p1{grid-column:1/-1}
-.p{background:#fffaf0;border:3px solid #d9c9a6;border-radius:14px;padding:10px;text-align:center}
-.p b{display:block;font-size:26px;color:#1e4d33}.p span{font-size:16px}
-.note{font-size:17px;color:#5a4a30;margin:8px 0 0}
-#grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fffaf0;border:3px solid #d9c9a6;border-radius:16px;padding:7px;text-align:center;cursor:pointer;font:inherit;color:inherit}
-.card.on{border-color:#1e4d33}
-.card img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:12px;display:block;max-height:300px}
-.card b{display:block;font-size:19px;margin-top:6px}.card span{display:block;color:#1e4d33;font-weight:700;font-size:15px}
-.panel{grid-column:1/-1;background:#1e4d33;border-radius:16px;padding:12px;color:#fbf3e0}
-.panel h3{margin:0 0 8px;font-size:22px}
-.row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.row img{height:420px;width:auto;border-radius:14px;scroll-snap-align:start;flex:none;background:#000}
-.row img.tv{height:236px;align-self:center}
-.close{display:block;width:100%;margin-top:8px;min-height:50px;border:0;border-radius:12px;background:#fbf3e0;color:#1e4d33;font:800 18px system-ui;cursor:pointer}
-ol{padding-left:26px;margin:0}ol li{margin:6px 0}
-.contact a{color:#1e4d33;font-weight:700}
-.social{display:flex;gap:14px;justify-content:center;margin:14px 0}
-.social a{display:inline-block;padding:12px 20px;border-radius:30px;color:#fff;text-decoration:none;font-weight:700}
-footer{text-align:center;color:#6a5a40;font-size:15px;padding:20px 10px 30px}
-@media(min-width:760px){.btns{grid-template-columns:1fr 1fr}.price{grid-template-columns:repeat(5,1fr)}.price .p1{grid-column:auto}#grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:480px){.row img{height:360px}.row img.tv{height:190px}}
-</style></head><body>
-<header><img src="logo.jpg" alt="ClearPoint Media Group logo"><h1>ClearPoint Media Group</h1><p>Fast, accurate graphics for local businesses.<br>Specials, events, open houses, hours, hiring.</p></header>
-<div class="wrap">
-<div class="btns">
-<a class="btn" id="orderBtn" href="/order/"><b>ORDER A GRAPHIC &#9654;</b><span>Short form &middot; Your first picture is free</span></a>
-<a class="btn call" href="tel:+18433219518"><b>CALL OR TEXT &#9654;</b><span>(843) 321-9518</span></a>
-</div>
-<h2>Prices</h2>
-<div class="price">
-<div class="p p1"><b>FREE</b><span>Your first picture</span></div>
-<div class="p"><b>$25</b><span>One picture, phone or TV</span></div>
-<div class="p"><b>$40</b><span>Phone + TV pair</span></div>
-<div class="p"><b>$99</b><span>5 pictures a month</span></div>
-<div class="p"><b>$10</b><span>1-hour rush proof</span></div>
-</div>
-<p class="note">You see a proof first. Pay only after you approve it, through a secure Square link. No contracts.</p>
-<h2>Samples by business type</h2>
-<p class="note" style="margin:0 0 10px">Tap a business type. Slide sideways to see all its samples.</p>
-<div id="grid"></div>
-<h2>How it works</h2>
-<ol><li>Fill out the short form, or call or text us your info.</li><li>We send your proof, most within 5 hours.</li><li>Approve it, pay, and it's yours.</li></ol>
-<p class="note">Order by 5 p.m. Eastern (3 p.m. Mountain) for a same-day proof. Later orders are ready the next day. Open 7 days, closed Thanksgiving Day.</p>
-<h2>Contact</h2>
-<p class="contact">Call or text me anytime: <a href="tel:+18433219518">(843) 321-9518</a><br>Email: <a href="mailto:randy.turner@cpmgdata.com">randy.turner@cpmgdata.com</a></p>
-<div class="social"><a style="background:#1877f2" href="https://www.facebook.com/profile.php?id=61595065748576">Facebook</a><a style="background:#d6246e" href="https://www.instagram.com/clearpointmediagroup/">Instagram</a></div>
-</div>
-<footer>&copy; 2026 ClearPoint Media Group &middot; Myrtle Beach, SC<br>Website v1.7 &middot; Nov 16, 2026, 3:01 PM Eastern</footer>
-<script>
-(function(){var a=document.getElementById('orderBtn'),p=location.pathname,i=p.lastIndexOf('/site/');if(a&&i>0)a.href=p.slice(0,i+1)+'pick/';})();   // v1.5: on the live /site/ ORDER stays /order/; a copy in a sub-folder (the test copy) opens that folder's own picker
-var D=[{"name": "Real Estate", "imgs": ["img/real-estate-1.jpg", "img/real-estate-2.jpg", "img/real-estate-3.jpg", "img/real-estate-4.jpg", "img/real-estate-5.jpg", "img/real-estate-6.jpg", "img/real-estate-7.jpg", "img/real-estate-8.jpg", "img/real-estate-9.jpg", "img/real-estate-10.jpg"]}, {"name": "Barbecue", "imgs": ["img/barbecue-1.jpg", "img/barbecue-2.jpg", "img/barbecue-3.jpg", "img/barbecue-4.jpg", "img/barbecue-5.jpg"]}, {"name": "Chinese", "imgs": ["img/chinese-1.jpg", "img/chinese-2.jpg", "img/chinese-3.jpg", "img/chinese-4.jpg", "img/chinese-5.jpg"]}, {"name": "Cocktail bar", "imgs": ["img/cocktail-bar-1.jpg", "img/cocktail-bar-2.jpg", "img/cocktail-bar-3.jpg", "img/cocktail-bar-4.jpg", "img/cocktail-bar-5.jpg"]}, {"name": "Diner", "imgs": ["img/diner-1.jpg", "img/diner-2.jpg", "img/diner-3.jpg", "img/diner-4.jpg", "img/diner-5.jpg"]}, {"name": "Dive bar", "imgs": ["img/dive-bar-1.jpg", "img/dive-bar-2.jpg", "img/dive-bar-3.jpg", "img/dive-bar-4.jpg", "img/dive-bar-5.jpg"]}, {"name": "Hotel and lodge", "imgs": ["img/hotel-and-lodge-1.jpg", "img/hotel-and-lodge-2.jpg", "img/hotel-and-lodge-3.jpg", "img/hotel-and-lodge-4.jpg", "img/hotel-and-lodge-5.jpg"]}, {"name": "Italian", "imgs": ["img/italian-1.jpg", "img/italian-2.jpg", "img/italian-3.jpg", "img/italian-4.jpg", "img/italian-5.jpg", "img/italian-6.jpg"]}, {"name": "Mexican", "imgs": ["img/mexican-1.jpg", "img/mexican-2.jpg", "img/mexican-3.jpg", "img/mexican-4.jpg", "img/mexican-5.jpg"]}, {"name": "Pizza", "imgs": ["NEW/pizza-1.jpg", "NEW/pizza-2.jpg", "NEW/pizza-3.jpg", "NEW/pizza-4.jpg"]}, {"name": "Seafood", "imgs": ["img/seafood-1.jpg", "img/seafood-2.jpg", "img/seafood-3.jpg", "img/seafood-4.jpg", "img/seafood-5.jpg"]}, {"name": "Sports bar", "imgs": ["img/sports-bar-1.jpg", "img/sports-bar-2.jpg", "img/sports-bar-3.jpg", "img/sports-bar-4.jpg", "img/sports-bar-5.jpg"]}, {"name": "Steakhouse", "imgs": ["NEW/steakhouse-1.jpg", "NEW/steakhouse-2.jpg", "NEW/steakhouse-3.jpg", "NEW/steakhouse-4.jpg"]}, {"name": "Tiki bar", "imgs": ["img/tiki-bar-1.jpg", "img/tiki-bar-2.jpg", "img/tiki-bar-3.jpg", "img/tiki-bar-4.jpg", "img/tiki-bar-5.jpg"]}, {"name": "Upscale restaurant", "imgs": ["img/upscale-restaurant-1.jpg", "img/upscale-restaurant-2.jpg", "img/upscale-restaurant-3.jpg", "img/upscale-restaurant-4.jpg", "img/upscale-restaurant-5.jpg"]}, {"name": "Wine bar", "imgs": ["img/wine-bar-1.jpg", "img/wine-bar-2.jpg", "img/wine-bar-3.jpg", "img/wine-bar-4.jpg", "img/wine-bar-5.jpg"]}];
-function U(p){return p.indexOf('NEW/')==0?'img/'+p.slice(4):'/portfolio/img/'+p.split('/').pop()}
-var grid=document.getElementById('grid'),cols=function(){return window.innerWidth>=760?4:2};
-D.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='card';
-b.innerHTML='<img loading="lazy" src="'+U(t.imgs[0])+'" alt="'+t.name+' sample"><b>'+t.name+'</b><span>Tap to see samples</span>';
-b.onclick=function(){open_(i,b)};grid.appendChild(b)});
-function close_(){var p=document.querySelector('.panel');if(p)p.remove();[].forEach.call(document.querySelectorAll('.card.on'),function(c){c.classList.remove('on')})}
-function open_(i,b){var same=b.classList.contains('on');close_();if(same)return;b.classList.add('on');
-var t=D[i],c=cols(),end=Math.min(D.length-1,Math.floor(i/c)*c+c-1),p=document.createElement('div');p.className='panel';
-p.innerHTML='<h3>'+t.name+' samples</h3><div class="row">'+t.imgs.map(function(s,k){return '<img loading="lazy" class="'+(/-6\.jpg$/.test(s)&&t.name!='Real Estate'?'tv':'')+'" src="'+U(s)+'" alt="'+t.name+' sample '+(k+1)+'">'}).join('')+'</div><button class="close" type="button">Close</button>';
-p.querySelector('.close').onclick=function(){close_();b.scrollIntoView({block:'center'})};var cards=grid.querySelectorAll('.card');cards[end].after(p);p.scrollIntoView({behavior:'smooth',block:'nearest'})}
-</script></body></html>
+:root{--navy:#0b1626;--green:#1f6a3c;--light:#c9f5d6;--ink:#1d2b22;--soft:#eef6f0;--mut:#5f7266}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header{background:var(--navy);color:var(--light);padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:22px;color:#fff}header span{font-size:16px}
+header a{color:var(--light);text-decoration:none;font-weight:bold}
+h1{font-size:34px;line-height:1.2;margin:34px 0 12px;color:var(--navy)}
+h2{font-size:25px;margin:34px 0 10px;color:var(--green)}
+p{margin:0 0 14px}
+.lead{font-size:20px}
+.cta{display:inline-block;background:var(--green);color:#fff;font-size:19px;font-weight:bold;text-decoration:none;padding:14px 28px;border-radius:8px;box-shadow:0 4px 0 #14472a}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #14472a}
+.note{color:var(--mut);font-size:15px;margin-top:10px}
+ol{padding-left:24px;margin:0 0 14px}li{margin:0 0 10px}
+.box{background:var(--soft);border-left:5px solid var(--green);padding:14px 18px;border-radius:6px;margin:0 0 14px}
+img{max-width:100%;height:auto;border-radius:8px;display:block;margin:6px 0 14px}
+footer{background:var(--navy);color:var(--light);margin-top:44px;padding:22px 0;font-size:16px}
+footer a{color:var(--light)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Randy Turner</b><span>Call or text <a href="tel:+18433219518">(843) 321-9518</a></span></div></header>
+<main class="wrap">
+<h1>Is your firm still keeping client files in FileCabinet CS?</h1>
+<p class="lead">Thomson Reuters is ending support for FileCabinet CS after December 31, 2027. After that date there are no more updates or support, including security updates and operating system updates.</p>
+<p>Once a firm's license expires, you can't download or get a new one. And firms on Virtual Office lose access when the application automatically updates to the next version.</p>
+<p><a class="cta" href="https://script.google.com/macros/s/AKfycbxAGCMjx6z6Q1UPm5DVxRHCisfXE1mIPXMe9gLAUwLhj-hTQqoXqXrTUuC_jV6Mxw9z/exec" target="_blank" rel="noopener">Answer 6 quick questions (2 min)</a></p>
+<p class="note">They give me what I need to make a free 20-minute call efficient and respectful of your time. No commitment.</p>
+
+<h2>Who I am</h2>
+<p>I'm Randy Turner. I've spent 25+ years moving business data safely, as a deployment engineer and consultant with Avanade and Accenture on Microsoft systems, and for companies like Siemens Energy &amp; Automation, AT&amp;T Mobility and Anadarko Petroleum.</p>
+<p>I've also worked on HIPAA-secure email systems for medical clients, so I know what it takes to protect private records. On every job, nothing changes without written approval, and every step is logged, the way an audit would expect.</p>
+<p>I'm starting a service to help small CPA firms get their client files out of FileCabinet CS before that date.</p>
+
+<h2>How every move works</h2>
+<ol>
+<li><b>Inventory first:</b> I scan your FileCabinet CS data and record every file, folder and byte.</li>
+<li><b>A written map:</b> you see exactly what moves and where it lands. Nothing starts until you approve it.</li>
+<li><b>Copy, never move:</b> your originals stay exactly where they are.</li>
+<li><b>After hours:</b> all the work runs after hours or during your downtime, a few hours each night, picking up where it left off, so your office is never slowed down.</li>
+<li><b>Count and prove:</b> every document is counted in FileCabinet CS and again at the new location, drawer by drawer, and you get a report showing the counts match exactly.</li>
+</ol>
+<img src="../fccs/email/fccs_before_after.jpg" alt="Before and after: FileCabinet CS files copied to OneDrive and every file verified" width="720">
+
+<h2>Common questions</h2>
+<div class="box"><p style="margin:0 0 10px"><b>Do my files stay where they are?</b><br>Yes. I copy, I never move. Your original files are not touched.</p>
+<p style="margin:0 0 10px"><b>How do I know nothing was missed?</b><br>You get a written report that lists every file and shows the counts match.</p>
+<p style="margin:0 0 10px"><b>Can my staff keep working?</b><br>I will plan the timing with you so your busy days are not interrupted.</p>
+<p style="margin:0"><b>What does it cost?</b><br>It depends on how many files you have. After the 6 questions I give you a price in writing before anything starts.</p></div>
+
+<h2>Other help for small firms</h2>
+<p>The same careful checking works for other office tasks:</p>
+<ul>
+<li><b>Check your data:</b> compare the old system to the new one, file by file, with a report.</li>
+<li><b>File cleanup:</b> fix file names, remove duplicates and sort into folders.</li>
+<li><b>Email and mailbox moves.</b></li>
+<li><b>Simple forms and reports</b> that send the results to your inbox.</li>
+<li><b>Backup and records checks</b> so client files are safe and easy to find.</li>
+<li><b>A written record of every change</b>, for your own files or an audit.</li>
+</ul>
+
+<h2>Try it first</h2>
+<div class="box"><p style="margin:0">I'll do a free test move of one small folder you pick, one that isn't critical, so you can check the result before deciding anything.</p></div>
+<p><a class="cta" href="https://script.google.com/macros/s/AKfycbxAGCMjx6z6Q1UPm5DVxRHCisfXE1mIPXMe9gLAUwLhj-hTQqoXqXrTUuC_jV6Mxw9z/exec" target="_blank" rel="noopener">Answer 6 quick questions (2 min)</a></p>
+<p>Prefer to talk? Call or text me at <a href="tel:+18433219518">(843) 321-9518</a>. No commitment.</p>
+</main>
+<footer><div class="wrap">Randy Turner · <a href="tel:+18433219518">(843) 321-9518</a> · <a href="mailto:randy.turner@cpmgdata.com">randy.turner@cpmgdata.com</a><br>915 Brentmoor Dr #1223, Myrtle Beach, SC 29579</div></footer>
+</body>
+</html>
