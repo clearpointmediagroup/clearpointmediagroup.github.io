@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- CPMG FileCabinet CS questions page v1.0 (Nov 30, 2026, 4:50 AM ET) - CC-502: the FileCabinet CS Quick Questions Google Form, full screen, under a CPMG header. Answers go to the Google Form (CPMGDATA account) exactly as before. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileCabinet CS Quick Questions · Randy Turner</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0b1626;--green:#1f7a43;--light:#c9f5d6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f2f7f3;font-family:Arial,Helvetica,sans-serif}
+body{display:flex;flex-direction:column}
+header{background:var(--navy);color:var(--light);padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:20px;color:#fff}
+header span{font-size:15px}
+header a{color:var(--light)}
+header .sp{flex:1}
+#full{font:inherit;font-size:15px;font-weight:bold;background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+iframe{flex:1;width:100%;border:0;background:#f2f7f3}
+</style>
+</head>
+<body>
+<header>
+  <b>FileCabinet CS Quick Questions</b>
+  <span>6 questions, about 2 minutes. Tap <b>Submit</b> at the bottom when you're done.</span>
+  <span class="sp"></span>
+  <span>Randy Turner · <a href="tel:+18433219518">(843) 321-9518</a></span>
+  <button id="full" type="button">Full screen</button>
+</header>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLScD9mcW1R5tHbh2U42FFCbPiEfjo7yeuCSxU1kKXAJTXN27PQ/viewform?embedded=true" title="FileCabinet CS Quick Questions form">Loading…</iframe>
+<script>
+(function(){var b=document.getElementById('full');
+  if(!document.documentElement.requestFullscreen){b.style.display='none';return;}
+  b.onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});};
+  document.addEventListener('fullscreenchange',function(){b.textContent=document.fullscreenElement?'Exit full screen':'Full screen';});})();
+</script>
+</body>
+</html>
