@@ -23,19 +23,62 @@ a{color:var(--head)}.btn{display:inline-block;background:#8fc65a;color:#10200f;f
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.plans b{display:block;font-size:36px;color:var(--head)}.plans small{font-size:16px}.gold{color:var(--gold);font-weight:800}
 details{border-top:1px solid rgba(76,175,80,.35);padding:4px 0}summary{cursor:pointer;font-weight:600;color:var(--head);padding:10px 0;min-height:44px}details p{margin:.2em 0 .8em}
 .nav{padding-top:14px}.nav .btn{margin-right:0}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.tour h2{margin-bottom:0}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -6px 0;outline:none}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:10px 6px 4px;text-align:center}.slide h3{font-size:30px;line-height:1.15;color:var(--head);margin:.5em 0 .3em}.slide p{font-size:21px;margin:.2em auto;max-width:520px}
+.ring{width:92px;height:92px;line-height:86px;margin:6px auto 12px;border-radius:50%;border:3px solid var(--line);color:var(--gold);font-size:44px;font-weight:800;box-shadow:0 0 26px rgba(76,175,80,.6),inset 0 0 18px rgba(76,175,80,.3)}
+.who{display:inline-block;font:700 13px 'Courier New',monospace;letter-spacing:2px;border-radius:8px;padding:5px 12px}.who.you{background:var(--gold);color:#1b1400}.who.we{background:var(--line);color:#0a1730}
+.tourbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.tourbar .btn{margin:0;white-space:nowrap;width:auto;font:800 17px Poppins,Arial,sans-serif;cursor:pointer;display:inline-block;padding:12px 16px}.tourbar .btn:disabled{opacity:.35}
+.dots{display:flex;gap:7px}.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}.dots button.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold)}
+.pic{cursor:zoom-in}.zoom{position:fixed;inset:0;z-index:50;background:rgba(3,8,18,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}.zoom img{max-width:100%;max-height:86vh;border-radius:12px;border:2px solid var(--line)}.zoom button{margin-top:12px}
 .stick{display:none}
 @media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:22px}.kick{font-size:12px;letter-spacing:2.5px}.wideonly{display:none}.btn{display:block;text-align:center;margin:10px 0}
 .stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}body{padding-bottom:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="nav"><a href="../">← All services</a></div><div class="kick">HOW WE WORK</div><h1>You see every step. You stay in charge.</h1><p>Here is what happens from your first email to the finished fix.</p>
-<picture><source media="(max-width:560px)" srcset="../img/CPMG_Process_HowItWorks_phone.jpg"><img class="pic " src="../img/CPMG_Process_HowItWorks.jpg" alt="How it works: the steps of a fix, from your email to the finished job."></picture><picture><img class="pic " src="../img/CPMG_Feature_RemoteFix.jpg" alt="RemoteFix"></picture><picture><img class="pic " src="../img/CPMG_Feature_ChangeLog.jpg" alt="ChangeLog"></picture>
-<div class="box"><h2>A fix, step by step</h2><ol><li>You email us what is broken. A screenshot helps.</li><li>We reply with a change card: what we will do, why, and how to undo it.</li><li><b>You approve it.</b> Nothing changes until you say yes.</li><li>We fix it by screen share, or inside a file or account you share with us.</li><li>You check it and sign off.</li><li>It stays in your change log.</li></ol></div>
-<div class="box"><h2>How we reach your system</h2><ul><li><b>By screen share, while you watch.</b> We use Google Meet screen share or Chrome Remote Desktop.</li><li><b>Or by sharing.</b> You share one Google Sheet or one mailbox setting with us.</li><li>We never need your passwords. You sign in yourself.</li><li>You can end the session at any time.</li></ul></div>
-<div class="box"><h2>The change log</h2><p>Every change gets a card, and you approve the card before we touch anything. The card says:</p><ul><li>What changed</li><li>Where it changed</li><li>Why we changed it</li><li>How it was tested</li><li>How to undo it</li></ul><a class="btn alt" href="../change-demo/">See the change log demo</a></div>
-<div class="box"><h2>What counts as one fix</h2><p>One clear problem, or one small build.</p><ul><li>Example: repair a broken formula</li><li>Example: add a form that fills a sheet</li><li>Example: set up one mailbox rule or script</li></ul><p>Bigger builds are split into several fixes. We tell you that before we start.</p></div>
+<div class="nav"><a href="../">← All services</a></div><div class="kick">HOW WE WORK</div><h1>You see every step. You stay in charge.</h1>
+<p>Letting someone into your systems is a big ask. So here is exactly what happens, what we can see, and where you say yes.</p>
+<picture><source media="(max-width:560px)" srcset="../img/CPMG_Process_HowItWorks_phone.jpg"><img class="pic " src="../img/CPMG_Process_HowItWorks.jpg" alt="How it works: you tell us, we fix it, we keep it working."></picture>
+<div class="box cta tour"><h2>Walk through a fix</h2><p class="small">Six steps. Tap Next, or swipe.</p>
+<div class="track" id="track"><section class="slide" aria-label="Step 1 of 6"><div class="ring">1</div><div class="who you">YOU · Email what is broken</div><h3>Something is broken.</h3><p>You do not need the right words. Email us one sentence and a screenshot.</p></section><section class="slide" aria-label="Step 2 of 6"><div class="ring">2</div><div class="who we">WE · Send you the plan</div><h3>What will they do to my stuff?</h3><p>We send a short plan, called a change card. It says what we will do, why, and how to undo it.</p></section><section class="slide" aria-label="Step 3 of 6"><div class="ring">3</div><div class="who you">YOU · Approve the plan</div><h3>Who decides?</h3><p>You do. Nothing changes until you say yes.</p></section><section class="slide" aria-label="Step 4 of 6"><div class="ring">4</div><div class="who we">WE · Build it and test it</div><h3>Is it safe?</h3><p>You sign in yourself. We work on your screen while you watch. We do not ask for your passwords. We test it before you see it.</p></section><section class="slide" aria-label="Step 5 of 6"><div class="ring">5</div><div class="who you">YOU · Check it</div><h3>Does it work?</h3><p>You try it. Tell us it is right, or tell us what to change.</p></section><section class="slide" aria-label="Step 6 of 6"><div class="ring">6</div><div class="who we">WE · Log it in your change log</div><h3>What if it breaks later?</h3><p>Every change is written down, with the steps to put things back.</p></section></div>
+<div class="tourbar"><button type="button" class="btn alt" id="tprev">← Back</button><div class="dots" id="tdots"></div><button type="button" class="btn" id="tnext">Next →</button></div>
+<noscript><ol><li><b>Email what is broken.</b> You do not need the right words. Email us one sentence and a screenshot.</li><li><b>Send you the plan.</b> We send a short plan, called a change card. It says what we will do, why, and how to undo it.</li><li><b>Approve the plan.</b> You do. Nothing changes until you say yes.</li><li><b>Build it and test it.</b> You sign in yourself. We work on your screen while you watch. We do not ask for your passwords. We test it before you see it.</li><li><b>Check it.</b> You try it. Tell us it is right, or tell us what to change.</li><li><b>Log it in your change log.</b> Every change is written down, with the steps to put things back.</li></ol></noscript></div>
+<script>
+(function(){var t=document.getElementById('track'),d=document.getElementById('tdots'),n=t.children.length,i=0;
+for(var k=0;k<n;k++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Go to step '+(k+1));b.dataset.k=k;d.appendChild(b);}
+function go(k){k=Math.max(0,Math.min(n-1,k));t.scrollTo({left:k*t.clientWidth,behavior:'smooth'});}
+function mark(){i=Math.round(t.scrollLeft/t.clientWidth);for(var k=0;k<n;k++)d.children[k].className=k===i?'on':'';document.getElementById('tprev').disabled=i===0;document.getElementById('tnext').textContent=i===n-1?'Start over':'Next →';}
+t.addEventListener('scroll',mark);d.addEventListener('click',function(e){if(e.target.dataset.k)go(+e.target.dataset.k);});
+document.getElementById('tprev').addEventListener('click',function(){go(i-1);});document.getElementById('tnext').addEventListener('click',function(){go(i===n-1?0:i+1);});
+t.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);});t.tabIndex=0;mark();})();
+</script>
+<div class="box"><h2>What to have ready</h2><ul>
+<li>A screenshot or photo of the problem</li>
+<li>The name of the sheet, form or mailbox</li>
+<li>One sentence on what it should do instead</li>
+</ul></div>
+<div class="box"><h2>How we reach your system</h2>
+<picture><img class="pic " src="../img/CPMG_Feature_RemoteFix.jpg" alt="We fix it while you watch"></picture>
+<ul>
+<li><b>By screen share.</b> You sign in. We work on your screen with Google Meet or Chrome Remote Desktop. You can watch.</li>
+<li><b>Or by sharing one file.</b> You share one Google Sheet with us, the same way you would share it with a co-worker.</li>
+<li><b>Email work</b> is done by screen share, while you are signed in.</li>
+</ul></div>
+<div class="box"><h2>What we can see</h2><ul>
+<li>Only the screen you share, or the file you share.</li>
+<li>We do not ask for your passwords.</li>
+<li>You can end a screen share at any time.</li>
+<li>You can stop sharing a file at any time.</li>
+</ul></div>
+<div class="box"><h2>The change log</h2>
+<picture><img class="pic " src="../img/CPMG_Feature_ChangeLog.jpg" alt="Every change is written down"></picture>
+<p>Every change gets a card. You approve the card before we touch anything. The card says:</p><ul><li>What will change</li><li>Where</li><li>Why</li><li>How it was tested</li><li>How to undo it</li></ul>
+<p>If a change does not work out, the card has the steps to put things back.</p>
+<a class="btn alt" href="../change-demo/">See the change log demo</a></div>
+<div class="box"><h2>What counts as one fix</h2><p>One clear problem, or one small build.</p><ul><li>Example: repair a broken formula</li><li>Example: add a form that fills a sheet</li><li>Example: set up one mailbox rule or script</li></ul>
+<p>Bigger builds are split into several fixes. We tell you how many before we start. If a job turns out bigger than we said, we stop and ask you first.</p>
+<a class="btn alt" href="../plans-faq/">See plans and questions</a></div>
 <div class="box"><h2>What we do not do</h2><ul><li>Hardware repair</li><li>Network wiring</li><li>Microsoft 365</li><li>Websites for hire</li></ul></div>
-<div class="box"><h2>Your data stays yours</h2><ul><li>What we build runs in your own Google account.</li><li>You own it.</li><li>It keeps working if we part ways.</li></ul></div>
-<div class="box"><h2>Start with a free first fix</h2><p>Tell us what is broken. We will tell you how we would fix it.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us</a><p>Email: randy.turner@cpmgdata.com</p></div>
-<a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
-<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.3 (Dec 8, 2026, 5:55 AM)</p></body></html>
+<div class="box"><h2>It stays yours</h2><ul><li>What we build runs in your own Google account.</li><li>You own it.</li><li>It stays in your account if we ever part ways.</li><li>The change log shows anyone you choose how it was built.</li></ul></div>
+<div class="box cta"><h2>Start with a free first fix</h2><p>Tell us what is broken. We will send you a plan. You decide.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us</a><p>Email: randy.turner@cpmgdata.com</p></div>
+<script>(function(){document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('img.pic');if(!im)return;var z=document.createElement('div');z.className='zoom';var big=document.createElement('img');big.src=im.currentSrc||im.src;big.alt=im.alt;var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='Close';z.appendChild(big);z.appendChild(b);z.addEventListener('click',function(){z.remove();});document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){z.remove();document.removeEventListener('keydown',k);}});document.body.appendChild(z);});})();</script><a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
+<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.4 (Dec 8, 2026, 6:02 AM)</p></body></html>
