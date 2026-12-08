@@ -514,7 +514,7 @@ function drawJob() {
     row('Phone on graphic', j.footerPhone) + row('Website', j.website) + row('Area', j.area) + row('Size', j.size) +
     row('Colors', j.colors) + row('Notes', j.notes) + row('Need by', j.needBy) + row('Came in', j.received) +
     row('Contact', j.contact + ' · ' + j.phone + ' · ' + j.email) + row('Proof sent', j.proofSent) + row('Delivered', j.delivered) + '</dl>' +
-    '<div class="acts"><a class="btn2" style="text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700" href="' + esc(j.folder) + '" target="_blank">Open order folder</a></div></div>';
+    '<div class="acts"><a class="btn2" style="text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer" href="#" onclick="var n=document.getElementById(\'folderNote\');n.style.display=\'block\';return false">Open order folder</a></div><p id="folderNote" style="display:none;margin:12px 0 0;opacity:.85">Demo note: in a real dashboard this opens that client\'s own folder in their Google Drive.</p></div>';
   if (j.reviewNotes) h += '<div class="card"><h2>History</h2><div class="notes" style="margin-top:8px">' + esc(j.reviewNotes) + '</div></div>';
   h += '<div class="card" id="acts">' + actionsFor(j) + '</div>';
   $('job').innerHTML = h;
