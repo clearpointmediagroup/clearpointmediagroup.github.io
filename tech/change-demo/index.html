@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Change Control Demo (fake data)</title>
-<meta name="claude:search" content="A demo change-control page for a small tech-support service. Two sample change cards show what is changing, where, why, the risk, who sees it, the test and the undo. Tap Approve or Reject and watch the card move from waiting to working to done. Dark green, big print. Also called a change log or approval board.">
+<meta name="claude:search" content="A demo change-control page for a small tech-support service. Two sample change cards show what is changing, where, why, the risk, who sees it, the test and the undo. Tap Approve or Reject and watch the card move from waiting to working to done. Navy blue with green borders, big print. Also called a change log or approval board.">
 <style>
-:root{--bg:#0f1711;--box:#16251b;--head:#b5e08f;--txt:#d9ead0;--mut:#93ad8a;--line:#2c4733}
+:root{--bg:#0a1730;--box:#112a50;--head:#b5e08f;--txt:#cfe8c4;--mut:#8fb585;--line:#4caf50}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:20px/1.45 'Atkinson Hyperlegible',Arial,sans-serif;padding:0 14px 40px}
 h1,h2{font-family:Bitter,Georgia,serif;color:var(--head);margin:.4em 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div style="background:#f2c46b;color:#1b1400;font:700 16px Arial;padding:8px;text-align:center;margin:0 -14px">DEMO: made-up changes for a made-up client. Nothing here is real. Version v1.0 (Dec 8, 2026)</div>
+<div style="background:#f2c46b;color:#1b1400;font:700 16px Arial;padding:8px;text-align:center;margin:0 -14px">DEMO: made-up changes for a made-up client. Nothing here is real. Version v1.1 (Dec 8, 2026)</div>
 <h1>Change Control (demo)</h1>
 <p style="color:var(--mut)">Every change to a client's system gets a card first. You tap Approve, then it is done and logged.</p>
 <style>
-.card{background:var(--box);border:1px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
+.card{background:var(--box);border:2px solid var(--line);border-radius:16px;padding:16px;margin:16px 0}
 .card h2{font-size:24px}.row{margin:.5em 0}.row b{color:var(--head);display:block;font-size:15px;letter-spacing:.05em;text-transform:uppercase}
-.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#2a3b20;color:var(--head);font-weight:700}
+.badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#163664;color:var(--head);font-weight:700}
 button{font:700 20px Arial;border:0;border-radius:14px;padding:14px 22px;margin:8px 8px 0 0;cursor:pointer}
 .ok{background:#8fc65a;color:#10200f}.no{background:#3a2a14;color:#f2c46b;border:2px solid #f2c46b}
-.bar{height:14px;background:#0b1a10;border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:#8fc65a;transition:width .5s}
+.bar{height:14px;background:#0a1730;border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:#8fc65a;transition:width .5s}
 </style>
 <div id="cards"></div>
 <script>

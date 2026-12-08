@@ -4,23 +4,51 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#0a1730;--box:#112a50;--head:#b5e08f;--txt:#cfe8c4;--mut:#8fb585;--line:#4caf50;--gold:#f2c46b}
-*{box-sizing:border-box}html{background:#060e1f}
-body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%)}
-h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;color:var(--head);margin:.2em 0 .4em}
-.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:22px}
-.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:2px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 0 26px rgba(76,175,80,.3)}
-.pic{display:block;width:100%;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
-ul{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
+*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%) #060e1f}
+body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif}
+body::before{content:"";display:block;height:3px;margin:0 -16px;background:linear-gradient(90deg,#4caf50,#f2c46b,#4caf50)}
+h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;line-height:1.25;color:var(--head);margin:.2em 0 .4em}
+.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:34px}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 8px var(--line);margin-right:10px}
+.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:1px solid rgba(76,175,80,.5);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.box.cta{border:2px solid var(--line);box-shadow:0 0 26px rgba(76,175,80,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
+ul,ol{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
 a{color:var(--head)}.btn{display:inline-block;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;box-shadow:0 0 22px rgba(143,198,90,.55);margin:6px 8px 6px 0}
 .btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}}
-.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%}.svc b{display:block;color:var(--head);font-size:22px}.svc span{font:600 13px 'Courier New',monospace;letter-spacing:3px;color:var(--gold)}
-.nav{padding-top:14px;font-weight:600}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.small{font-size:16px;color:var(--mut);margin:.2em 0}.mail{display:inline-block;padding:10px 0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%;display:grid;grid-template-columns:46px 1fr 18px;align-items:center;gap:12px;padding:14px 16px}
+.svc b{display:block;color:var(--head);font-size:21px;line-height:1.25}.svc span{font:700 15px 'Courier New',monospace;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:8px 0;text-align:center}.svc i{font-style:normal;color:var(--gold);font-size:28px}.svc small{font-size:16px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.plans b{display:block;font-size:36px;color:var(--head)}.plans small{font-size:16px}.gold{color:var(--gold);font-weight:800}
+details{border-top:1px solid rgba(76,175,80,.35);padding:4px 0}summary{cursor:pointer;font-weight:600;color:var(--head);padding:10px 0;min-height:44px}details p{margin:.2em 0 .8em}
+.nav{padding-top:14px}.nav .btn{margin-right:0}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.stick{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:22px}.kick{font-size:12px;letter-spacing:2.5px}.wideonly{display:none}.btn{display:block;text-align:center;margin:10px 0}
+.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}body{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="nav"><a href="../">← All services</a></div><div class="kick">SERVICE 04 · EMAIL AND DOMAIN</div><h1>Your name. Your email. Set up right.</h1><p>A business address on your own domain looks professional and lands in the inbox. We set it up on Google Workspace and fix it when it breaks.</p>
-<img class="pic" src="../img/CPMG_Service4_EmailDomain.jpg" alt="Business email and domain: Your name. Your email. Set up right.">
+<div class="nav"><a class="btn alt" href="../">← All services</a></div><div class="kick">SERVICE 04 · EMAIL AND DOMAIN</div><h1>Your name. Your email. Set up right.</h1><p>A business address on your own domain looks professional and is less likely to land in spam. We set it up on Google Workspace and fix it when it breaks.</p>
+<picture><source media="(max-width:560px)" srcset="../img/CPMG_Service4_EmailDomain_phone.jpg"><img class="pic " src="../img/CPMG_Service4_EmailDomain.jpg" alt="Business email and domain: Your name. Your email. Set up right."></picture>
 <div class="box"><h2>What you get</h2><ul><li>Your domain connected to Google Workspace</li><li>Mailboxes and aliases like info@ and orders@</li><li>Mail records (MX and SPF) set correctly</li><li>Email working on your phone and computer</li><li>Help when mail stops sending or arriving</li></ul></div>
+
 <div class="box"><h2>Good for</h2><ul><li>Businesses still using a free email address</li><li>New domains that were never finished</li><li>Mail that keeps going to spam</li></ul></div>
-<div class="box"><h2>Start with a free first fix</h2><p>Tell us what is broken. We will tell you how we would fix it.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email Randy</a><p>Email: randy.turner@cpmgdata.com</p></div>
-<div class="nav"><a href="../email-workflow/">Next: Email workflow →</a></div>
-<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.0 (Dec 8, 2026, 5:45 AM)</p></body></html>
+<div class="box"><h2>How it works, in detail</h2><ol>
+<li>You tell us your domain name and where you bought it.</li>
+<li>You sign up for Google Workspace, or we walk you through it. The account is in your name.</li>
+<li>We prove to Google that you own the domain. This is one record added at your domain company.</li>
+<li>We set the MX records. They tell the internet to deliver your mail to Google.</li>
+<li>We set the SPF record. It tells other mail systems that Google may send mail for your domain.</li>
+<li>We add your mailboxes and aliases, then send test emails in and out.</li>
+</ol></div>
+<div class="box"><h2>Questions</h2>
+<details><summary>Do I have to move my domain?</summary><p>No. Your domain stays where you bought it. We only change a few records there so your mail goes to Google.</p></details>
+<details><summary>Does Google charge for this?</summary><p>Yes. Google Workspace is a paid service from Google, billed for each mailbox. You pay Google directly. An alias like info@ does not need its own mailbox.</p></details>
+<details><summary>How long until the new email works?</summary><p>Record changes do not show up everywhere at once. They can take some hours to spread across the internet. We test before we tell you it is ready.</p></details>
+<details><summary>Will my mail stay out of spam?</summary><p>Correct MX and SPF records help other mail systems trust your mail. They are a must-have, but no one can promise the inbox. What you send and how often also matter.</p></details>
+</div>
+
+<div class="box cta"><h2>Start with a free first fix</h2><p>Tell us what is broken. We will tell you how we would fix it.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us</a><p class="small">Email: <a class="mail" href="mailto:randy.turner@cpmgdata.com">randy.turner@cpmgdata.com</a></p></div>
+<div class="nav"><a class="btn alt" href="../email-workflow/">Next: Email workflow →</a></div>
+<a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
+<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.1 (Dec 8, 2026, 5:32 AM)</p></body></html>

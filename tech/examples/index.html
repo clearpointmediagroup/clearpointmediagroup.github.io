@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examples - ClearPoint Media Group</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0a1730;--box:#112a50;--head:#b5e08f;--txt:#cfe8c4;--mut:#8fb585;--line:#4caf50;--gold:#f2c46b}
+*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%) #060e1f}
+body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif}
+body::before{content:"";display:block;height:3px;margin:0 -16px;background:linear-gradient(90deg,#4caf50,#f2c46b,#4caf50)}
+h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;line-height:1.25;color:var(--head);margin:.2em 0 .4em}
+.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:34px}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 8px var(--line);margin-right:10px}
+.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:1px solid rgba(76,175,80,.5);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.box.cta{border:2px solid var(--line);box-shadow:0 0 26px rgba(76,175,80,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
+ul,ol{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
+a{color:var(--head)}.btn{display:inline-block;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;box-shadow:0 0 22px rgba(143,198,90,.55);margin:6px 8px 6px 0}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
+.small{font-size:16px;color:var(--mut);margin:.2em 0}.mail{display:inline-block;padding:10px 0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%;display:grid;grid-template-columns:46px 1fr 18px;align-items:center;gap:12px;padding:14px 16px}
+.svc b{display:block;color:var(--head);font-size:21px;line-height:1.25}.svc span{font:700 15px 'Courier New',monospace;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:8px 0;text-align:center}.svc i{font-style:normal;color:var(--gold);font-size:28px}.svc small{font-size:16px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.plans b{display:block;font-size:36px;color:var(--head)}.plans small{font-size:16px}.gold{color:var(--gold);font-weight:800}
+details{border-top:1px solid rgba(76,175,80,.35);padding:4px 0}summary{cursor:pointer;font-weight:600;color:var(--head);padding:10px 0;min-height:44px}details p{margin:.2em 0 .8em}
+.nav{padding-top:14px}.nav .btn{margin-right:0}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.stick{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:22px}.kick{font-size:12px;letter-spacing:2.5px}.wideonly{display:none}.btn{display:block;text-align:center;margin:10px 0}
+.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}body{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.note{border:3px solid var(--gold);border-radius:18px;padding:16px 18px;margin:18px 0;background:rgba(242,196,107,.08);color:var(--gold);font-weight:600;font-size:20px}
+.ex .pic{margin-top:0}.ex .tag{font:600 13px 'Courier New',monospace;letter-spacing:3px;color:var(--gold)}
+.ex h3{font-size:19px;color:var(--head);margin:.9em 0 .15em}.ex p{margin:.15em 0}.ex .go{display:inline-block;margin-top:14px;font-weight:600}</style></head><body>
+<div class="nav"><a href="../">← All services</a></div><div class="kick">EXAMPLES · SIX KINDS OF JOBS</div><h1>What a fix can look like.</h1><p>Here is one example job for each of our six services. Each one is for a different kind of small business.</p>
+<div class="note">These are examples of the kind of work we do. They are not real clients.</div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service1_Spreadsheets_phone.jpg"><img class="pic " src="../img/CPMG_Service1_Spreadsheets.jpg" alt="Spreadsheet cleanup picture"></picture>
+<div class="tag">SERVICE 01 · SPREADSHEETS</div><h2>Example: Landscaper</h2>
+<h3>The problem</h3><p>The job list grew over the years into many tabs. The same client is spelled three ways, and some totals do not add up.</p>
+<h3>What we would build</h3><ul><li>One clean sheet with one row per job</li><li>Drop-down lists so each client and service is spelled the same way</li><li>A summary tab with totals by week and month</li></ul>
+<h3>What changes</h3><p>The owner can trust the job list and find any job fast.</p>
+<a class="go" href="../spreadsheets/">See spreadsheet cleanup →</a></div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service2_Forms_phone.jpg"><img class="pic " src="../img/CPMG_Service2_Forms.jpg" alt="Forms that fill your sheet picture"></picture>
+<div class="tag">SERVICE 02 · SMART FORMS</div><h2>Example: Plumber</h2>
+<h3>The problem</h3><p>Service calls come in by text, voicemail and sticky note. Some get lost before anyone writes them down.</p>
+<h3>What we would build</h3><ul><li>A phone-friendly form for service call requests</li><li>Every request saved as a new row in one sheet</li><li>An email to the owner when a new request arrives</li></ul>
+<h3>What changes</h3><p>Every service call request lands in the same place.</p>
+<a class="go" href="../forms/">See forms that fill your sheet →</a></div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service3_Dashboards_phone.jpg"><img class="pic " src="../img/CPMG_Service3_Dashboards.jpg" alt="Order and job dashboards picture"></picture>
+<div class="tag">SERVICE 03 · DASHBOARDS</div><h2>Example: Diner</h2>
+<h3>The problem</h3><p>Catering orders live on a paper pad by the register. Nobody can tell which ones are ready without asking the cook.</p>
+<h3>What we would build</h3><ul><li>A private page that opens on a phone, with a PIN</li><li>Catering orders grouped by stage, with a count on each</li><li>A TV view for a screen in the kitchen</li></ul>
+<h3>What changes</h3><p>The whole crew can see where each catering order stands.</p>
+<a class="go" href="../dashboards/">See order and job dashboards →</a></div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service4_EmailDomain_phone.jpg"><img class="pic " src="../img/CPMG_Service4_EmailDomain.jpg" alt="Business email and domain picture"></picture>
+<div class="tag">SERVICE 04 · EMAIL AND DOMAIN</div><h2>Example: Real estate office</h2>
+<h3>The problem</h3><p>Each agent uses a different free email address. Mail to clients sometimes goes to spam.</p>
+<h3>What we would build</h3><ul><li>The office domain connected to Google Workspace</li><li>A mailbox for each agent, plus a shared info@ address</li><li>Mail records (MX and SPF) set correctly</li></ul>
+<h3>What changes</h3><p>Every agent sends mail from the office name, and it looks the same to every client.</p>
+<a class="go" href="../email-domain/">See business email and domain →</a></div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service5_EmailWorkflow_phone.jpg"><img class="pic " src="../img/CPMG_Service5_EmailWorkflow.jpg" alt="Email workflow picture"></picture>
+<div class="tag">SERVICE 05 · EMAIL WORKFLOW</div><h2>Example: Bakery</h2>
+<h3>The problem</h3><p>Cake orders come in by email from the web order form. Someone retypes each one into a sheet by hand.</p>
+<h3>What we would build</h3><ul><li>A script that checks the order mailbox on a timer</li><li>Order details pulled out and saved as a row in the sheet</li><li>An alert to the owner if something fails</li></ul>
+<h3>What changes</h3><p>Orders show up in the sheet without anyone retyping them.</p>
+<a class="go" href="../email-workflow/">See email workflow →</a></div>
+<div class="box ex"><picture><source media="(max-width:560px)" srcset="../img/CPMG_Service6_Automations_phone.jpg"><img class="pic " src="../img/CPMG_Service6_Automations.jpg" alt="Small automations picture"></picture>
+<div class="tag">SERVICE 06 · AUTOMATIONS</div><h2>Example: Hair salon</h2>
+<h3>The problem</h3><p>The owner writes follow-up reminders by hand and builds the same weekly report by copy and paste.</p>
+<h3>What we would build</h3><ul><li>Reminder emails sent on a schedule</li><li>A weekly summary emailed to the owner</li><li>A change log of what was built and when</li></ul>
+<h3>What changes</h3><p>The reminders and the weekly report go out by themselves.</p>
+<a class="go" href="../automations/">See small automations →</a></div>
+<div class="box"><h2>Start with a free first fix</h2><p>Tell us what is broken. We will tell you how we would fix it.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us</a><p>Email: randy.turner@cpmgdata.com</p></div>
+<a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
+<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.1 (Dec 8, 2026, 5:32 AM)</p></body></html>

@@ -4,29 +4,42 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#0a1730;--box:#112a50;--head:#b5e08f;--txt:#cfe8c4;--mut:#8fb585;--line:#4caf50;--gold:#f2c46b}
-*{box-sizing:border-box}html{background:#060e1f}
-body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%)}
-h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;color:var(--head);margin:.2em 0 .4em}
-.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:22px}
-.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:2px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 0 26px rgba(76,175,80,.3)}
-.pic{display:block;width:100%;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
-ul{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
+*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%) #060e1f}
+body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif}
+body::before{content:"";display:block;height:3px;margin:0 -16px;background:linear-gradient(90deg,#4caf50,#f2c46b,#4caf50)}
+h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;line-height:1.25;color:var(--head);margin:.2em 0 .4em}
+.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:34px}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 8px var(--line);margin-right:10px}
+.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:1px solid rgba(76,175,80,.5);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.box.cta{border:2px solid var(--line);box-shadow:0 0 26px rgba(76,175,80,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
+ul,ol{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
 a{color:var(--head)}.btn{display:inline-block;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;box-shadow:0 0 22px rgba(143,198,90,.55);margin:6px 8px 6px 0}
 .btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}}
-.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%}.svc b{display:block;color:var(--head);font-size:22px}.svc span{font:600 13px 'Courier New',monospace;letter-spacing:3px;color:var(--gold)}
-.nav{padding-top:14px;font-weight:600}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.small{font-size:16px;color:var(--mut);margin:.2em 0}.mail{display:inline-block;padding:10px 0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%;display:grid;grid-template-columns:46px 1fr 18px;align-items:center;gap:12px;padding:14px 16px}
+.svc b{display:block;color:var(--head);font-size:21px;line-height:1.25}.svc span{font:700 15px 'Courier New',monospace;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:8px 0;text-align:center}.svc i{font-style:normal;color:var(--gold);font-size:28px}.svc small{font-size:16px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.plans b{display:block;font-size:36px;color:var(--head)}.plans small{font-size:16px}.gold{color:var(--gold);font-weight:800}
+details{border-top:1px solid rgba(76,175,80,.35);padding:4px 0}summary{cursor:pointer;font-weight:600;color:var(--head);padding:10px 0;min-height:44px}details p{margin:.2em 0 .8em}
+.nav{padding-top:14px}.nav .btn{margin-right:0}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.stick{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:22px}.kick{font-size:12px;letter-spacing:2.5px}.wideonly{display:none}.btn{display:block;text-align:center;margin:10px 0}
+.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}body{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="kick">SMALL BUSINESS TECH HELP</div><h1>Your tech problems, fixed every month.</h1>
-<p>Spreadsheet a mess? Order form broken? Email not working? We fix it, and we keep it working. One simple monthly plan, no hourly bills.</p>
-<p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email Randy for a free first fix</a></p><p>Email: randy.turner@cpmgdata.com</p>
-<img class="pic" src="img/CPMG_Process_HowItWorks.jpg" alt="How it works: you tell us, we fix it, we keep it working">
-<div class="kick">WHAT WE DO</div><h2>Six services. One monthly plan.</h2>
-<img class="pic" src="img/CPMG_Services_Overview.jpg" alt="Six services: sheets, forms, dashboards, email, workflow, automation">
-<div class="grid"><a class="svc" href="spreadsheets/"><div class="box"><span>01</span><b>Spreadsheet cleanup</b>From a messy sheet to one clear screen.</div></a><a class="svc" href="forms/"><div class="box"><span>02</span><b>Forms that fill your sheet</b>Fill it in once. It lands in your sheet.</div></a><a class="svc" href="dashboards/"><div class="box"><span>03</span><b>Order and job dashboards</b>Every job on one screen.</div></a><a class="svc" href="email-domain/"><div class="box"><span>04</span><b>Business email and domain</b>Your name. Your email. Set up right.</div></a><a class="svc" href="email-workflow/"><div class="box"><span>05</span><b>Email workflow</b>Stop retyping your orders.</div></a><a class="svc" href="automations/"><div class="box"><span>06</span><b>Small automations</b>Let the computer do the boring part.</div></a></div>
+<p>Spreadsheet a mess? Order form broken? Email not working? We fix it, and we keep it working. Simple monthly plans, no hourly bills.</p>
+<p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us for a free first fix</a></p><p class="small">Email: <a class="mail" href="mailto:randy.turner@cpmgdata.com">randy.turner@cpmgdata.com</a></p>
+<picture><source media="(max-width:560px)" srcset="img/CPMG_Process_HowItWorks_phone.jpg"><img class="pic " src="img/CPMG_Process_HowItWorks.jpg" alt="How it works: you tell us, we fix it, we keep it working"></picture>
+<div class="kick">WHAT WE DO</div><h2>Six services. Simple monthly plans.</h2>
+<picture><img class="pic wideonly" src="img/CPMG_Services_Overview.jpg" alt="Six services: sheets, forms, dashboards, email, workflow, automation"></picture>
+<div class="grid"><a class="svc" href="spreadsheets/"><div class="box"><span>01</span><div><b>Spreadsheet cleanup</b><small>From a messy sheet to one clear screen.</small></div><i>›</i></div></a><a class="svc" href="forms/"><div class="box"><span>02</span><div><b>Forms that fill your sheet</b><small>Fill it in once. It lands in your sheet.</small></div><i>›</i></div></a><a class="svc" href="dashboards/"><div class="box"><span>03</span><div><b>Order and job dashboards</b><small>Every job on one screen.</small></div><i>›</i></div></a><a class="svc" href="email-domain/"><div class="box"><span>04</span><div><b>Business email and domain</b><small>Your name. Your email. Set up right.</small></div><i>›</i></div></a><a class="svc" href="email-workflow/"><div class="box"><span>05</span><div><b>Email workflow</b><small>Stop retyping your orders.</small></div><i>›</i></div></a><a class="svc" href="automations/"><div class="box"><span>06</span><div><b>Small automations</b><small>Let the computer do the boring part.</small></div><i>›</i></div></a></div>
 <div class="kick">SEE IT WORKING</div><div class="box"><h2>Live demos</h2><p>Real screens, made-up data. Tap around.</p>
-<a class="btn" href="dashboard-demo/">Order dashboard demo (PIN 1234)</a><a class="btn alt" href="change-demo/">Change log demo</a></div>
-<div class="kick">PLANS</div><div class="box"><h2>Simple monthly plans</h2><ul><li><b>$99 a month:</b> 2 fixes</li><li><b>$149 a month:</b> 4 fixes</li><li><b>Your first fix is free.</b></li></ul><p>Every change is written down: what changed, why, and how to undo it.</p></div>
-<div class="kick">HOW WE BUILD</div><div class="box"><h2>Built with modern AI tools, checked by a person</h2><ul><li>We use current AI tools to build and test faster</li><li>Randy reviews every change before it reaches you</li><li>What we build runs in your own Google account</li><li>You own it. It keeps working if we ever part ways</li></ul></div>
+<a class="btn" href="dashboard-demo/">Order dashboard demo</a><p class="small">Made-up data. PIN 1234.</p><a class="btn alt" href="change-demo/">Change log demo</a></div>
+<div class="kick">PLANS</div><div class="box cta"><h2>Simple monthly plans</h2><div class="plans"><div><b>$99</b><small>a month · 2 fixes</small></div><div><b>$149</b><small>a month · 4 fixes</small></div></div><p class="gold">Your first fix is free.</p><p>Every change is written down: what changed, why, and how to undo it.</p></div>
+<div class="kick">LEARN MORE</div><div class="grid"><a class="svc" href="how-we-work/"><div class="box"><span>→</span><div><b>How we work</b><small>You see every step. You stay in charge.</small></div><i>›</i></div></a><a class="svc" href="plans-faq/"><div class="box"><span>→</span><div><b>Plans and questions</b><small>Two plans. Twelve plain answers.</small></div><i>›</i></div></a><a class="svc" href="examples/"><div class="box"><span>→</span><div><b>Examples</b><small>What a fix can look like.</small></div><i>›</i></div></a></div>
+<div class="kick">HOW WE BUILD</div><div class="box"><h2>Built with modern AI tools, checked by a person</h2><picture><img class="pic " src="img/CPMG_Feature_YouOwnIt.jpg" alt="It runs in your account. You own it."></picture><ul><li>We use current AI tools to build and test faster</li><li>A person reviews every change before it reaches you</li><li>What we build runs in your own Google account</li><li>You own it. It stays in your Google account if we ever part ways</li></ul></div>
 <div class="kick">ALSO</div><div class="box"><h2>Quick pictures</h2><p>Need a clear picture for your phone or TV screen? Hours, specials, events. $25 for one, $40 for a phone and TV pair. Most proofs come back within 5 hours.</p></div>
-<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.0 (Dec 8, 2026, 5:45 AM)</p></body></html>
+<a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
+<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.1 (Dec 8, 2026, 5:32 AM)</p></body></html>
