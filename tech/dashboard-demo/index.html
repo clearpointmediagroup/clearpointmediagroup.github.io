@@ -2,8 +2,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Order Dashboard Demo (fake data)</title>
-<meta name="claude:search" content="A demo copy of an order dashboard for a small graphics service, filled with made-up businesses and orders. Sign in with a demo PIN, tap an order stage, open an order, look at its proof picture and move it forward. Navy blue screen with green borders and big print. Also called an order tracker or order pipeline demo.">
+<title>Job Dashboard Demo (fake data)</title>
+<meta name="claude:search" content="A demo of a job dashboard for a small business tech-help service, filled with made-up clients and jobs. Sign in with a demo PIN, tap a stage, open a job, and move it forward. Navy blue screen with green borders and big print.">
 
 
 
@@ -179,10 +179,10 @@ button.mn:active,.mi:active{transform:scale(.98)}
 </style>
 </head>
 <body>
-<div style="position:sticky;top:0;z-index:50;background:#f2c46b;color:#1b1400;font:700 16px Arial,sans-serif;padding:8px 12px;text-align:center">DEMO: every name, phone, email and order here is made up. Nothing is sent or saved. Demo PIN: 1234</div>
+<div style="position:sticky;top:0;z-index:50;background:#f2c46b;color:#1b1400;font:700 16px Arial,sans-serif;padding:8px 12px;text-align:center">DEMO: every name, phone, email and job here is made up. Nothing is sent or saved. Demo PIN: 1234</div>
 <div class="wrap signin hide" id="signin">
   <img class="signLogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjM2IiBmaWxsPSIjMWY1YTM0Ii8+PHRleHQgeD0iOTYiIHk9IjExOCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXdlaWdodD0iNzAwIiBmb250LXNpemU9IjcyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjY2ZlOGM0Ij5ERU1PPC90ZXh0Pjwvc3ZnPg==" alt="CPMG">
-  <h1>Order Dashboard Demo</h1>
+  <h1>Job Dashboard Demo</h1>
   <div class="sub" id="signSub">Type the PIN to sign in.</div>
   <div class="whos hide" id="whoStep"><button type="button" class="btn2 whoBtn" data-who="owner">Owner</button><button type="button" class="btn2 whoBtn" data-who="reviewer">Reviewer</button></div>
   <label for="pin" class="sub" id="pinLbl">PIN</label>
@@ -199,10 +199,10 @@ button.mn:active,.mi:active{transform:scale(.98)}
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="ver" id="ver"></div><button type="button" class="btn2" id="tvBtn">Show menus</button></div>
   </div>
   <div class="top">
-    <div><h1>Order Dashboard Demo</h1><div class="sub" id="sub">Loading…</div></div>
+    <div><h1>Job Dashboard Demo</h1><div class="sub" id="sub">Loading…</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn2" id="refresh" type="button">Refresh</button><button class="btn2" id="logout" type="button">Log out</button></div>
   </div>
-  <div id="loading" class="hide"><div class="ldtext" id="ldText">Loading your orders…</div><div class="ldbar" aria-hidden="true"><span class="lf"></span><span class="ls"></span></div></div>
+  <div id="loading" class="hide"><div class="ldtext" id="ldText">Loading your jobs…</div><div class="ldbar" aria-hidden="true"><span class="lf"></span><span class="ls"></span></div></div>
   <div id="msg"></div>
   <div id="vStages"><div class="stages" id="stages"></div><div class="cl" id="clients"><button type="button" class="clHead" id="clToggle" aria-expanded="false"><span>Clients <span class="cc" id="clCount"></span></span><span class="ca" id="clArrow">Tap to open ▸</span></button><div id="clBody" class="hide"></div></div><div id="links" class="hide"></div></div>
   <div id="vList" class="hide">
@@ -242,25 +242,21 @@ function clearPass() { try { localStorage.removeItem('cpmgDemoPass'); sessionSto
   var DAY = 864e5;
   function ymd(offset) { var d = new Date(Date.now() - offset * DAY); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function clk() { var d = new Date(), h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
-  function proofSvg(head, sub, c1, phone) {
-    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="#0b1a10"/></linearGradient></defs><rect width="540" height="960" rx="36" fill="url(#g)"/><rect x="40" y="60" width="460" height="360" rx="24" fill="#ffffff22"/><text x="270" y="520" font-family="Arial" font-weight="700" font-size="48" text-anchor="middle" fill="#fff">' + head + '</text><text x="270" y="590" font-family="Arial" font-size="30" text-anchor="middle" fill="#dff3d6">' + sub + '</text><rect x="120" y="680" width="300" height="70" rx="35" fill="#b5e08f"/><text x="270" y="727" font-family="Arial" font-weight="700" font-size="30" text-anchor="middle" fill="#10200f">Call ' + phone + '</text><text x="270" y="900" font-family="Arial" font-size="22" text-anchor="middle" fill="#ffffff99">DEMO PROOF - NOT A REAL ORDER</text></svg>';
-    return 'data:image/svg+xml;base64,' + btoa(svg);
-  }
   var JOBS = [
-    { id: 'DEMO-1001', tab: 'Demo', stage: 'new', status: 'New', business: 'ABC Plumbing (demo)', headline: 'Free estimates this week', ideas: 'Show a van and a smiling plumber. Mention same-day service.', cta: 'Call for a free estimate', footerPhone: '(555) 555-0101', website: 'example.com/abc-plumbing', area: 'Carolina Forest', size: 'Phone 9:16', colors: 'Blue and white', notes: 'Fake order for the demo.', needBy: 'Thursday', received: 'Today 9:10 AM', contact: 'Pat Sample', phone: '(555) 555-0101', email: 'pat@example.com', img: ['Free estimates this week', 'ABC Plumbing', '#1d4f7a'], size_s: 'Phone' },
-    { id: 'DEMO-1002', tab: 'Demo', stage: 'processing', status: 'Processing', business: 'Sample Diner (demo)', headline: 'Fish fry Friday night', ideas: 'Plate of fried fish, lemon, coleslaw.', cta: 'Come hungry', footerPhone: '(555) 555-0102', website: 'example.com/sample-diner', area: 'Downtown', size: 'Phone 9:16', colors: 'Warm orange', notes: 'Fake order for the demo.', needBy: 'Friday', received: 'Today 8:30 AM', contact: 'Jo Example', phone: '(555) 555-0102', email: 'jo@example.com', img: null },
-    { id: 'DEMO-1003', tab: 'Demo', stage: 'reviewer', status: 'In review', business: 'Demo Realty Group', headline: 'Open house Sunday 1 to 4', ideas: 'Front of a house with a sold sign.', cta: 'Come see it', footerPhone: '(555) 555-0103', website: 'example.com/demo-realty', area: 'Conway', size: 'Phone 9:16', colors: 'Green and gold', notes: 'Fake order for the demo.', needBy: 'Saturday', received: 'Yesterday 3:45 PM', contact: 'Sam Demo', phone: '(555) 555-0103', email: 'sam@example.com', checks: 'phone number matches the order', img: ['Open house Sunday', '1 to 4 PM', '#2c6b3f'] },
-    { id: 'DEMO-1004', tab: 'Demo', stage: 'owner', status: 'In review', business: 'Sample HVAC & Air', headline: 'Spring tune-up special', ideas: 'Clean outdoor unit, blue sky.', cta: 'Book your tune-up', footerPhone: '(555) 555-0104', website: 'example.com/sample-hvac', area: 'Socastee', size: 'Phone 9:16', colors: 'Cool blue', notes: 'Fake order for the demo.', needBy: 'Next Monday', received: 'Yesterday 11:05 AM', contact: 'Lee Sample', phone: '(555) 555-0104', email: 'lee@example.com', img: ['Spring tune-up special', '$79 this month', '#235c78'], reviewNotes: 'Reviewer checked spelling and the phone number. Looks good.' },
-    { id: 'DEMO-1005', tab: 'Demo', stage: 'ready', status: 'Ready to send', business: 'Test Landscaping Co', headline: 'Free mulch with every spring cleanup', ideas: 'Fresh mulch beds, a mower.', cta: 'Text us for a quote', footerPhone: '(555) 555-0105', website: 'example.com/test-landscaping', area: 'Little River', size: 'Phone 9:16', colors: 'Earth green', notes: 'Fake order for the demo.', needBy: 'Wednesday', received: '2 days ago', contact: 'Kim Test', phone: '(555) 555-0105', email: 'kim@example.com', img: ['Free mulch', 'with every spring cleanup', '#4a6b2a'], reviewNotes: 'Both reviews passed.' },
-    { id: 'DEMO-1006', tab: 'Demo', stage: 'sent', status: 'Proof Sent', business: 'Example Bakery', headline: 'Fresh bread every morning', ideas: 'Loaves on a wooden table.', cta: 'Order ahead', footerPhone: '(555) 555-0106', website: 'example.com/example-bakery', area: 'Lakeside', size: 'Phone 9:16', colors: 'Warm brown', notes: 'Fake order for the demo.', needBy: 'Tuesday', received: '3 days ago', contact: 'Robin Example', phone: '(555) 555-0106', email: 'robin@example.com', img: ['Fresh bread', 'every morning', '#7a4a22'], proofSent: '2 days ago, 4:10 PM', reviewNotes: 'Proof emailed. Waiting for the client to pay.' }
+    { id: 'JOB-1001', tab: 'Demo', stage: 'new', status: 'New', business: 'ABC Plumbing (demo)', headline: 'Estimate sheet adds up wrong', ideas: 'The totals column skips some rows. Staff retype numbers into a second sheet.', cta: 'One sheet that always adds up', footerPhone: 'Google Sheets', website: 'Client\'s own Google Drive', area: 'Carolina Forest', size: 'Spreadsheet cleanup', colors: '$99 plan · 2 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Thursday', received: 'Today 9:10 AM', contact: 'Pat Sample', phone: '(555) 555-0101', email: 'pat@example.com' },
+    { id: 'JOB-1002', tab: 'Demo', stage: 'processing', status: 'In progress', business: 'Sample Diner (demo)', headline: 'New catering request form', ideas: 'Requests come by text. Put them in one form that fills a sheet.', cta: 'Every request lands in one place', footerPhone: 'Google Forms + Sheets', website: 'Client\'s own Google Drive', area: 'Downtown', size: 'Form that fills a sheet', colors: '$149 plan · 4 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Friday', received: 'Today 8:30 AM', contact: 'Jo Example', phone: '(555) 555-0102', email: 'jo@example.com' },
+    { id: 'JOB-1003', tab: 'Demo', stage: 'reviewer', status: 'In review', business: 'Demo Realty Group', headline: 'Email each new lead to the right agent', ideas: 'New leads sit in a shared inbox. Send each one to the agent for that area.', cta: 'No lead waits more than a few minutes', footerPhone: 'Gmail + Google Sheets', website: 'Client\'s own Google account', area: 'Conway', size: 'Small automation', colors: '$99 plan · 2 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Saturday', received: 'Yesterday 3:45 PM', contact: 'Sam Demo', phone: '(555) 555-0103', email: 'sam@example.com', checks: 'test with three made-up leads, one per area', reviewNotes: 'Built and tested with sample leads. Waiting on the first check.' },
+    { id: 'JOB-1004', tab: 'Demo', stage: 'owner', status: 'In review', business: 'Sample HVAC & Air', headline: 'Job status dashboard for the office', ideas: 'Show every job and its stage on one screen for the office TV.', cta: 'Everyone sees the same board', footerPhone: 'Google Sheets + a web page', website: 'Client\'s own Google account', area: 'Socastee', size: 'Dashboard', colors: '$149 plan · 4 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Next Monday', received: 'Yesterday 11:05 AM', contact: 'Lee Sample', phone: '(555) 555-0104', email: 'lee@example.com', reviewNotes: 'First check passed. Every stage shows the right count.' },
+    { id: 'JOB-1005', tab: 'Demo', stage: 'ready', status: 'Ready to go live', business: 'Test Landscaping Co', headline: 'Stop retyping orders from email', ideas: 'Orders arrive by email. Copy them into the sheet by itself.', cta: 'Orders appear in the sheet on their own', footerPhone: 'Gmail + Google Sheets', website: 'Client\'s own Google account', area: 'Little River', size: 'Email workflow', colors: '$99 plan · 2 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Wednesday', received: '2 days ago', contact: 'Kim Test', phone: '(555) 555-0105', email: 'kim@example.com', reviewNotes: 'Both checks passed. Undo steps are written down.' },
+    { id: 'JOB-1006', tab: 'Demo', stage: 'sent', status: 'Update sent', business: 'Example Bakery', headline: 'Set up business email on their domain', ideas: 'Move from a free address to name@theirbakery.com.', cta: 'Look professional on every email', footerPhone: 'Google Workspace', website: 'Client\'s own domain', area: 'Lakeside', size: 'Business email and domain', colors: '$99 plan · 2 fixes a month', notes: 'Made-up job for the demo.', needBy: 'Tuesday', received: '3 days ago', contact: 'Robin Example', phone: '(555) 555-0106', email: 'robin@example.com', proofSent: '2 days ago, 4:10 PM', reviewNotes: 'Update emailed. Waiting for the client to say it works.' }
   ];
   var STAGES = [
-    { key: 'new', label: 'New orders', note: 'Just came in' },
-    { key: 'processing', label: 'Being made', note: 'Picture in progress' },
-    { key: 'reviewer', label: "Reviewer's check", note: 'First look' },
-    { key: 'owner', label: "Owner's check", note: 'Final look' },
-    { key: 'ready', label: 'Ready to send', note: 'One more look, then email' },
-    { key: 'sent', label: 'Sent to client', note: 'Waiting on payment' }
+    { key: 'new', label: 'New jobs', note: 'Just came in' },
+    { key: 'processing', label: 'Being built', note: 'Work in progress' },
+    { key: 'reviewer', label: "Reviewer's check", note: 'First test' },
+    { key: 'owner', label: "Owner's check", note: 'Final test' },
+    { key: 'ready', label: 'Ready to go live', note: 'One more look, then tell the client' },
+    { key: 'sent', label: 'Told the client', note: 'Waiting for their OK' }
   ];
   var CLIENTS = [
     { code: 'C1', business: 'ABC Plumbing (demo)', contact: 'Pat Sample', phone: '(555) 555-0101', email: 'pat@example.com', type: 'Plumbing', area: 'Carolina Forest', orders: 1, last: ymd(3), first: ymd(3), plan: false, lastContact: '', followUp: '', notes: 'Fake client.' },
@@ -275,7 +271,7 @@ function clearPass() { try { localStorage.removeItem('cpmgDemoPass'); sessionSto
   }
   function full(j) {
     var o = {}; for (var k in j) o[k] = j[k];
-    o.images = j.img ? [{ name: j.id + '_PROOF.png', data: proofSvg(j.img[0], j.img[1], j.img[2], j.footerPhone || j.phone) }] : [];
+    o.images = [];
     o.folder = 'https://example.com/demo-folder'; o.delivered = j.delivered || ''; o.proofSent = j.proofSent || '';
     return o;
   }
@@ -286,24 +282,24 @@ function clearPass() { try { localStorage.removeItem('cpmgDemoPass'); sessionSto
       var who = (window.__DEMO_WHO || 'owner');
       return { ok: true, who: who, name: who === 'reviewer' ? 'Reviewer' : 'Owner', at: clk(), version: 'demo', stages: STAGES.map(function (s) { return { key: s.key, label: s.label, note: s.note, count: JOBS.filter(function (j) { return j.stage === s.key; }).length }; }), jobs: JOBS.map(pub) };
     },
-    getJob: function (b) { var j = find(b.args[1]); return j ? { ok: true, job: full(j) } : { ok: false, error: 'Order not found.' }; },
+    getJob: function (b) { var j = find(b.args[1]); return j ? { ok: true, job: full(j) } : { ok: false, error: 'Job not found.' }; },
     moveJob: function (b) {
       var j = find(b.args[1]), a = b.args[2], note = b.args[3];
-      if (!j) return { ok: false, error: 'Order not found.' };
-      if (a === 'start') { j.stage = 'processing'; j.status = 'Processing'; }
-      else if (a === 'forward') { if (j.stage === 'reviewer') { j.stage = 'owner'; } else if (j.stage === 'owner') { j.stage = 'ready'; j.status = 'Ready to send'; } }
+      if (!j) return { ok: false, error: 'Job not found.' };
+      if (a === 'start') { j.stage = 'processing'; j.status = 'In progress'; }
+      else if (a === 'forward') { if (j.stage === 'reviewer') { j.stage = 'owner'; } else if (j.stage === 'owner') { j.stage = 'ready'; j.status = 'Ready to go live'; } }
       else if (a === 'kickback') { j.stage = 'new'; j.status = 'New'; j.kicked = true; j.lastNote = note; }
       return { ok: true, status: j.status };
     },
     getSendPreview: function (b) {
       var j = find(b.args[1]);
-      return { ok: true, preview: { business: j.business, contact: j.contact, to: j.email, images: [j.id + (b.args[2] === 'final' ? '_FINAL.png' : '_PROOF.png')], free: false, payLink: 'https://example.com/demo-pay-link', total: '$25.00', oddPhones: [], waiting: [] } };
+      return { ok: true, preview: { business: j.business, contact: j.contact, to: j.email, images: [j.id + (b.args[2] === 'final' ? '_Wrap_Up_Notes.pdf' : '_Change_Notes.pdf')], free: true, payLink: '', total: '', oddPhones: [], waiting: [] } };
     },
     sendFromDashboard: function (b) {
       var j = find(b.args[1]), kind = b.args[2];
-      if (kind === 'proof') { j.stage = 'sent'; j.status = 'Proof Sent'; j.proofSent = 'Just now (demo)'; }
-      else { j.status = 'Delivered'; j.delivered = 'Just now (demo)'; }
-      return { ok: true, message: 'DEMO: nothing was really sent. The order moved to ' + j.status + '.' };
+      if (kind === 'proof') { j.stage = 'sent'; j.status = 'Update sent'; j.proofSent = 'Just now (demo)'; }
+      else { j.status = 'Done'; j.delivered = 'Just now (demo)'; }
+      return { ok: true, message: 'DEMO: nothing was really sent. The job moved to ' + j.status + '.' };
     },
     getClients: function () { return { ok: true, clients: CLIENTS }; },
     saveClient: function (b) {
@@ -376,7 +372,7 @@ function gotDashboard(res, then) {
 }
 function loading(on, text) {
   var b = $('loading'); if (!b) return;
-  if (on) { $('ldText').textContent = text || 'Loading your orders…'; b.classList.remove('hide');
+  if (on) { $('ldText').textContent = text || 'Loading your jobs…'; b.classList.remove('hide');
     var bar = b.querySelector('.ldbar'), c = bar.cloneNode(true); bar.parentNode.replaceChild(c, bar); }
   else b.classList.add('hide');
 }
@@ -428,7 +424,7 @@ function drawClients() {
       '<dl style="margin-top:10px">' + row('Contact', c.contact) +
       (c.phone ? '<dt>Phone</dt><dd><a href="tel:' + esc(tel) + '">' + esc(c.phone) + '</a></dd>' : '') +
       (c.email ? '<dt>Email</dt><dd><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></dd>' : '') +
-      row('Type', c.type) + row('Area', c.area) + row('Orders', String(c.orders)) + row('Last order', c.last) +
+      row('Type', c.type) + row('Area', c.area) + row('Jobs', String(c.orders)) + row('Last job', c.last) +
       row('Monthly plan', c.plan ? 'Yes' : '') + row('Last contact', c.lastContact) + '</dl>' +
       '<label class="sub" style="display:block;margin-top:10px">Follow-up date<input type="date" class="clFu" value="' + esc(c.followUp) + '"></label>' +
       '<label class="sub" style="display:block;margin-top:8px">Notes<textarea class="clNotes" rows="3">' + esc(c.notes) + '</textarea></label>' +
@@ -489,7 +485,7 @@ function drawList(stage) {
 }
 function openJob(tab, id) {
   msg('');
-  $('job').innerHTML = '<div class="card">Opening the order…</div>';
+  $('job').innerHTML = '<div class="card">Opening the job…</div>';
   show('vJob');
   call('getJob', [KEY, tab, id], function (res) {
     if (!res || !res.ok) { $('job').innerHTML = '<div class="err">' + esc(res ? res.error : 'No answer.') + '</div>'; return; }
@@ -507,14 +503,14 @@ function drawJob() {
         (im.data ? '<button class="btn" type="button" data-full="' + i + '" style="margin-top:10px">Full screen</button>' : '') + '</figure>';
     }).join('') + '</div>';
   } else {
-    h += '<div class="warn">No _PROOF image in the order folder yet.' + (j.stage === 'new' || j.stage === 'processing' ? ' It moves to Reviewer\'s review by itself once the proof is saved there.' : '') + '</div>';
+    h += '<div class="warn">' + (j.stage === 'new' || j.stage === 'processing' ? 'No change notes yet. They are written as the work is done.' : 'Change notes are saved in the job folder: what changed, why, and how to undo it.') + '</div>';
   }
   if (j.checks) h += '<div class="warn">Check before you approve: ' + esc(j.checks) + '</div>';
-  h += '<div class="card"><dl>' + row('Headline', j.headline) + row('Ideas', j.ideas) + row('Call to action', j.cta) +
-    row('Phone on graphic', j.footerPhone) + row('Website', j.website) + row('Area', j.area) + row('Size', j.size) +
-    row('Colors', j.colors) + row('Notes', j.notes) + row('Need by', j.needBy) + row('Came in', j.received) +
-    row('Contact', j.contact + ' · ' + j.phone + ' · ' + j.email) + row('Proof sent', j.proofSent) + row('Delivered', j.delivered) + '</dl>' +
-    '<div class="acts"><a class="btn2" style="text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer" href="#" onclick="var n=document.getElementById(\'folderNote\');n.style.display=\'block\';return false">Open order folder</a></div><p id="folderNote" style="display:none;margin:12px 0 0;opacity:.85">Demo note: in a real dashboard this opens that client\'s own folder in their Google Drive.</p></div>';
+  h += '<div class="card"><dl>' + row('Job', j.headline) + row('What is going on', j.ideas) + row('Goal', j.cta) +
+    row('Built with', j.footerPhone) + row('Lives in', j.website) + row('Area', j.area) + row('Type of job', j.size) +
+    row('Plan', j.colors) + row('Notes', j.notes) + row('Need by', j.needBy) + row('Came in', j.received) +
+    row('Contact', j.contact + ' · ' + j.phone + ' · ' + j.email) + row('Update sent', j.proofSent) + row('Done', j.delivered) + '</dl>' +
+    '<div class="acts"><a class="btn2" style="text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer" href="#" onclick="var n=document.getElementById(\'folderNote\');n.style.display=\'block\';return false">Open job folder</a></div><p id="folderNote" style="display:none;margin:12px 0 0;opacity:.85">Demo note: in a real dashboard this opens that job\'s notes in the client\'s own Google Drive.</p></div>';
   if (j.reviewNotes) h += '<div class="card"><h2>History</h2><div class="notes" style="margin-top:8px">' + esc(j.reviewNotes) + '</div></div>';
   h += '<div class="card" id="acts">' + actionsFor(j) + '</div>';
   $('job').innerHTML = h;
@@ -522,19 +518,19 @@ function drawJob() {
 function actionsFor(j) {
   var me = D.who, s = j.stage;
   if (me === 'reviewer' && s !== 'reviewer') return '<div class="sub">Only jobs in Reviewer\'s review can be moved from your link.</div>';
-  if (s === 'new') return '<h2>Next</h2><p>Mark it as being made.</p><div class="acts"><button class="btn" type="button" data-act="start">Start processing</button></div>';
-  if (s === 'processing') return '<h2>Next</h2><p>Being made. It moves to Reviewer\'s review by itself once the new _PROOF image is saved in the order folder.</p>';
+  if (s === 'new') return '<h2>Next</h2><p>Mark it as being built.</p><div class="acts"><button class="btn" type="button" data-act="start">Start the work</button></div>';
+  if (s === 'processing') return '<h2>Next</h2><p>Being built. It moves to Reviewer\'s check once the work is done and the change notes are saved in the job folder.</p>';
   if (s === 'owner' || s === 'reviewer') return '<h2>Your call</h2><div class="acts"><button class="btn" type="button" data-act="forward">' +
-    (s === 'reviewer' ? 'Send forward to Owner' : 'Send forward: ready to send') + '</button>' +
+    (s === 'reviewer' ? 'Send forward to Owner' : 'Send forward: ready to go live') + '</button>' +
     '<button class="btnwarn" type="button" data-act="kickopen">Kick back</button></div>' + kickBox();
-  if (s === 'ready') return '<h2>Release</h2><p>Takes one more look before anything is emailed.</p><div class="acts"><button class="btn" type="button" data-act="preview" data-kind="proof">Release to client</button>' +
+  if (s === 'ready') return '<h2>Go live</h2><p>Takes one more look before the client is told.</p><div class="acts"><button class="btn" type="button" data-act="preview" data-kind="proof">Tell the client</button>' +
     '<button class="btnwarn" type="button" data-act="kickopen">Kick back</button></div>' + kickBox() + '<div id="look"></div>';
-  if (s === 'sent' && j.status === 'Proof Sent') return '<h2>After they pay</h2><p>Sends the clean _FINAL graphic. Takes one more look first.</p><div class="acts"><button class="btn" type="button" data-act="preview" data-kind="final">Send final graphic</button></div><div id="look"></div>';
+  if (s === 'sent' && j.status === 'Update sent') return '<h2>After they say it works</h2><p>Sends the wrap-up notes. Takes one more look first.</p><div class="acts"><button class="btn" type="button" data-act="preview" data-kind="final">Send wrap-up notes</button></div><div id="look"></div>';
   return '<div class="sub">Done. Nothing more to do here.</div>';
 }
 function kickBox() {
   return '<div id="kick" class="hide" style="margin-top:14px"><label for="kickNote"><b>What needs fixing?</b></label>' +
-    '<textarea id="kickNote" rows="3" placeholder="Example: phone number wrong, should be (555) 555-0123"></textarea>' +
+    '<textarea id="kickNote" rows="3" placeholder="Example: the total is wrong on row 12"></textarea>' +
     '<div class="acts"><button class="btnwarn" type="button" data-act="kickback">Kick it back</button><button class="btn2" type="button" data-act="kickcancel">Never mind</button></div></div>';
 }
 function move(action, note) {
@@ -550,10 +546,10 @@ function preview(kind) {
     if (!res || !res.ok) { $('look').innerHTML = '<div class="err">' + esc(res ? (res.error || res.message) : 'No answer.') + '</div>'; return; }
     var p = res.preview;
     var h = '<div class="warn" style="color:var(--fg)"><h2 style="color:var(--amber)">One more look</h2>' +
-      '<p>' + (kind === 'proof' ? 'Email the proof to' : 'Has ' + esc(p.business) + ' paid? If yes, email the final to') + ' <b>' + esc(p.contact) + '</b>:</p>' +
+      '<p>' + (kind === 'proof' ? 'Email the change notes to' : 'Did ' + esc(p.business) + ' say it works? If yes, email the wrap-up notes to') + ' <b>' + esc(p.contact) + '</b>:</p>' +
       '<div class="tan">' + esc(p.to) + '</div><p>Attaching:</p>' + p.images.map(function (n) { return '<div class="tan" style="margin-top:6px">' + esc(n) + '</div>'; }).join('');
     if (kind === 'proof') {
-      h += p.free ? '<p><b>Free order:</b> no pay link needed. The email just asks them to reply "approved".</p>'   // v1.2
+      h += p.free ? '<p>The email asks them to reply "works" or tell us what to fix.</p>'   // v1.2
         : p.payLink ? '<p>Pay link:</p><div class="tan">' + esc(p.payLink) + '</div>'
         : '<p><b>No pay link yet.</b> Paste the pay link:</p><input id="payLink" type="url" placeholder="https://">';
       if (p.total) h += '<p>Total: ' + esc(p.total) + '</p>';
@@ -566,7 +562,7 @@ function preview(kind) {
 }
 function send(kind) {
   var pl = $('payLink') ? $('payLink').value.trim() : '';
-  if ($('payLink') && !/^https?:\/\/\S+$/.test(pl)) { $('look').insertAdjacentHTML('beforeend', '<div class="err">Paste the full pay link (it starts with https://) first.</div>'); return; }
+  if ($('payLink') && !/^https?:\/\/\S+$/.test(pl)) { $('look').insertAdjacentHTML('beforeend', '<div class="err">Paste the full link (it starts with https://) first.</div>'); return; }
   $('look').innerHTML = '<div class="card">Sending…</div>';
   call('sendFromDashboard', [KEY, curJob.tab, curJob.id, kind, pl], function (res) {
     if (!res || !res.ok) { $('look').innerHTML = '<div class="err">' + esc(res ? (res.message || res.error) : 'No answer.') + '</div>'; return; }
@@ -620,7 +616,7 @@ function doSignin() {
     $('signinBtn').disabled = false; $('pin').value = '';
     if (!res || !res.ok) { $('signinMsg').innerHTML = '<div class="err">' + esc(res ? res.error : 'No answer.') + '</div>'; return; }
     HELD_PIN = pin; HELD_REM = remember; HELD_PASS = res.pass; pinStepShow(false);
-  }, function (e) { $('signinLoad').classList.add('hide'); $('signinBtn').disabled = false; $('signinMsg').innerHTML = '<div class="err">Could not reach the order system. Check your connection.</div>'; });
+  }, function (e) { $('signinLoad').classList.add('hide'); $('signinBtn').disabled = false; $('signinMsg').innerHTML = '<div class="err">Could not reach the job system. Check your connection.</div>'; });
 }
 function pickWho(who) {
   if (!HELD_PASS) { pinStepShow(true); return; }
@@ -631,7 +627,7 @@ function pickWho(who) {
     $('signinLoad').classList.add('hide'); HELD_PIN = ''; HELD_PASS = '';
     if (!res || !res.ok) { pinStepShow(true); $('signinMsg').innerHTML = '<div class="err">' + esc(res ? res.error : 'No answer.') + '</div>'; return; }
     PASS = res.pass; savePass(PASS, HELD_REM); pinStepShow(true); startDash();
-  }, function () { $('signinLoad').classList.add('hide'); pinStepShow(true); $('signinMsg').innerHTML = '<div class="err">Could not reach the order system. Check your connection.</div>'; });
+  }, function () { $('signinLoad').classList.add('hide'); pinStepShow(true); $('signinMsg').innerHTML = '<div class="err">Could not reach the job system. Check your connection.</div>'; });
 }
 document.addEventListener('click', function (ev) {
   var t = ev.target.closest('button'); if (!t) return;
@@ -746,7 +742,7 @@ function openMore(kind, key, title) {
     var ak = Object.keys(areas).sort();
     var pick = (kind === 'plist' && ak.length > 1) ? '<select id="areaPick" aria-label="Area"><option value="">All areas (' + res.items.length + ')</option>' + ak.map(function (a) { return '<option value="' + esc(a) + '">' + esc(a) + ' (' + areas[a] + ')</option>'; }).join('') + '</select>' : '';
     $('more').innerHTML = pick + '<div class="list" id="moreList">' + moreItems(res.items) + '</div>';
-  }, function () { $('more').innerHTML = '<div class="err">Could not reach the order system. Check your connection.</div>'; });
+  }, function () { $('more').innerHTML = '<div class="err">Could not reach the job system. Check your connection.</div>'; });
 }
 function openRec(x) {
   if (x.src === 'order') { MORE_BACK = true; openJob(x.tab, x.id); return; }
@@ -756,7 +752,7 @@ function openRec(x) {
     if (!res || !res.ok) { $('rec').innerHTML = '<div class="err">' + esc(res ? res.error : 'No answer.') + '</div>'; return; }
     $('rec').innerHTML = '<div class="card"><h2>' + esc(x.title) + '</h2><div class="sub">' + esc(x.tab) + ' \u00b7 row ' + esc(res.row) + '</div>' + mLinks(res.links) + '<dl>' +
       res.fields.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd>' + linkify(f[1]) + '</dd>'; }).join('') + '</dl></div>';
-  }, function () { $('rec').innerHTML = '<div class="err">Could not reach the order system. Check your connection.</div>'; });
+  }, function () { $('rec').innerHTML = '<div class="err">Could not reach the job system. Check your connection.</div>'; });
 }
 document.addEventListener('click', function (ev) {
   if (ev.target.closest('a')) return;
