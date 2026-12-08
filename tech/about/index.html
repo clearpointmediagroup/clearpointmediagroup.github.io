@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who does the work - ClearPoint Media Group</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0a1730;--box:#112a50;--head:#b5e08f;--txt:#cfe8c4;--mut:#8fb585;--line:#4caf50;--gold:#f2c46b}
+*{box-sizing:border-box}html{min-height:100%;background:linear-gradient(rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(76,175,80,.06) 1px,transparent 1px) 0 0/40px 40px,radial-gradient(ellipse at 50% 0,#14376a 0,#0a1730 55%,#060e1f 100%) #060e1f}
+body{margin:0 auto;max-width:900px;padding:0 16px 56px;color:var(--txt);font:19px/1.55 Poppins,Arial,sans-serif}
+body::before{content:"";display:block;height:3px;margin:0 -16px;background:linear-gradient(90deg,#4caf50,#f2c46b,#4caf50)}
+h1{font-size:38px;line-height:1.15;color:var(--head);margin:.3em 0;text-shadow:0 0 28px rgba(181,224,143,.3)}h2{font-size:25px;line-height:1.25;color:var(--head);margin:.2em 0 .4em}
+.kick{font:600 14px 'Courier New',monospace;letter-spacing:4px;color:var(--line);margin-top:34px}
+.kick::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);box-shadow:0 0 8px var(--line);margin-right:10px}
+.box{position:relative;background:linear-gradient(160deg,#163664,#0d2143);border:1px solid rgba(76,175,80,.5);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.box.cta{border:2px solid var(--line);box-shadow:0 0 26px rgba(76,175,80,.35)}
+.pic{display:block;width:100%;height:auto;border-radius:14px;border:2px solid var(--line);box-shadow:0 0 30px rgba(76,175,80,.35);margin:14px 0}
+ul,ol{margin:.3em 0;padding-left:1.2em}li{margin:.35em 0}li::marker{color:var(--gold)}
+a{color:var(--head)}.btn{display:inline-block;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px 22px;text-decoration:none;box-shadow:0 0 22px rgba(143,198,90,.55);margin:6px 8px 6px 0}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold);box-shadow:none}
+.small{font-size:16px;color:var(--mut);margin:.2em 0}.mail{display:inline-block;padding:10px 0;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.svc{display:block;text-decoration:none;color:var(--txt)}.svc .box{margin:0;height:100%;display:grid;grid-template-columns:46px 1fr 18px;align-items:center;gap:12px;padding:14px 16px}
+.svc b{display:block;color:var(--head);font-size:21px;line-height:1.25}.svc span{font:700 15px 'Courier New',monospace;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:8px 0;text-align:center}.svc i{font-style:normal;color:var(--gold);font-size:28px}.svc small{font-size:16px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plans div{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}.plans b{display:block;font-size:36px;color:var(--head)}.plans small{font-size:16px}.gold{color:var(--gold);font-weight:800}
+details{border-top:1px solid rgba(76,175,80,.35);padding:4px 0}summary{cursor:pointer;font-weight:600;color:var(--head);padding:10px 0;min-height:44px}details p{margin:.2em 0 .8em}
+.nav{padding-top:14px}.nav .btn{margin-right:0}.foot{color:var(--mut);font-size:14px;text-align:center;margin-top:30px}
+.tour h2{margin-bottom:0}.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -6px 0;outline:none}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;padding:10px 6px 4px;text-align:center}.slide h3{font-size:30px;line-height:1.15;color:var(--head);margin:.5em 0 .3em}.slide p{font-size:21px;margin:.2em auto;max-width:520px}
+.ring{width:92px;height:92px;line-height:86px;margin:6px auto 12px;border-radius:50%;border:3px solid var(--line);color:var(--gold);font-size:44px;font-weight:800;box-shadow:0 0 26px rgba(76,175,80,.6),inset 0 0 18px rgba(76,175,80,.3)}
+.who{display:inline-block;font:700 13px 'Courier New',monospace;letter-spacing:2px;border-radius:8px;padding:5px 12px}.who.you{background:var(--gold);color:#1b1400}.who.we{background:var(--line);color:#0a1730}
+.tourbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.tourbar .btn{margin:0;white-space:nowrap;width:auto;font:800 17px Poppins,Arial,sans-serif;cursor:pointer;display:inline-block;padding:12px 16px}.tourbar .btn:disabled{opacity:.35}
+.dots{display:flex;gap:7px}.dots button{width:12px;height:12px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}.dots button.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 8px var(--gold)}
+.pic{cursor:zoom-in}.zoom{position:fixed;inset:0;z-index:50;background:rgba(3,8,18,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow:auto}.zoom img{max-width:100%;max-height:86vh;border-radius:12px;border:2px solid var(--line)}.zoom button{margin-top:12px}
+.stick{display:none}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:31px}h2{font-size:22px}.kick{font-size:12px;letter-spacing:2.5px}.wideonly{display:none}.btn{display:block;text-align:center;margin:10px 0}
+.stick{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;text-align:center;background:#8fc65a;color:#10200f;font-weight:800;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6)}body{padding-bottom:104px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.note{color:var(--gold);font-size:17px;margin:.6em 0 0}</style></head><body>
+<div class="nav"><a href="../">← All services</a></div>
+<div class="kick">ABOUT · WHO DOES THE WORK</div>
+<h1>Enterprise habits. Small business prices.</h1>
+<p>You talk straight to the person doing the work. ClearPoint Media Group is run by Randy Turner in Myrtle Beach, South Carolina. He spent his career keeping large company email systems running. Now he brings the same careful habits to small businesses.</p>
+<div class="box"><h2>Background</h2><ul>
+<li>A career keeping business email systems (Microsoft Exchange) running for large companies.</li>
+<li>Projects with Avanade/Accenture, Siemens Energy &amp; Automation, AT&amp;T Mobility, Anadarko and Baylor College of Medicine.</li>
+<li>A lot of process automation along the way, with PowerShell, JavaScript and Python.</li>
+<li>Used to audits, written procedures and change control.</li>
+</ul><p class="note">The Exchange work is background only. It is not a service we sell.</p></div>
+<div class="box"><h2>Scripting and spreadsheet automation</h2><ul>
+<li><b>Programming:</b> JavaScript and Python.</li>
+<li><b>PowerShell scripting:</b> scripts that took over repeated jobs, so they ran the same way every time.</li>
+<li><b>Importing:</b> pulling data from other systems into a spreadsheet.</li>
+<li><b>Exporting:</b> sending spreadsheet data back out in the shape another system needs.</li>
+<li><b>Processing:</b> sorting, matching, cleaning and reshaping rows with a script instead of by hand.</li>
+<li><b>Auditing:</b> checking records against each other and reporting what does not match.</li>
+</ul></div>
+<div class="box"><h2>What he does with AI today</h2><ul>
+<li>Builds scripts, forms and dashboards with modern AI coding tools.</li>
+<li>Runs scheduled AI tasks that handle routine checks without anyone typing.</li>
+<li>Puts teams of AI helpers on bigger builds, working side by side, and tracks them on a live board.</li>
+<li>Has separate AI checkers test and audit the work before it goes live.</li>
+<li>Builds out a business domain and email system from the ground up: domain records, mailboxes and mail sending (SMTP).</li>
+<li>Uses AI to make and proof business graphics.</li>
+<li>Writes every change in a change log, and reviews every change himself.</li>
+</ul></div>
+<div class="box"><h2>What that means for you</h2><ul>
+<li><b>Checked work.</b> Work is tested and checked before you see it.</li>
+<li><b>Written down.</b> Every change is logged: what changed, why, and how to undo it. <a href="../change-demo/">See the change log demo</a>.</li>
+<li><b>Less typing.</b> If a job repeats, it gets handed to a script.</li>
+<li><b>Yours to keep.</b> What we build runs in your own Google account.</li>
+<li><b>Never locked in.</b> Every build comes with a written change log. Anyone you choose can read it and pick up the work.</li>
+</ul></div>
+<div class="box cta"><h2>Have a problem to fix?</h2><p>Tell us what is broken. The first fix is free.</p><a class="btn" href="mailto:randy.turner@cpmgdata.com">Email us</a><p>Email: randy.turner@cpmgdata.com</p></div>
+<script>(function(){document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('img.pic');if(!im)return;var z=document.createElement('div');z.className='zoom';var big=document.createElement('img');big.src=im.currentSrc||im.src;big.alt=im.alt;var b=document.createElement('button');b.type='button';b.className='btn alt';b.textContent='Close';z.appendChild(big);z.appendChild(b);z.addEventListener('click',function(){z.remove();});document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){z.remove();document.removeEventListener('keydown',k);}});document.body.appendChild(z);});})();</script><a class="stick" href="mailto:randy.turner@cpmgdata.com">Free first fix · Email us</a>
+<p class="foot">ClearPoint Media Group · randy.turner@cpmgdata.com · Site v2.6 (Dec 8, 2026, 6:29 AM)</p>
+</body></html>
