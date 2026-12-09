@@ -1,4 +1,4 @@
-# CPMG robots.txt v1.3 (Oct 28, 2026): keep every page out of search engines,
+# CPMG robots.txt v1.3 (Dec 9, 2026): keep every page out of search engines,
 # but let Facebook/Messenger read the sample poster pages so pasted links show the poster.
 # v1.3 (Dec 9, 2026): CC-TECHSITE-17 allow search engines and Facebook's link reader to read /tech/ (the tech-help site).
 # v1.2 (Nov 30, 2026): CC-507 allow search engines to read /site/ (the FileCabinet CS page). REVISION LOG: v1.1 (Oct 28, 2026) allow Facebook's link-preview reader into /samples/. v1.0 (Oct 25, 2026) block everything.
