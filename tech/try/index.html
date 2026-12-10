@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it free - ClearPoint Media Group</title>
+<meta name="claude:search" content="A one-screen demo for small business owners. Three order emails sit in an inbox; one big button turns them into rows in a spreadsheet by themselves. Below it, the plain offer: built in your own Google account, plans from 99 dollars a month, first job free. Dark blue with glowing green lines, like a clean software landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain, sure. One problem, one answer, one price.
+   IDEA: a before/after card, like the hero of a top software landing page.
+   PICTURE: an inbox with 3 order emails, one button, and a sheet that fills itself.
+   COLOUR and TYPE: CPMG dark blue, glowing green line with a dark blue outline. Archivo + Source Sans 3.
+   LAYOUT: headline, the card (inbox, button, sheet), then the offer. One screen.
+   CPMG Try-a-Job Demo v3.3 (Dec 10, 2026, 3:50 AM ET) */
+:root{color-scheme:dark;--bg:#081428;--card:#0e2142;--in:#0a1a35;--ink:#e8f5dc;--dim:#a9c4a0;--grn:#5fd38a;--g2:#97c459;--ln:#1f3f6b;--amb:#fac775}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#14305a 0%,var(--bg) 60%);color:var(--ink);font:17px/1.5 "Source Sans 3","Segoe UI",Arial,sans-serif;min-height:100vh;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+.brand{font:600 15px "Archivo",Arial,sans-serif;color:var(--grn);letter-spacing:.01em}
+h1{font:800 clamp(30px,5vw,48px)/1.08 "Archivo",Arial,sans-serif;margin:10px 0 8px;text-wrap:balance;color:#f4fbef}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--dim);margin:0 0 22px}
+.card{position:relative;border-radius:22px;background:var(--card);padding:clamp(14px,2.5vw,26px);
+ border:2px solid var(--grn);box-shadow:0 0 0 5px #0a1730,0 0 34px #5fd38a40,0 24px 60px #0009}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:12px}}
+.box{background:var(--in);border:1px solid var(--ln);border-radius:14px;padding:12px;min-height:100%}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;color:var(--dim);margin-bottom:8px}
+.pill{font-size:13px;padding:2px 10px;border-radius:99px;background:#3a1d1d;color:#f4a6a6}.pill.ok{background:#123a24;color:var(--grn)}
+.mail{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:#12294e;margin-bottom:7px;cursor:pointer;transition:transform .5s,opacity .5s,background .3s}
+.mail:last-child{margin-bottom:0}
+.dot{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px "Archivo";color:#0a1730}
+.mail b{display:block;font-size:15px}.mail span{display:block;font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mail.go{transform:translateX(6px);opacity:.35;background:#123a24}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--dim);text-align:left;font-weight:600;padding:5px 6px;border-bottom:1px solid var(--ln)}
+td{padding:8px 6px;border-bottom:1px solid #16325a;height:39px}td.n,th.n{text-align:right;white-space:nowrap}
+tr.new td{animation:pop .6s ease;background:#123a24}
+tr.tot td{font-weight:700;border-bottom:0;color:var(--grn)}
+@keyframes pop{from{background:#5fd38a66}to{background:#123a24}}
+.btn{font:800 20px "Archivo",Arial,sans-serif;min-height:64px;padding:14px 26px;border-radius:16px;border:0;cursor:pointer;
+ background:linear-gradient(180deg,#7ee6a3,#43b86c);color:#06231a;box-shadow:0 0 0 3px #0a1730,0 0 24px #5fd38a88;touch-action:manipulation;white-space:nowrap}
+.btn:active{transform:scale(.97)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+.btn[disabled]{opacity:.7}
+@media(max-width:760px){.btn{width:100%}}
+.done{margin:14px 0 0;text-align:center;font-weight:700;color:var(--grn);min-height:1.5em}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:center;margin-top:22px;padding:18px;border-radius:18px;background:#0c1d3a;border:1px solid var(--ln)}
+@media(max-width:760px){.offer{grid-template-columns:minmax(0,1fr)}}
+.offer div b{display:block;font:800 22px "Archivo",Arial,sans-serif;color:#f4fbef}.offer div span{color:var(--dim);font-size:15px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;border-radius:14px;background:var(--amb);color:#2a1a00;font-weight:800;text-decoration:none;text-align:center}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.biz{font-size:14px;color:var(--dim);display:flex;gap:6px;align-items:center}
+.biz select{font:600 16px "Source Sans 3",Arial,sans-serif;min-height:40px;border-radius:10px;border:1px solid var(--grn);background:#0c1d3a;color:var(--ink);padding:4px 8px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:16px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));background:#0a1a35f2;border-top:2px solid var(--grn);box-shadow:0 -8px 24px #0008;font-size:16px}
+.cta.sm{min-height:46px;padding:8px 20px}
+body{padding-bottom:84px}
+.how{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--ln);font-size:16px;color:var(--dim);text-align:center}.how b{color:var(--ink)}
+@media(min-width:761px){.bar{display:none}body{padding-bottom:0}}
+.foot{margin-top:14px;font-size:14px;color:var(--dim)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="toprow"><span class="brand">ClearPoint Media Group</span><label class="biz">Your business <select id="biz"><option value="hvac">HVAC</option><option value="landscaping">Landscaping</option><option value="restaurant">Restaurant</option><option value="staffing">Staffing</option><option value="retail">Retail</option></select></label></div>
+  <h1 id="h1">Still typing order emails into a spreadsheet?</h1>
+  <p class="sub">Press the button. Watch it happen by itself.</p>
+
+  <section class="card">
+    <div class="grid">
+      <div class="box" id="inbox">
+        <div class="lbl"><span>Your inbox</span><span class="pill" id="p1">3 to type by hand</span></div>
+        <div id="mails"></div>
+      </div>
+      <button class="btn" id="go" type="button">Do it for me →</button>
+      <div class="box">
+        <div class="lbl"><span id="sheetName">Your sheet</span><span class="pill" id="p2">empty</span></div>
+        <table><thead id="thead"></thead><tbody id="rows"></tbody></table>
+      </div>
+    </div>
+    <p class="done" id="done" aria-live="polite"></p>
+    <p class="how"><b>How to start:</b> forward me one real email like these. I reply with your plan and how many jobs it takes, before any work. Works with the Gmail and Google Sheets you already use.</p>
+  </section>
+
+  <section class="offer">
+    <div><b>Set up for you</b><span>By Randy Turner, in your own Google account. No passwords. You approve it first.</span></div>
+    <div><b>$99 a month</b><span>2 jobs a month. One job = one setup like the one you just watched.</span></div>
+    <div><b>First job free</b><span>Try it on your own email.</span></div>
+    <a class="cta" href="mailto:randy.turner@cpmgdata.com?subject=My%20free%20first%20job">Get my free job</a>
+  </section>
+  <div class="bar"><span><b>First job free.</b> Then $99 a month.</span><a class="cta sm" href="mailto:randy.turner@cpmgdata.com?subject=My%20free%20first%20job">Email me</a></div>
+  <p class="foot">Email randy.turner@cpmgdata.com · Sample emails and names are made up. · Demo v3.3 (Dec 10, 2026, 3:50 AM ET)</p>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const T={
+ hvac:{h:'Still copying service calls into a spreadsheet?',sheet:'Your Service calls sheet',cols:['Problem','Name','Address'],m:[['Rosa Diaz','AC not cooling','Rosa Diaz','12 Oak St'],['Tom Vu','Furnace making noise','Tom Vu','48 Elm Ave'],['Amy Shore','Yearly tune-up','Amy Shore','9 Pine Rd']]},
+ landscaping:{h:'Still copying quote requests into a spreadsheet?',sheet:'Your Quotes sheet',cols:['Job','Name','Phone'],m:[['Ken Price','Quote: back patio','Ken Price','(555) 214-9087'],['Lee Grant','Quote: weekly mowing','Lee Grant','(555) 330-1182'],['Dana Cole','Quote: spring cleanup','Dana Cole','(555) 771-0045']]},
+ restaurant:{h:'Still copying catering orders into a spreadsheet?',sheet:'Your Catering sheet',cols:['Event','Name','Total'],tot:1,m:[['Rosa Diaz','Catering for 40, Fri 6 PM','Fri 6 PM','$860.00'],['Tom Vu','Lunch for 15, Tue noon','Tue noon','$245.00'],['Amy Shore','Party trays, Sat 2 PM','Sat 2 PM','$310.00']]},
+ staffing:{h:'Still copying shift requests into a spreadsheet?',sheet:'Your Shifts sheet',cols:['Shift','Site','Workers'],m:[['Acme Foods','Need 4 for Mon 6 AM','Mon 6 AM','Acme Foods','4'],['Lakeside DC','Need 2 for Tue 2 PM','Tue 2 PM','Lakeside DC','2'],['Metro Pack','Need 6 for Wed 10 PM','Wed 10 PM','Metro Pack','6']]},
+ retail:{h:'Still copying web orders into a spreadsheet?',sheet:'Your Orders sheet',cols:['Order','Name','Total'],tot:1,m:[['Rosa Diaz','Order #1043 · 2 candles','#1043','$48.00'],['Tom Vu','Order #1044 · gift basket','#1044','$65.00'],['Amy Shore','Order #1045 · 3 mugs','#1045','$36.00']]}};
+const COL=['#97c459','#8fd0ff','#fac775'];let K='hvac',D=T.hvac,M=D.m;
+function pick(){const h=location.hash.slice(1);K=T[h]?h:'hvac';D=T[K];M=D.m;$('biz').value=K;$('h1').textContent=D.h;$('sheetName').textContent=D.sheet;
+ $('thead').innerHTML=`<tr><th>${D.cols[0]}</th><th>${D.cols[1]}</th><th class="n">${D.cols[2]}</th></tr>`;reset();$('go').textContent='Do it for me →'}
+const cells=m=>K==='hvac'?[m[1],m[2],m[3]]:K==='landscaping'?[m[1].slice(7),m[2],m[3]]:K==='staffing'?[m[2],m[3],m[4]]:[m[2],m[0],m[3]];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+let busy=false;
+function reset(){ $('mails').innerHTML=M.map((m,i)=>`<div class="mail" id="m${i}"><div class="dot" style="background:${COL[i]}">${m[0][0]}</div><div style="min-width:0"><b>${m[0]}</b><span>${m[1]}${D.tot?' · '+m[3]:''}</span></div></div>`).join('');
+ $('rows').innerHTML=M.map(()=>'<tr><td></td><td></td><td class="n"></td></tr>').join('')+(D.tot?'<tr class="tot"><td></td><td></td><td class="n"></td></tr>':'');
+ $('p1').textContent='3 to type by hand';$('p1').className='pill';$('p2').textContent='empty';$('p2').className='pill';$('done').textContent='';}
+async function run(){if(busy)return;busy=true;const b=$('go');b.disabled=true;b.textContent='Working…';reset();await wait(250);
+ const rows=$('rows').rows;let tot=0;
+ for(let i=0;i<M.length;i++){$('m'+i).classList.add('go');await wait(350);const m=M[i],r=rows[i];r.className='new';
+  cells(m).forEach((v,j)=>r.cells[j].textContent=v);if(D.tot)tot+=parseFloat(m[3].slice(1));
+  $('p2').textContent=(i+1)+' added';$('p2').className='pill ok';await wait(350)}
+ if(D.tot){const t=rows[M.length];t.cells[1].textContent='Total';t.cells[2].textContent='$'+tot.toFixed(2)}
+ $('p1').textContent='0 to type';$('p1').className='pill ok';
+ $('done').textContent='Done. From now on, every new email like these lands in your sheet by itself.';
+ b.disabled=false;b.textContent='Watch again ↺';busy=false}
+$('go').addEventListener('click',run);
+$('inbox').addEventListener('click',run);
+$('biz').addEventListener('change',e=>{if(busy)return;location.hash=e.target.value;pick()});
+addEventListener('hashchange',()=>{if(!busy)pick()});
+pick();
+}
+</script>
+</body>
+</html>
