@@ -1,0 +1,13 @@
+# CPMG /tech/ site revision log
+
+Started Dec 10, 2026. Older changes (v2.10 to v2.13) are in the git history and the Change Control artifact.
+
+## Site v2.14 (Dec 10, 2026, 1:45 AM ET) - phone fixes
+Layout only. No page words changed, except the demo plan line below.
+1. How we work: the step dots now sit on their own row, so Back and Next fit on small phones (320 wide). The page no longer slides sideways.
+2. How we work: the step dots have a bigger tap area.
+3. Home, About, Plans, How we work, Tour: the "All services" link at the top has a bigger tap area.
+4. About, Plans, How we work: the long email address wraps instead of running past its box.
+5. Demo dashboard v3.7: the "DEMO" word now fits inside its green square.
+6. Demo dashboard v3.7: the 6 made-up jobs say "2 jobs a month" / "4 jobs a month", not "fixes".
+Checked at 320, 375 and 414 wide: no page scrolls sideways.
