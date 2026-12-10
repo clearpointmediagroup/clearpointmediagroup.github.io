@@ -1,0 +1,97 @@
+v1.1 (Dec 10, 2026, 2:55 AM ET) - CPMG short outreach emails: 1 first email + 2 follow-ups.
+Replaces the long email in outreach_email_v2.2.txt (text v2.3). Plain text. Footer is CPMG_EmailFooter_v1.2 (has links).
+Prices checked on the live /tech/plans-faq/ page Dec 10, 2026: $99/mo = 2 jobs, $149/mo = 4 jobs, first job free.
+
+STATUS
+- Email 1: TEXT APPROVED by Randy Dec 10, 2026, 2:53 AM ET ("Okay, go for it"). Email text v1.0 + footer v1.2.
+  This approves the text only. Sending needs the list and a separate yes from Randy.
+- Email 2: DRAFT - NOT APPROVED.
+- Email 3: DRAFT - NOT APPROVED.
+Do not send anything without Randy's OK.
+
+Timing (suggested, not decided): Email 1 on day 1. Email 2 on day 4. Email 3 on day 8.
+Stop the follow-ups for anyone who replies.
+
+==================================================
+EMAIL 1 - first email  [TEXT APPROVED Dec 10, 2026]
+==================================================
+Subject: Retyping orders into a spreadsheet?
+
+Hi there,
+
+Do you or your staff retype orders or requests from email into a spreadsheet by hand?
+
+I build small setups that do that for you. The request comes in, lands in one tidy list, and the right person is told. Nothing is retyped.
+
+I send a short plan first. Nothing changes until you say yes, and everything stays in your own account.
+
+Your first job is free. Just reply with one sentence about what is slowing you down.
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+915 Brentmoor Dr #1223, Myrtle Beach, SC 29579
+
+Website: https://clearpointmediagroup.github.io/tech/
+Facebook: https://www.facebook.com/profile.php?id=61595065748576
+Instagram: https://www.instagram.com/clearpointmediagroup/
+
+Don't want these emails? Reply STOP (or "no thanks") and we will not email you again.
+
+==================================================
+EMAIL 2 - follow-up 1 (day 4)  [DRAFT - NOT APPROVED]
+==================================================
+Subject: Re: Retyping orders into a spreadsheet?
+
+Hi there,
+
+Following up on my note from last week. Here are a few jobs I do:
+
+- Clean up a messy contact or address list
+- Turn email or paper requests into one Google Sheet
+- Set up email that files itself
+
+A job is up to 1 hour of work. Plans are $99 a month for 2 jobs, or $149 a month for 4 jobs. Your first job is free.
+
+If one of these would save you time, just reply with one line.
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+915 Brentmoor Dr #1223, Myrtle Beach, SC 29579
+
+Website: https://clearpointmediagroup.github.io/tech/
+Facebook: https://www.facebook.com/profile.php?id=61595065748576
+Instagram: https://www.instagram.com/clearpointmediagroup/
+
+Don't want these emails? Reply STOP (or "no thanks") and we will not email you again.
+
+==================================================
+EMAIL 3 - follow-up 2, last note (day 8)  [DRAFT - NOT APPROVED]
+==================================================
+Subject: Re: Retyping orders into a spreadsheet?
+
+Hi there,
+
+This is my last note. I don't want to crowd your inbox.
+
+If retyping, messy lists or a full inbox ever slow you down, just reply to this email. Your first job is free, and nothing changes until you say yes.
+
+Thanks for your time,
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+915 Brentmoor Dr #1223, Myrtle Beach, SC 29579
+
+Website: https://clearpointmediagroup.github.io/tech/
+Facebook: https://www.facebook.com/profile.php?id=61595065748576
+Instagram: https://www.instagram.com/clearpointmediagroup/
+
+Don't want these emails? Reply STOP (or "no thanks") and we will not email you again.
+
+==================================================
+REVISION LOG
+==================================================
+v1.0 (Dec 10, 2026, 1:45 AM ET): first version. 3 short emails, each under 100 words (body + signature, not counting the opt-out and address footer).
+v1.1 (Dec 10, 2026, 2:55 AM ET): Email 1 text approved by Randy. All 3 now use footer v1.2 (address, links, STOP line) in place of the placeholder footer. Email wording unchanged.
