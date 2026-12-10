@@ -11,3 +11,9 @@ Layout only. No page words changed, except the demo plan line below.
 5. Demo dashboard v3.7: the "DEMO" word now fits inside its green square.
 6. Demo dashboard v3.7: the 6 made-up jobs say "2 jobs a month" / "4 jobs a month", not "fixes".
 Checked at 320, 375 and 414 wide: no page scrolls sideways.
+
+## Site v2.15 (Dec 10, 2026, 1:55 AM ET) - links footer
+Randy asked (Dec 10): website, Instagram and Facebook links at the bottom of every page.
+1. Home, About, Plans, How we work, Tour, Demo dashboard (v3.8): a row of big, easy-to-tap links at the bottom: Website, Facebook.
+2. Facebook link is the CPMG Page link already used in the office dashboard (profile.php?id=61595065748576).
+3. Instagram: not added yet. No Instagram link is anywhere in the site code. Add it when Randy gives the link.
