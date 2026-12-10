@@ -343,7 +343,7 @@ function call(fn, args, ok, failed) {
     function (e) { if (failed) failed(); msg('Something went wrong: ' + esc(e && e.message), 'err'); });
 }
 var MINE = { owner: 'owner', reviewer: 'reviewer' };
-var PAGE_VERSION = 'v3.8 (Dec 10, 2026)';  // v3.7: DEMO logo fits its box; plans say jobs, not fixes. v3.8: site links footer
+var PAGE_VERSION = 'v3.9 (Dec 10, 2026)';  // v3.7: DEMO logo fits its box; plans say jobs, not fixes. v3.8: site links footer. v3.9: Instagram link
 var STALE_MS = 3 * 60 * 1000;          // older than this = amber "Not updating"
 var lastOk = 0;                         // time (ms) of the last good refresh
 function clock(d) { var h = d.getHours(), m = d.getMinutes(); return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
@@ -777,6 +777,6 @@ if (PASS) startDash(); else showSignin('');
 setInterval(poll, 20000);                 // refresh every 20 seconds on every screen
 setInterval(drawLive, 15000);             // re-check freshness so the light turns amber on time
 </script>
-<!-- v2.15 (Dec 10, 2026) site links footer. Instagram link to add when Randy gives it. --><style>.social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px auto 24px;padding:0 12px}.social a{display:inline-block;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1px solid #4caf50;border-radius:22px;color:#b5e08f;background:transparent;text-decoration:none;font:600 15px Poppins,Arial,sans-serif}</style><nav class="social" aria-label="ClearPoint Media Group links"><a href="https://clearpointmediagroup.github.io/tech/">Website</a><a href="https://www.facebook.com/profile.php?id=61595065748576" target="_blank" rel="noopener">Facebook</a></nav>
+<!-- v2.15 (Dec 10, 2026) site links footer. Instagram added v2.16. --><style>.social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:24px auto 24px;padding:0 12px}.social a{display:inline-block;min-height:44px;box-sizing:border-box;padding:10px 18px;border:1px solid #4caf50;border-radius:22px;color:#b5e08f;background:transparent;text-decoration:none;font:600 15px Poppins,Arial,sans-serif}</style><nav class="social" aria-label="ClearPoint Media Group links"><a href="https://clearpointmediagroup.github.io/tech/">Website</a><a href="https://www.facebook.com/profile.php?id=61595065748576" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/clearpointmediagroup/" target="_blank" rel="noopener">Instagram</a></nav>
 </body>
 </html>

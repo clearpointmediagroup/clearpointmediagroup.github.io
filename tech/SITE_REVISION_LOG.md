@@ -17,3 +17,9 @@ Randy asked (Dec 10): website, Instagram and Facebook links at the bottom of eve
 1. Home, About, Plans, How we work, Tour, Demo dashboard (v3.8): a row of big, easy-to-tap links at the bottom: Website, Facebook.
 2. Facebook link is the CPMG Page link already used in the office dashboard (profile.php?id=61595065748576).
 3. Instagram: not added yet. No Instagram link is anywhere in the site code. Add it when Randy gives the link.
+
+## Site v2.16 (Dec 10, 2026, 2:00 AM ET) - Instagram link
+1. Added an Instagram button (instagram.com/clearpointmediagroup) next to Website and Facebook.
+   Source: a test email Randy sent himself on Dec 8 (found by another chat). Not opened in a browser to check.
+2. Put the Website / Facebook / Instagram row on the 8 other /tech/ pages too: automations, change-demo, dashboards, email-domain, email-workflow, examples, forms, spreadsheets. Now all 14 /tech/ pages have it.
+3. Facebook link still not checked in a browser.
