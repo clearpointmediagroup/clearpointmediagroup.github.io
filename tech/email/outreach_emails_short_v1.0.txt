@@ -1,0 +1,78 @@
+v1.0 (Dec 10, 2026, 1:45 AM ET) - CPMG short outreach emails: 1 first email + 2 follow-ups.
+Replaces the long email in outreach_email_v2.2.txt (text v2.3). Plain text, no links or buttons.
+Prices checked on the live /tech/plans-faq/ page Dec 10, 2026: $99/mo = 2 jobs, $149/mo = 4 jobs, first job free.
+DRAFT - NOT APPROVED. Do not send without Randy's OK. Mailing address must be filled in before any send.
+
+Timing (suggested, not decided): Email 1 on day 1. Email 2 on day 4. Email 3 on day 8.
+Stop the follow-ups for anyone who replies.
+
+==================================================
+EMAIL 1 - first email
+==================================================
+Subject: Retyping orders into a spreadsheet?
+
+Hi there,
+
+Do you or your staff retype orders or requests from email into a spreadsheet by hand?
+
+I build small setups that do that for you. The request comes in, lands in one tidy list, and the right person is told. Nothing is retyped.
+
+I send a short plan first. Nothing changes until you say yes, and everything stays in your own account.
+
+Your first job is free. Just reply with one sentence about what is slowing you down.
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+
+Not interested? Reply "no thanks" and I will not email again.
+[Business mailing address goes here before any real send]
+
+==================================================
+EMAIL 2 - follow-up 1 (day 4)
+==================================================
+Subject: Re: Retyping orders into a spreadsheet?
+
+Hi there,
+
+Following up on my note from last week. Here are a few jobs I do:
+
+- Clean up a messy contact or address list
+- Turn email or paper requests into one Google Sheet
+- Set up email that files itself
+
+A job is up to 1 hour of work. Plans are $99 a month for 2 jobs, or $149 a month for 4 jobs. Your first job is free.
+
+If one of these would save you time, just reply with one line.
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+
+Not interested? Reply "no thanks" and I will not email again.
+[Business mailing address goes here before any real send]
+
+==================================================
+EMAIL 3 - follow-up 2, last note (day 8)
+==================================================
+Subject: Re: Retyping orders into a spreadsheet?
+
+Hi there,
+
+This is my last note. I don't want to crowd your inbox.
+
+If retyping, messy lists or a full inbox ever slow you down, just reply to this email. Your first job is free, and nothing changes until you say yes.
+
+Thanks for your time,
+
+Randy Turner
+ClearPoint Media Group
+randy.turner@cpmgdata.com
+
+Not interested? Reply "no thanks" and I will not email again.
+[Business mailing address goes here before any real send]
+
+==================================================
+REVISION LOG
+==================================================
+v1.0 (Dec 10, 2026, 1:45 AM ET): first version. 3 short emails, each under 100 words (body + signature, not counting the opt-out and address footer).
