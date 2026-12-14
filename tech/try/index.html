@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClearPoint demo: we set it up for you</title>
-<meta name="claude:search" content="A three-screen demo from ClearPoint Media Group, remote tech help for small business. Done-for-you setup of repeating office chores in the owner's own Gmail and Google Sheets. Screen 1 shows a sample Monday report email with numbers and a chart of who still owes. Screen 2 runs the chore on a messy sample list. Screen 3 is the offer: first job free, $99 a month for 2 jobs, $149 a month for 4 jobs. Sample data is made up.">
+<meta name="claude:search" content="A three-screen demo from ClearPoint Media Group, remote tech help for small business. Done-for-you setup of repeating office chores in the owner's own Gmail and Google Sheets. Screen 1 shows a sample Monday report email with numbers and a chart of who still owes. Screen 2 runs the chore on a messy sample list. Screen 3 is the free first job: what happens next and a short request that opens your email to Randy Turner. No prices on the ending. Sample data is made up.">
 <!--
   CPMG_FlowDemo.html
+  v4.2 (Dec 14, 2026, 7:20 AM ET): Randy: the ending asked for money right after promising a free job ("people will think I'm trying to scam them").
+    Screen 3 is now "Get your free first job": what happens next, a short request (pick a chore, name, business) that opens the owner's own email
+    to randy.turner@cpmgdata.com, already filled in. No prices on the ending; the plans link was taken off too. Screen 2 button now says "Get my free job".
   v4.1 (Dec 14, 2026, 1:00 AM ET): Randy wants dark navy, light blue and green all the way through. White cards and orange are now navy panels; "still owes" is light blue.
   v4.0 (Dec 12, 2026, 6:10 AM ET): Randy left the open calls to Claude. Pick-your-business on screen 1. Two stories: who still owes you (invoice businesses)
     and how last week went (businesses paid at the counter). Randy Turner named as the person who does the work. Word 'Work' replaces 'Job' in the sample list.
@@ -189,6 +192,32 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 .rep3 button.sel{box-shadow:0 0 0 3px var(--navy),0 0 0 4.4px var(--lb),0 0 18px rgba(92,200,255,.45)}
 .plan span{color:var(--green)}
 .tb i{background:#2c4f8f}
+
+/* ---------- v4.2: free first job request (Randy, Dec 14) ---------- */
+.next{margin-top:14px;padding:10px 13px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1.5px var(--line) inset}
+.next .ct{margin-top:0;color:var(--lb)}
+.next .how{margin-top:2px;font-size:14.5px}
+.next .how b{color:var(--lb);box-shadow:0 0 0 1.8px var(--lb),0 0 10px rgba(92,200,255,.35)}
+.ask{display:block;margin-top:4px;padding:12px 13px 13px;background:var(--panel)}
+.ask .ct{margin-top:0;color:var(--green)}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.picks button{font-size:13px;font-weight:700;color:var(--muted);padding:8px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset;min-height:36px}
+.picks button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
+.ask label small{font-weight:600;color:var(--dim)}
+.ask label{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ask input,.ask textarea{display:block;width:100%;margin-top:4px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);background:#071634;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;resize:none}
+.ask input:focus,.ask textarea:focus{outline:none;border-color:var(--lb);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
+.ask textarea::placeholder{color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask .cta{margin-top:14px}
+.note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}.note b{color:var(--text)}
+.err{font-size:13px;font-weight:700;color:var(--lb);margin-top:8px}
+.sent{margin-top:14px;padding:12px 13px;border-radius:14px;font-size:14px;line-height:1.45;color:var(--muted);box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.2)}
+.sent b{display:block;color:var(--green);font-size:15.5px;margin-bottom:3px}
+.sent .addr{display:block;color:var(--text);font-weight:800;margin-top:4px;word-break:break-all}
+.copy{margin-top:8px;font-size:13px;font-weight:800;color:var(--lb);padding:7px 12px;border-radius:10px;box-shadow:0 0 0 1.5px var(--lb) inset}
+#s3 .tiny a{color:var(--lb)}
+#s3 .small{margin-top:12px}
 </style>
 </head>
 <body>
@@ -243,41 +272,53 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
     </div>
     <div class="foot">
       <button class="cta" id="send"></button>
-      <button class="cta hide" id="cost" data-go="3">See what it costs &#8250;</button>
+      <button class="cta hide" id="cost" data-go="3">Get my free job &#8250;</button>
       <p class="tiny">Demo. Names and numbers are made up.</p>
     </div>
   </section>
 
-  <!-- SCREEN 3: offer -->
+  <!-- SCREEN 3: your free first job (v4.2) -->
   <section class="scr" id="s3">
     <div class="head">
-      <div class="free">Your first job is <em>free.</em></div>
-      <p class="how"><span><b>1</b> Tell us one chore you repeat.</span><span><b>2</b> We set it up for you.</span><span><b>3</b> You say OK. Then it runs by itself.</span></p>
+      <div class="free">Get your first job <em>free.</em></div>
+      <p class="sub">One chore, set up for you. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
     </div>
     <div class="vis">
-      <div class="chart">
-        <div class="ct">One chore, every Monday (example)</div>
-        <div class="tb"><span>You do it</span><i id="tb1"><b>52 times a year</b></i></div>
-        <div class="tb z"><span>We set it up</span><i id="tb2"><b>0 times</b></i></div>
+      <form class="ask glow" id="ask" novalidate>
+        <div class="ct">Step 1: tap the chore you want gone</div>
+        <div class="picks" id="picks" role="group" aria-label="Pick a chore">
+          <button type="button" data-c="A Monday report like this one">Monday report</button>
+          <button type="button" data-c="Clean up a messy list">Clean up a list</button>
+          <button type="button" data-c="Sort and file my emails">Sort my emails</button>
+          <button type="button" data-c="A form that fills a sheet">A form</button>
+          <button type="button" data-c="">Something else</button>
+        </div>
+        <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every Monday I copy sales into a sheet"></textarea></label>
+        <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
+        <p class="err hide" id="err">Tap a chore first.</p>
+        <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
+        <p class="note">Step 2: your email opens, all filled in. <b>Press Send.</b> That is it.</p>
+      </form>
+      <div class="sent hide" id="sent">
+        <b>Almost done: press Send in your email.</b>
+        Randy reads every request and writes back. No email opened? Write to
+        <span class="addr">randy.turner@cpmgdata.com</span>
+        <button type="button" class="copy" id="copy">Copy address</button>
       </div>
-      <div class="then">More chores? Each one is a job (up to 1 hour).</div>
-      <div class="plans">
-        <div class="plan"><b>$99 <small>a month</small></b><span>2 jobs each month</span></div>
-        <div class="plan"><b>$149 <small>a month</small></b><span>4 jobs each month</span></div>
+      <div class="next">
+        <div class="ct">After you press Send</div>
+        <p class="how"><span><b>1</b> Randy emails you back with a plan.</span><span><b>2</b> You say OK. Randy sets it up in your Google account.</span><span><b>3</b> It runs by itself. Yours to keep.</span></p>
       </div>
-      <div class="who"><b>Who does the work:</b> Randy Turner. One person. You email Randy. Randy answers.</div>
-      <p class="small">No new app. It is yours to keep, in your own Google account. We do not log into your other apps. You approve each change. Terms in writing before you pay.</p>
+      <p class="small">No new app. We do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
     </div>
     <div class="foot">
-      <a class="cta" id="claim" href="https://clearpointmediagroup.github.io/tech/plans-faq/" target="_blank" rel="noopener">Get my free job &#8250;</a>
-      <p class="tiny">Next: a page that shows where to email us your one chore.</p>
-      <button class="again" id="again">Watch it again</button>
+            <button class="again" id="again">Watch it again</button>
     </div>
   </section>
 </div>
 
 <script>
-/* CPMG_FlowDemo v4.0 (Dec 12, 2026). Plain JS. No data leaves the page. */
+/* CPMG_FlowDemo v4.2 (Dec 14, 2026, 7:20 AM ET). Plain JS. No data leaves the page. */
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
@@ -391,8 +432,23 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
       [].forEach.call(row.querySelectorAll('span:not(:first-child)'),function(sp,c){if((spec.col!==undefined&&spec.col===c)||(spec.rows&&spec.rows.indexOf(i)>=0))sp.classList.add('hlc')})});
   });
 
-  /* ----- screen 3 ----- */
-  function chart3(){$('tb1').style.width='0';$('tb2').style.width='0';later(function(){$('tb1').style.width='100%';$('tb2').style.width='2%'},REDUCE?0:300)}
+  /* ----- screen 3: free first job request (v4.2). Opens the owner's own email; nothing is sent from this page. ----- */
+  var TO='randy.turner@cpmgdata.com';
+  $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    [].forEach.call($('picks').children,function(x){x.classList.toggle('on',x===b)});
+    var c=b.getAttribute('data-c');$('fChore').value=c;$('err').classList.add('hide');
+    $('lChore').classList.toggle('hide',!!c);if(!c)$('fChore').focus()});
+  $('ask').addEventListener('submit',function(e){e.preventDefault();
+    var chore=$('fChore').value.trim(),name=$('fName').value.trim();
+    if(!chore){$('err').classList.remove('hide');if(!$('lChore').classList.contains('hide'))$('fChore').focus();return}
+    var subj='Free first job request'+(name?' - '+name:'');
+    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+'\nPlease email me back.\n';
+    $('sent').classList.remove('hide');
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  });
+  $('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='Copied'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,function(){})}else{ok()}});
+  function chart3(){}
   $('again').addEventListener('click',function(){show(1)});
 
   /* ----- moving between screens ----- */
