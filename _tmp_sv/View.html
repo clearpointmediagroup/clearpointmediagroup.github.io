@@ -365,6 +365,7 @@ function paintLight(){
   else if (off) { dot='off'; txt='PAUSED · read ' + readAt; tag='PAUSED'; cls='paused'; }
   else if (on) { dot=''; txt='LIVE · read ' + readAt; tag='LIVE'; cls='on'; }
   else { dot='off'; txt='Data live · sender switch not shown yet · read ' + readAt; tag='DATA LIVE'; cls='paused'; }
+  if (lastOk && lastErr) txt += ' · last try failed: ' + lastErr;
   el.innerHTML = '<span class="dotp ' + dot + '"></span>' + esc(txt);
   el.style.color = dot==='' ? 'var(--green)' : (dot==='off' ? 'var(--warn)' : '#ff7a8a');
   lt.className = 'live ' + cls; lt.textContent = tag;
@@ -383,7 +384,8 @@ function pull(){
     isLive = true; lastOk = Date.now(); lastErr = '';
     var openDet = document.getElementById('detail').style.display === 'block';
     build(); paintLight();
-  }).withFailureHandler(function(e){ setBusy(false); lastErr = e.message; paintLight(); }).cpmgViewData();
+    try { console.log('CPMG view: read ok ' + readAt); } catch(x){}
+  }).withFailureHandler(function(e){ setBusy(false); lastErr = e.message; try { console.log('CPMG view: read FAILED ' + e.message); } catch(x){} paintLight(); }).cpmgViewData();
 }
 if (typeof google !== 'undefined' && google.script && google.script.run) { pull(); setInterval(pull, 30000); setInterval(paintLight, 5000); }
 build();
