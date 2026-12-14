@@ -215,6 +215,10 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 .sent{margin-top:14px;padding:12px 13px;border-radius:14px;font-size:14px;line-height:1.45;color:var(--muted);box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.2)}
 .sent b{display:block;color:var(--green);font-size:15.5px;margin-bottom:3px}
 .sent .addr{display:block;color:var(--text);font-weight:800;margin-top:4px;word-break:break-all}
+.sent.got{font-size:15px}.sent.got b{font-size:18px}
+a.copy{display:inline-block;text-decoration:none;margin-right:6px}
+.cta[disabled]{opacity:.7;animation:none}
+.err{scroll-margin:90px}
 .copy{margin-top:8px;font-size:13px;font-weight:800;color:var(--lb);padding:7px 12px;border-radius:10px;box-shadow:0 0 0 1.5px var(--lb) inset}
 #s3 .tiny a{color:var(--lb)}
 #s3 .small{margin-top:12px}
@@ -285,7 +289,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
     </div>
     <div class="vis">
       <form class="ask glow" id="ask" novalidate>
-        <div class="ct">Step 1: tap the chore you want gone</div>
+        <div class="ct">Tap the chore you want gone</div>
         <div class="picks" id="picks" role="group" aria-label="Pick a chore">
           <button type="button" data-c="A Monday report like this one">Monday report</button>
           <button type="button" data-c="Clean up a messy list">Clean up a list</button>
@@ -295,18 +299,25 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
         </div>
         <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every Monday I copy sales into a sheet"></textarea></label>
         <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
-        <p class="err hide" id="err">Tap a chore first.</p>
+        <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: pat@patsplumbing.com"></label>
+        <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="err hide" id="err" role="alert">Tap a chore first.</p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
-        <p class="note">Step 2: your email opens, all filled in. <b>Press Send.</b> That is it.</p>
+        <p class="note" id="note">One tap. <b>Randy gets it and emails you back.</b></p>
       </form>
-      <div class="sent hide" id="sent">
-        <b>Almost done: press Send in your email.</b>
-        Randy reads every request and writes back. No email opened? Write to
+      <div class="sent got hide" id="got" role="status" tabindex="-1">
+        <b>&#10004; Got it. Your free job request is in.</b>
+        Randy reads every request and writes back by email. You do not need to do anything else.
+      </div>
+      <div class="sent hide" id="sent" role="alert" tabindex="-1">
+        <b>That did not go through from this page.</b>
+        Your request was not sent yet. Email it to Randy instead:
         <span class="addr">randy.turner@cpmgdata.com</span>
+        <a class="copy" id="mailto" href="mailto:randy.turner@cpmgdata.com">Open my email</a>
         <button type="button" class="copy" id="copy">Copy address</button>
       </div>
       <div class="next">
-        <div class="ct">After you press Send</div>
+        <div class="ct">What happens next</div>
         <p class="how"><span><b>1</b> Randy emails you back with a plan.</span><span><b>2</b> You say OK. Randy sets it up in your Google account.</span><span><b>3</b> It runs by itself. Yours to keep.</span></p>
       </div>
       <p class="small">No new app. We do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
@@ -318,7 +329,11 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 </div>
 
 <script>
-/* CPMG_FlowDemo v4.4 (Dec 14, 2026, 7:50 AM ET). Plain JS.
+/* CPMG_FlowDemo v4.5 (Dec 14, 2026, 8:15 AM ET). Plain JS.
+   v4.5: the free-job button no longer needs an email app. It sends the request (chore, name, contact,
+   and the email-link code if there is one) straight to CPMG's request counter and shows "Got it" only
+   when the counter answers. If it cannot get through, it shows Randy's address, a Copy button and an
+   "Open my email" link. The button always does something, even with no chore picked.
    v4.4: the step counter is called without cookies (works when signed in to several Google accounts).
    v4.3: step counter for email links. Only when the page was opened from an owner's email link
    (?r=10-letter code), it tells CPMG's counter which step was reached (opened, ran, finished,
@@ -446,20 +461,39 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
       [].forEach.call(row.querySelectorAll('span:not(:first-child)'),function(sp,c){if((spec.col!==undefined&&spec.col===c)||(spec.rows&&spec.rows.indexOf(i)>=0))sp.classList.add('hlc')})});
   });
 
-  /* ----- screen 3: free first job request (v4.2). Opens the owner's own email; nothing is sent from this page. ----- */
+  /* ----- screen 3: free first job request (v4.5). Sent only when the visitor presses the button. ----- */
   var TO='randy.turner@cpmgdata.com';
   $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     [].forEach.call($('picks').children,function(x){x.classList.toggle('on',x===b)});
     var c=b.getAttribute('data-c');$('fChore').value=c;$('err').classList.add('hide');
     $('lChore').classList.toggle('hide',!!c);if(!c)$('fChore').focus()});
+  /* v4.5: send the request to CPMG's counter. done(true) only when the counter answers "ok". */
+  function sendAsk(chore,name,contact,done){
+    var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);done(ok)}
+    var tm=setTimeout(function(){end(false)},15000);
+    if(!HIT||!window.fetch){end(false);return}
+    var q=function(k,v){return '&'+k+'='+encodeURIComponent(v)};
+    var u=HIT+'?t=q'+q('r',REF)+q('chore',chore)+q('name',name)+q('contact',contact)+q('hp',$('fHp').value)+q('x',Date.now());
+    try{fetch(u,{credentials:'omit',cache:'no-store'}).then(function(r){return r.text()}).then(function(x){end(String(x).trim()==='ok')}).catch(function(){end(false)})}catch(e){end(false)}
+  }
+  if(REF){$('tContact').innerHTML='A better email or phone for you <small>(you can skip this)</small>'}
+  var BUSY=false;
   $('ask').addEventListener('submit',function(e){e.preventDefault();
-    var chore=$('fChore').value.trim(),name=$('fName').value.trim();
-    if(!chore){$('err').classList.remove('hide');if(!$('lChore').classList.contains('hide'))$('fChore').focus();return}
+    if(BUSY)return;
+    var chore=$('fChore').value.trim(),name=$('fName').value.trim(),contact=$('fContact').value.trim();
+    if(!REF&&!contact){$('err').textContent='Add your email or phone so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();return}
+    $('err').classList.add('hide');$('sent').classList.add('hide');
+    if(!chore)chore='Not picked yet. Ask me.';
     var subj='Free first job request'+(name?' - '+name:'');
-    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
+    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+(contact?'Reach me at: '+contact+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
+    $('mailto').href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
     hit('f');
-    $('sent').classList.remove('hide');
-    location.href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    BUSY=true;var btn=$('claim'),was=btn.innerHTML;btn.disabled=true;btn.textContent='Sending your request...';
+    sendAsk(chore,name,contact,function(ok){
+      BUSY=false;btn.disabled=false;
+      if(ok){$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus();$('got').scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'})}catch(e){}}
+      else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus();$('sent').scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'})}catch(e){}}
+    });
   });
   $('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='Copied'}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,function(){})}else{ok()}});
