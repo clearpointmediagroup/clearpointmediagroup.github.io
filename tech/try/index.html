@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A three-screen demo from ClearPoint Media Group, remote tech help for small business. Done-for-you setup of repeating office chores in the owner's own Gmail and Google Sheets. Screen 1 shows a sample Monday report email with numbers and a chart of who still owes. Screen 2 runs the chore on a messy sample list. Screen 3 is the offer: first job free, $99 a month for 2 jobs, $149 a month for 4 jobs. Sample data is made up.">
 <!--
   CPMG_FlowDemo.html
+  v4.1 (Dec 14, 2026, 1:00 AM ET): Randy wants dark navy, light blue and green all the way through. White cards and orange are now navy panels; "still owes" is light blue.
   v4.0 (Dec 12, 2026, 6:10 AM ET): Randy left the open calls to Claude. Pick-your-business on screen 1. Two stories: who still owes you (invoice businesses)
     and how last week went (businesses paid at the counter). Randy Turner named as the person who does the work. Word 'Work' replaces 'Job' in the sample list.
   v3.1 (Dec 12, 2026, 5:35 AM ET): after a 20-owner panel. Says the list can come from any app, and that we do not log into other apps and you approve each change.
@@ -163,6 +164,31 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 }
 @media (max-height:640px){h1{font-size:23px}.sub{font-size:14px;margin-top:5px}.free{font-size:27px}.gr span{padding:4px 6px}.vis{margin-top:10px}}
 @media (prefers-reduced-motion:reduce){.cta{animation:none}.scr.on{animation:none}.br i,.tb i{transition:none}}
+
+/* ---------- v4.1: navy, light blue and green all the way through (Randy, Dec 14) ---------- */
+:root{--lb:#5cc8ff;--panel:#0b1f4a;--panel2:#10295e;--line:#1f3d7a}
+.mailcard,.gs,.plan,.rep3 button.lit{background:var(--panel)!important;color:var(--text)!important}
+.mh{border-bottom-color:var(--line)}
+.mh .av{background:var(--green2)}
+.mh b,.tile b,.gs .ttl,.plan b,.rep3 button.lit b{color:var(--text)!important}
+.mh small,.mh time,.tile small,.ct,.lg,.gs .ttl small,.plan b small,.rep3 button.lit small{color:var(--muted)!important}
+.lg em{color:var(--dim)}
+.tile{background:var(--panel2)}
+.tile.owe,.rep3 button.lit.owe{background:#0d3460!important;box-shadow:inset 0 0 0 1.5px var(--lb)}
+.tile.owe b,.br.owe span:last-child,.rep3 button.lit.owe b{color:var(--lb)!important}
+.br{color:var(--text)}
+.br i,.lg i{background:var(--green2)}
+.br.owe i,.lg .o i{background:var(--lb)}
+.gr{border-top-color:var(--line)}
+.gr span{border-left-color:var(--line)}
+.gr span:first-child,.gr.let span{background:#081838;color:var(--dim)}
+.gr.hd span:not(:first-child){background:var(--panel2);color:var(--muted)}
+.gr .bad,.gr.dup span:not(:first-child){background:#123a6e;color:var(--lb)}
+.gr .fix{background:#0e4a3a;color:var(--green)}
+#rows .hlc{background:#1a4f8f!important;color:#eaf6ff!important}
+.rep3 button.sel{box-shadow:0 0 0 3px var(--navy),0 0 0 4.4px var(--lb),0 0 18px rgba(92,200,255,.45)}
+.plan span{color:var(--green)}
+.tb i{background:#2c4f8f}
 </style>
 </head>
 <body>
