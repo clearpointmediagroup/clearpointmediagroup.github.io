@@ -318,11 +318,23 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 </div>
 
 <script>
-/* CPMG_FlowDemo v4.2 (Dec 14, 2026, 7:20 AM ET). Plain JS. No data leaves the page. */
+/* CPMG_FlowDemo v4.3 (Dec 14, 2026, 8:00 AM ET). Plain JS.
+   v4.3: step counter for email links. Only when the page was opened from an owner's email link
+   (?r=10-letter code), it tells CPMG's counter which step was reached (opened, ran, finished,
+   free-job screen, free-job tap). The code is a scramble, not an email. Nothing typed is sent.
+   Without ?r= nothing leaves the page. v4.2 (7:20 AM ET): free-job ending. */
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
   var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* step counter (v4.3) */
+  var HIT='';
+  var REF=(location.search.match(/[?&]r=([a-f0-9]{10})(?:&|$)/)||[])[1]||'';
+  var HITS={};
+  function hit(t){if(!HIT||!REF||HITS[t])return;HITS[t]=1;var u=HIT+'?t='+t+'&r='+REF;
+    try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(e){}
+    try{new Image().src=u}catch(e){}}
+  hit('c');
   function money(n){return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   function whole(n){return '$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
   /* STORY 1: who still owes you. One made-up week. Row 3 is a double of row 1. */
@@ -405,7 +417,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
   function litK(k){var b=$('rep3').children[k];b.classList.add('lit');b.querySelector('b').textContent=M.kpi[k][0]}
   function finish(){
     [].forEach.call($('rows').querySelectorAll('.fix'),function(sp){sp.classList.remove('fix')});
-    S.state=2;$('gs').classList.add('ok');$('gsT').textContent=M.title+' (clean)';
+    S.state=2;hit('d');$('gs').classList.add('ok');$('gsT').textContent=M.title+' (clean)';
     $('mail').classList.add('on');$('cost').classList.remove('hide');
     $('h2').innerHTML='Done. <em>You did not touch it.</em>';
     $('leg').textContent='Tap a number to see where it comes from.';
@@ -413,7 +425,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
   }
   function fire(){
     if(S.state===1)return;
-    reset2();S.state=1;$('send').classList.add('hide');
+    reset2();S.state=1;hit('r');$('send').classList.add('hide');
     var step=REDUCE?0:380,rows=$('rows').children,n=M.messy.length;
     M.messy.forEach(function(r,i){later(function(){var el=rows[i];el.classList.add('now');cleanRow(el,i,true);later(function(){el.classList.remove('now')},step)},i*step+60)});
     var t=n*step+450;
@@ -442,7 +454,8 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
     var chore=$('fChore').value.trim(),name=$('fName').value.trim();
     if(!chore){$('err').classList.remove('hide');if(!$('lChore').classList.contains('hide'))$('fChore').focus();return}
     var subj='Free first job request'+(name?' - '+name:'');
-    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+'\nPlease email me back.\n';
+    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
+    hit('f');
     $('sent').classList.remove('hide');
     location.href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
   });
@@ -459,7 +472,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
     window.scrollTo(0,0);
     if(n===1)paint1();
     if(n===2)reset2();
-    if(n===3)chart3();
+    if(n===3){chart3();hit('v')}
   }
   document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();show(+g.getAttribute('data-go'))}});
   $('back').addEventListener('click',function(){show(S.scr-1)});
