@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPMG Owner Email Sender · View Only</title>
+<meta name="claude:search" content="A view-only dashboard for a daily outreach email sender. It shows the send days with sent counts, a table of today's recipients with business, town, type and status, and a button that previews the real email at computer or phone size. Dark navy look with light blue and green accents.">
+<!--
+View.html (CPMG_SenderView web app)
+Version Live v1.0 · Dec 14, 2026, 8:40 AM ET · Claude for Randy Turner (CPMG)
+WHAT IT IS: a VIEW-ONLY screen for the new owner email sender (Apps Script "CPMG_OutreachSender v1.3"
+in the CPMGDATA account). It shows who gets Email 1 v1.4 each day, sent / not sent, and the real email.
+It has NO buttons that send, hold, schedule or change anything.
+DATA: names come from the "CPMG Send Queue" Google Sheet (CPMGDATA). Status was read at the time shown on screen.
+When this same file runs as a CPMGDATA web app (later, with Randy's OK), it reads the Sheet live instead.
+REVISION LOG
+v1.1 live (Dec 14, 2026, 8:40 AM ET): Randy: "I need a refresh button" and a sign it is really querying. Added Refresh button and a spinning "Reading now…" while each read runs.
+v1.0 live (Dec 14, 2026, 8:50 AM ET): LIVE version served by the CPMGDATA web app CPMG_SenderView. Reads the Sheet every 30 seconds; pulsing green light when the sender is ON and the data is fresh.
+v1.1 (Dec 14, 2026, 6:58 AM ET): Randy: the demo button and pictures in "See email" must open and run the demo. Email now shows on the page itself (no inner frame) with live links; page table styles kept off the email.
+v1.0 (Dec 14, 2026, 6:45 AM ET): first version. Snapshot of the queue read 6:44 AM ET.
+-->
+<style>
+:root{--navy:#071634;--navy2:#0b1f4a;--line:#1f3d7a;--blue:#5cc8ff;--green:#35f0a0;--text:#eef4ff;--dim:#a6b9da;--warn:#ffd166;--red:#ff7a8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:15px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--navy2);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:21px;color:var(--green)}
+.tag{border:1px solid var(--blue);color:var(--blue);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:bold}
+.ver{margin-left:auto;text-align:right;font-size:12px;color:var(--dim)}
+body.wide main{max-width:none}
+main{max-width:1180px;margin:0 auto;padding:16px 18px 40px}
+h2{color:var(--green);font-size:20px;margin:18px 0 10px}
+.banner{border:2px solid var(--green);border-radius:12px;padding:14px 18px;background:rgba(53,240,160,.07)}
+.banner b.big{font-size:20px;color:var(--green)}
+.banner p{margin:6px 0 0;color:var(--text);line-height:1.5}
+.src{font-size:12px;color:var(--dim);margin-top:6px}
+.live{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-left:8px}
+.live.on{background:var(--green);color:#04210f}
+.live.paused{background:var(--warn);color:#2a1f00}.live.stale{background:#ff7a8a;color:#2a0006}
+.dotp{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 0 rgba(53,240,160,.7);animation:pulse 1.6s infinite}
+.dotp.off{animation:none;background:var(--warn);box-shadow:none}.dotp.bad{animation:none;background:#ff7a8a;box-shadow:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,240,160,.75)}70%{box-shadow:0 0 0 12px rgba(53,240,160,0)}100%{box-shadow:0 0 0 0 rgba(53,240,160,0)}}
+@media (prefers-reduced-motion:reduce){.dotp{animation:none}}.live.snap{background:var(--warn);color:#2a1f00}
+.steps{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:16px 10px;margin-top:14px;background:var(--navy2);position:relative}
+.step{flex:1;text-align:center;position:relative}
+.step .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-weight:bold;background:var(--navy)}
+.step.on .dot{border-color:var(--green);color:#04210f;background:var(--green);box-shadow:0 0 12px var(--green)}
+.step.done .dot{border-color:var(--blue);color:var(--navy);background:var(--blue)}
+.step .t{font-weight:bold;color:var(--dim)}.step.on .t{color:var(--green)}.step.done .t{color:var(--blue)}
+.step .s{font-size:12px;color:var(--dim);margin-top:2px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{min-width:118px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center;background:var(--navy2);cursor:pointer;color:var(--text)}
+.day:hover{border-color:var(--blue)}
+.day.sel{border:2px solid var(--green);box-shadow:0 0 10px rgba(53,240,160,.4)}
+.day .d{font-weight:bold}.day .n{font-size:13px;color:var(--blue);margin-top:4px}.day .x{font-size:11px;color:var(--dim)}
+.day.held{border-style:dashed;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--navy2)}
+.tile .v{font-size:30px;font-weight:bold;color:var(--text)}.tile .l{color:var(--dim);font-size:13px}
+.tile.g .v{color:var(--green)}.tile.b .v{color:var(--blue)}
+.tablebox{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:620px;background:var(--navy2)}
+.tablebox table{border-collapse:collapse;width:100%;font-size:14px}
+.tablebox th{position:sticky;top:0;background:#0e2758;color:var(--blue);text-align:left;padding:9px 10px;font-size:13px;z-index:1}
+.tablebox td{padding:8px 10px;border-top:1px solid #16305f;vertical-align:middle}
+.tablebox tr:hover td{background:rgba(92,200,255,.06)}
+.st{font-weight:bold;white-space:nowrap}.st.sent{color:var(--green)}.st.wait{color:var(--warn)}.st.fail{color:var(--red)}.st.held{color:var(--dim)}
+.ok{color:var(--green);font-weight:bold}
+.btn{background:transparent;border:1px solid var(--blue);color:var(--blue);border-radius:18px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--blue);color:var(--navy)}
+.btn.g{border-color:var(--green);color:var(--green)}.btn.g:hover{background:var(--green);color:#04210f}
+.note{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.5}
+.row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#modal{display:none;position:fixed;inset:0;background:rgba(2,8,24,.85);z-index:25;overflow:auto}
+#modal .box{max-width:700px;margin:24px auto;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mh{font-size:14px;line-height:1.7;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.mh b{color:var(--blue);display:inline-block;width:70px}
+.frame{display:flex;justify-content:center;background:#071634;border-radius:8px;padding:0}
+#emailBox{width:640px;max-width:100%;background:#071634;border-radius:8px}
+#emailBox.phone{width:390px}
+#emailBox img{max-width:100%;height:auto}
+#emailBox table{font-size:inherit}
+.banner.hold{border-color:var(--warn);background:rgba(255,209,102,.08)}.banner.hold b.big{color:var(--warn)}
+.holdtag{display:inline-block;background:var(--warn);color:#2a1f00;font-weight:bold;border-radius:20px;padding:3px 10px;font-size:12px;margin-left:8px}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--navy2);cursor:pointer;text-align:left;color:var(--text);font:inherit}
+.metric:hover{border-color:var(--blue)}.metric.sel{border:2px solid var(--green);box-shadow:0 0 10px rgba(53,240,160,.35)}
+.metric .v{font-size:26px;font-weight:bold;color:var(--green)}.metric .l{font-size:13px;color:var(--text)}.metric .q{font-size:11px;color:var(--dim);margin-top:2px}
+.tablebox tbody tr{cursor:pointer}
+.chip{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:bold}
+.chip.y{background:rgba(53,240,160,.15);color:var(--green)}.chip.n{color:var(--dim)}.chip.r{background:rgba(255,122,138,.15);color:var(--red)}
+#detail{display:none;position:fixed;inset:0;background:rgba(2,8,24,.85);z-index:15;overflow:auto}
+#detail .box{max-width:620px;margin:24px auto;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px;margin:10px 0}.dl b{color:var(--blue);font-weight:normal}
+.tl{list-style:none;padding:0;margin:8px 0}.tl li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #16305f}
+.tl .ic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:bold;border:2px solid var(--line);color:var(--dim)}
+.tl .ic.y{background:var(--green);border-color:var(--green);color:#04210f}.tl .when{margin-left:auto;color:var(--dim);font-size:13px}
+.clear{margin-left:8px}
+@media (max-width:900px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}.hide-s{display:none}.steps{flex-wrap:wrap}}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--blue);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#refBtn[disabled]{opacity:.5;cursor:wait}
+</style>
+</head>
+<body>
+<header>
+  <h1>Owner Email Sender</h1>
+  <span class="tag">VIEW ONLY · nothing here sends</span>
+  <button class="btn" id="refBtn" onclick="pull(true)">&#x21bb; Refresh</button>
+  <span id="readingNow" style="display:none;color:var(--blue);font-size:13px"><span class="spin"></span> Reading now…</span>
+  <button class="btn g" id="fsBtn" onclick="toggleFs()">&#x26F6; Full screen</button>
+  <div id="liveLight" style="font-weight:bold;font-size:14px"></div>
+  <div class="ver">CPMG_OwnerSender_View Live v1.1 · Dec 14, 2026, 8:40 AM ET<br><span id="readAt"></span></div>
+</header>
+<main>
+  <div class="banner">
+    <b class="big">Picture Email 1 v1.4 · "Your weekly busywork, done and kept running"</b>
+    <span id="liveTag" class="live snap">SNAPSHOT</span><span id="holdTag" class="holdtag" style="display:none">ON HOLD</span>
+    <p id="bannerText"></p>
+    <div class="src">Sends from randy.turner@cpmgdata.com (CPMGDATA account) by the Apps Script "CPMG_OutreachSender v1.3" (code v1.4). Settings I read there<span id="setAt"></span>: email = v1.4, sending = <b id="setLive"></b>, email-address check = done. 10 emails per run, a run every 10 minutes, 25 seconds apart, 100 a day max, weekdays from 8 AM ET.</div>
+  </div>
+
+  <div class="steps" id="steps"></div>
+
+  <h2>Results <span style="font-size:13px;color:var(--dim);font-weight:normal">· tap a number to see those owners, then tap an owner for the details</span></h2>
+  <div class="metrics" id="metrics"></div>
+  <div class="note" id="trackNote"></div>
+
+  <h2>Free-job requests <span style="font-size:13px;color:var(--dim);font-weight:normal">· sent from the demo, newest first</span></h2>
+  <div class="tablebox" style="max-height:360px"><table><thead><tr><th>When</th><th>Business</th><th>Chore</th><th>Name</th><th>Contact</th><th class="hide-s">Emailed to you</th></tr></thead><tbody id="fjBody"></tbody></table></div>
+
+  <h2>Send days <span style="font-size:13px;color:var(--dim);font-weight:normal">· tap a day to see its names (view only)</span></h2>
+  <div class="days" id="days"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <h2 id="listTitle"></h2><div id="clearBox"></div>
+  <div class="row2" style="margin-bottom:8px"><button class="btn g" onclick="openEmail(-1)">&#9654; See the email (real size)</button><span class="note" style="margin:0">Every owner gets the same email. Only the "To" line changes.</span></div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>#</th><th>Business</th><th class="hide-s">Owner</th><th>Town</th><th class="hide-s">Type</th><th>Email</th><th>Status</th><th class="hide-s">Opened</th><th class="hide-s">Demo</th><th class="hide-s">Reply</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <div class="note" id="foot"></div>
+</main>
+
+<div id="detail" onclick="if(event.target.id==='detail')closeDetail()">
+  <div class="box" id="detailBox"></div>
+</div>
+
+<div id="modal" onclick="if(event.target.id==='modal')closeEmail()">
+  <div class="box">
+    <div class="row2" style="justify-content:space-between;margin-bottom:8px">
+      <b style="color:var(--green)">The real email (v1.4)</b>
+      <span><button class="btn" onclick="setW(640)">Computer size</button> <button class="btn" onclick="setW(390)">Phone size</button> <button class="btn g" onclick="closeEmail()">Close</button></span>
+    </div>
+    <div class="mh" id="mhead"></div>
+    <div class="frame"><div id="emailBox"></div></div>
+    <div class="note">Shown from the approved file CPMG_Email1_v1.4.html with its 2 pictures inside, the same files the sender reads from the Gmail draft "CPMG email1 assets v1.4". The button and both pictures open the live demo in a new tab, the same as for an owner.</div>
+  </div>
+</div>
+
+<script>
+/* ===== DATA (filled in when the file is built) ===== */
+var SNAP = [];            // rows: [send_date,email,first,last,business,trade,city,state,status,sent_at,note,dns]
+var SNAP_AT = "not read yet";    // when the rows were read
+var EMAIL_HTML = "";
+var SUBJECT = "Your weekly busywork, done and kept running";
+var DAYS = [["2026-12-14","Mon","Dec 14"],["2026-12-15","Tue","Dec 15"],["2026-12-16","Wed","Dec 16"],["2026-12-17","Thu","Dec 17"],["2026-12-18","Fri","Dec 18"]];
+var CAP = 100;
+var TRACK = [];          // Tracking tab rows: email,business,sent_at,delivered,opens,first_open,clicked,first_click,ran_demo,finished_demo,free_job_screen,free_job_tap,reply_type,reply_at,code,last_step
+var EVENTS = [];        // Events tab rows: time,code,step,from
+var STATE = {};
+var FJ = [];                // Free job requests tab rows: time,code,owner_email,business,chore,name,contact,note_emailed          // {live: true/false, read: "when the sender settings were read"}
+var METRICS = [
+  ['sent','Sent','Exact',function(r,k){return r[8]==='SENT';}],
+  ['delivered','Delivered','Good: counted unless a bounce comes back',function(r,k){return k&&k[3]==='yes';}],
+  ['bounced','Bounced','Good',function(r,k){return k&&/^BOUNCED/.test(k[3]);}],
+  ['opened','Opened','Rough: Apple Mail opens everything; some apps hide pictures',function(r,k){return k&&+k[4]>0;}],
+  ['clicked','Clicked the demo','Good, not exact: robots that test links are left out',function(r,k){return k&&+k[6]>0;}],
+  ['ran','Ran the demo','Strong',function(r,k){return k&&+k[8]>0;}],
+  ['finished','Finished the demo','Strong',function(r,k){return k&&+k[9]>0;}],
+  ['screen','Saw free-job screen','Strong',function(r,k){return k&&+k[10]>0;}],
+  ['tap','Tapped free job','Strong',function(r,k){return k&&+k[11]>0;}],
+  ['freejob','Free-job email in','Exact',function(r,k){return k&&k[12]==='FREE-JOB EMAIL';}],
+  ['replied','Replied','Exact',function(r,k){return k&&k[12]==='REPLY';}],
+  ['stop','Asked to stop','Exact',function(r,k){return k&&k[12]==='STOP';}]
+];
+var mf = null;
+function trackOf(r){ var e = String(r[1]).toLowerCase(); for (var i=0;i<TRACK.length;i++) if (String(TRACK[i][0]).toLowerCase()===e) return TRACK[i]; return null; }
+
+var rows = SNAP, readAt = SNAP_AT, isLive = false, sel = null;
+
+function etToday(){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+function etHour(){ return Number(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(new Date())); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function dayOf(r){ return String(r[0]).slice(0,10); }
+function sentOn(r){ return String(r[9]||'').slice(0,10); }
+
+function build(){
+  var today = etToday();
+  if (!sel) sel = DAYS.some(function(d){return d[0]===today;}) ? today : DAYS[0][0];
+  document.getElementById('readAt').textContent = (isLive ? 'Live · read ' : 'Snapshot · read ') + readAt;
+  paintLight();
+
+  // counts per day
+  var per = {}; DAYS.forEach(function(d){ per[d[0]] = {planned:0,sent:0,failed:0}; });
+  var spares = 0, spareUsed = 0, batch2 = 0;
+  rows.forEach(function(r){
+    var d = dayOf(r), st = String(r[8]||'');
+    if (per[d]) { per[d].planned++; if (st==='SENT') per[d].sent++; if (st==='FAILED') per[d].failed++; }
+    if (d==='SPARE'){ spares++; var n=String(r[10]||''); if(n.indexOf('spare used ')===0){ spareUsed++; var u=n.slice(11,21); if(per[u]){ if(st==='SENT') per[u].sent++; if(st==='FAILED') per[u].failed++; } } }
+    if (d==='BATCH2') batch2++;
+  });
+
+  // banner + steps
+  var t = per[today], h = etHour(), stepIx, bt;
+  if (!t) { stepIx = 0; bt = 'No send today. Next send day is shown below.'; }
+  else if (t.sent >= Math.min(CAP,t.planned)) { stepIx = 3; bt = 'Today is done: ' + t.sent + ' sent.'; }
+  else if (t.sent > 0) { stepIx = 2; bt = 'Sending now: ' + t.sent + ' of ' + t.planned + ' sent.'; }
+  else if (h < 8) { stepIx = 1; bt = 'Not started yet. Today\'s ' + t.planned + ' start at 8 AM ET.'; }
+  else { stepIx = 1; bt = 'It is past 8 AM ET and this screen shows 0 sent. ' + (isLive ? 'The first run may not have happened yet.' : 'This is a snapshot, so it may be behind.'); }
+  if (!isLive) bt += ' This screen is a snapshot read at ' + readAt + '. It does not update by itself yet.';
+  var held = STATE.live === false;
+  document.querySelector('.banner').className = 'banner' + (held ? ' hold' : '');
+  document.getElementById('holdTag').style.display = held ? 'inline-block' : 'none';
+  if (held) { stepIx = 0; bt = 'ON HOLD. Nothing is going out to owners right now. The sender\'s on/off switch was OFF when I read it (' + STATE.read + '). ' + (STATE.reason || '') + ' ' + (isLive ? '' : 'Snapshot read ' + readAt + '.'); }
+  document.getElementById('setAt').textContent = STATE.read ? ' at ' + STATE.read : '';
+  document.getElementById('setLive').textContent = STATE.live === false ? 'OFF (on hold)' : 'ON';
+  document.getElementById('bannerText').textContent = bt;
+  var st = [[STATE.live===false?'On hold':'Resting',STATE.live===false?'Waiting for your go':'No send right now'],['Waiting to start','Starts 8 AM ET'],['Sending','10 every 10 minutes'],['Done for today','Up to 100 a day']];
+  document.getElementById('steps').innerHTML = st.map(function(s,i){
+    var c = i===stepIx ? 'on' : (i<stepIx ? 'done':'');
+    return '<div class="step '+c+'"><div class="dot">'+(i<stepIx?'&#10003;':(i+1))+'</div><div class="t">'+s[0]+'</div><div class="s">'+s[1]+'</div></div>';
+  }).join('');
+
+  // day strip
+  var dh = DAYS.map(function(d){
+    var p = per[d[0]], isT = d[0]===today;
+    return '<div class="day'+(d[0]===sel?' sel':'')+'" onclick="pick(\''+d[0]+'\')"><div class="d">'+(isT?'Today · ':'')+d[1]+'</div><div class="x">'+d[2]+'</div><div class="n">'+p.sent+' of '+p.planned+' sent</div></div>';
+  }).join('');
+  dh += '<div class="day held'+(sel==='SPARE'?' sel':'')+'" onclick="pick(\'SPARE\')"><div class="d">Spares</div><div class="x">fill in if someone says STOP</div><div class="n">'+spares+' ready · '+spareUsed+' used</div></div>';
+  dh += '<div class="day held"><div class="d">Batch 2</div><div class="x">held, no send day</div><div class="n">'+batch2+' names</div></div>';
+  document.getElementById('days').innerHTML = dh;
+
+  // tiles for selected day
+  var p = per[sel] || {planned:0,sent:0,failed:0};
+  var pool = rows.filter(function(r){ return dayOf(r)!=='BATCH2'; });
+  document.getElementById('metrics').innerHTML = METRICS.map(function(m){
+    var n = pool.filter(function(r){ return m[3](r, trackOf(r)); }).length;
+    return '<button class="metric'+(mf===m[0]?' sel':'')+'" onclick="pickMetric(\''+m[0]+'\')"><div class="v">'+n+'</div><div class="l">'+m[1]+'</div><div class="q">'+m[2]+'</div></button>';
+  }).join('');
+  var fjs = FJ.slice().sort(function(a,b){ return String(b[0]).localeCompare(String(a[0])); });
+  document.getElementById('fjBody').innerHTML = fjs.length ? fjs.map(function(x){
+    var isTest = /^TEST/.test(x[3]) || String(x[2]).toLowerCase()==='randy.turner@cpmgdata.com' || String(x[6]).toLowerCase()==='randy.turner@cpmgdata.com';
+    var row = null; rows.forEach(function(r,i){ if (String(r[1]).toLowerCase()===String(x[2]).toLowerCase()) row = i; });
+    return '<tr' + (row!==null ? ' onclick="openDetail('+row+')"' : '') + '><td>' + esc(String(x[0]).slice(5,16)) + '</td><td>' + (isTest ? '<span class="chip n">TEST (you)</span>' : esc(x[3]||x[2]||'not linked to an email')) + '</td><td>' + esc(x[4]) + '</td><td>' + esc(x[5]) + '</td><td>' + esc(x[6]) + '</td><td class="hide-s">' + esc(x[7]) + '</td></tr>';
+  }).join('') : '<tr><td colspan="6" style="color:var(--dim)">No requests yet.</td></tr>';
+  var robo = [0,0]; pool.forEach(function(r){ var k = trackOf(r); if (k) { robo[0] += +k[16]||0; robo[1] += +k[17]||0; } });
+  var test = TRACK.filter(function(k){ return /^TEST/.test(k[1]); });
+  document.getElementById('trackNote').textContent = 'From the "Tracking" and "Totals" tabs of the CPMG Send Queue Sheet, read ' + readAt + '. The Tracking tab is rebuilt every 10 minutes, so the newest sends show up in these numbers a little later. Owners only. Set aside as robots, not counted: ' + robo[0] + ' picture loads, ' + robo[1] + ' clicks.' + (test.length ? ' Not counted: ' + test.length + ' test row for you (' + test.map(function(k){return k[0] + ', opened ' + k[4] + ', clicked ' + k[6];}).join('; ') + ').' : '');
+  var list = rows.filter(function(r){ return sel==='SPARE' ? dayOf(r)==='SPARE' : (dayOf(r)===sel || String(r[10]||'').indexOf('spare used '+sel)===0); });
+  var dayName = sel==='SPARE' ? 'Spares' : (DAYS.filter(function(d){return d[0]===sel;})[0]||['','',''])[1]+' '+(DAYS.filter(function(d){return d[0]===sel;})[0]||['','',''])[2];
+  var waiting = list.filter(function(r){return !r[8];}).length;
+  document.getElementById('tiles').innerHTML =
+    tile(sel==='SPARE'?list.length:p.planned, sel===today?'Going out today':(sel==='SPARE'?'Spare names':'Going out '+dayName),'') +
+    tile(sel==='SPARE'?list.filter(function(r){return r[8]==='SENT';}).length:p.sent,'Sent','g') +
+    tile(waiting,'Not sent yet','b') +
+    tile(sel==='SPARE'?list.filter(function(r){return r[8]==='FAILED';}).length:p.failed,'Failed','');
+  document.getElementById('listTitle').textContent = (sel===today?'Today\'s emails · ':dayName+' · ') + list.length + ' names';
+  document.getElementById('clearBox').innerHTML = '';
+  if (mf) {
+    var M = METRICS.filter(function(m){return m[0]===mf;})[0];
+    list = pool.filter(function(r){ return M[3](r, trackOf(r)); });
+    document.getElementById('listTitle').textContent = M[1] + ' · ' + list.length + ' owners (all send days)';
+    document.getElementById('clearBox').innerHTML = '<button class="btn g" onclick="pickMetric(null)">&#8592; Back to the day list</button>' + (list.length ? '' : '<div class="note">No owners here yet. Nothing has been sent to owners.</div>');
+  }
+
+  document.getElementById('tbody').innerHTML = list.map(function(r,i){
+    var s = String(r[8]||''), cls = s==='SENT'?'sent':(s==='FAILED'?'fail':(dayOf(r)==='SPARE'&&!r[10]?'held':'wait'));
+    var label = s==='SENT' ? 'Sent '+esc(String(r[9]).slice(11,16)) : (s==='FAILED' ? 'Failed' : (dayOf(r)==='SPARE'&&!r[10] ? 'Spare' : 'Waiting'));
+    var dns = r[11] ? (String(r[11]).indexOf('PASS')===0 ? '<span class="ok">Passed</span>' : esc(r[11])) : '<span style="color:var(--dim)">not shown</span>';
+    var idx = rows.indexOf(r), k = trackOf(r);
+    var op = k && +k[4]>0 ? '<span class="chip y">'+esc(k[4])+'x</span>' : '<span class="chip n">—</span>';
+    var dm = !k ? '<span class="chip n">—</span>' : (+k[11]>0 ? '<span class="chip y">Tapped free job</span>' : (+k[10]>0 ? '<span class="chip y">Free-job screen</span>' : (+k[9]>0 ? '<span class="chip y">Finished</span>' : (+k[8]>0 ? '<span class="chip y">Ran</span>' : (+k[6]>0 ? '<span class="chip y">Clicked</span>' : '<span class="chip n">—</span>')))));
+    var rp = k && k[12] ? '<span class="chip '+(k[12]==='STOP'?'r':'y')+'">'+esc(k[12]==='FREE-JOB EMAIL'?'Free-job email':(k[12]==='STOP'?'Stop':'Replied'))+'</span>' : '<span class="chip n">—</span>';
+    return '<tr onclick="openDetail('+idx+')"><td>'+(i+1)+'</td><td>'+esc(r[4])+'</td><td class="hide-s">'+esc((r[2]+' '+r[3]).trim())+'</td><td>'+esc(r[6])+', '+esc(r[7])+'</td><td class="hide-s">'+esc(r[5])+'</td><td>'+esc(r[1])+'</td><td class="st '+cls+'">'+label+'</td><td class="hide-s">'+op+'</td><td class="hide-s">'+dm+'</td><td class="hide-s">'+rp+'</td><td><button class="btn" onclick="event.stopPropagation();openEmail('+idx+')">See email</button></td></tr>';
+  }).join('');
+
+  document.getElementById('foot').innerHTML = 'Where these numbers come from: the "CPMG Send Queue" Google Sheet in the CPMGDATA account (status column), read ' + esc(readAt) + (isLive?' (live, every 30 seconds)':' (snapshot)') + '. "Address check" is the sender\'s own email-address (DNS) check, from the same Sheet\'s "DNS check" tab. Stop list (CPMG_OptOut_Log) had 0 names when read. Tap any row to see that owner\'s details. This screen cannot send, hold or change anything.';
+}
+function tile(v,l,c){ return '<div class="tile '+c+'"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>'; }
+function pick(d){ sel = d; mf = null; build(); }
+function pickMetric(k){ mf = (mf===k) ? null : k; build(); document.getElementById('listTitle').scrollIntoView({behavior:'smooth',block:'start'}); }
+function openDetail(idx){
+  var r = rows[idx], k = trackOf(r), s = String(r[8]||'');
+  var steps = [
+    ['Sent', s==='SENT', r[9]],
+    ['Delivered (no bounce came back)', k && k[3]==='yes', ''],
+    ['Opened' + (k && +k[4]>1 ? ' (' + k[4] + ' times)' : ''), k && +k[4]>0, k && k[5]],
+    ['Clicked the demo', k && +k[6]>0, k && k[7]],
+    ['Ran the demo', k && +k[8]>0, ''],
+    ['Finished the demo', k && +k[9]>0, ''],
+    ['Saw the free-job screen', k && +k[10]>0, ''],
+    ['Tapped the free-job button', k && +k[11]>0, ''],
+    [k && k[12]==='STOP' ? 'Asked to stop' : (k && k[12]==='FREE-JOB EMAIL' ? 'Free-job email came in' : 'Replied'), !!(k && k[12]), k && k[13]]
+  ];
+  var code = k ? k[14] : '', ev = EVENTS.filter(function(e){ return code && e[1]===code; });
+  var day = dayOf(r); var dn = (DAYS.filter(function(d){return d[0]===day;})[0]||[day,'',day]);
+  document.getElementById('detailBox').innerHTML =
+    '<div class="row2" style="justify-content:space-between"><b style="color:var(--green);font-size:19px">' + esc(r[4]) + '</b><button class="btn g" onclick="closeDetail()">Close</button></div>' +
+    '<div class="dl"><b>Owner</b><span>' + esc((r[2]+' '+r[3]).trim()) + '</span><b>Email</b><span>' + esc(r[1]) + '</span><b>Town</b><span>' + esc(r[6]) + ', ' + esc(r[7]) + '</span><b>Type</b><span>' + esc(r[5]) + '</span><b>Send day</b><span>' + esc(day==='SPARE' ? 'Spare' : dn[1] + ' ' + dn[2]) + '</span><b>Address check</b><span>' + (String(r[11]).indexOf('PASS')===0 ? '<span class="ok">Passed</span>' : esc(r[11]||'not shown')) + '</span></div>' +
+    '<h2 style="font-size:17px;margin:12px 0 4px">What happened</h2><ul class="tl">' + steps.map(function(x){
+      return '<li><span class="ic ' + (x[1]?'y':'') + '">' + (x[1]?'&#10003;':'') + '</span><span>' + esc(x[0]) + '</span><span class="when">' + (x[1] ? esc(x[2]||'') : 'not yet') + '</span></li>'; }).join('') + '</ul>' +
+    (k && (k[16] || k[17]) ? '<div class="note">Set aside, not counted: ' + esc(k[16]||0) + ' picture load(s) right on arrival (mail app, not a person), ' + esc(k[17]||0) + ' click(s) in the first 2 minutes with no demo step after (mail security robot). A demo step is the surest sign of a real person.</div>' : '') +
+    (ev.length ? '<div class="note">Every raw hit, robot hits included (' + ev.length + '): ' + ev.map(function(e){var w={s:'sent',o:'opened',c:'clicked the demo',r:'ran the demo',d:'finished the demo',v:'saw free-job screen',f:'tapped free job',q:'sent a free-job request'}[e[2]]||e[2];return esc(e[0]) + ' ' + esc(w);}).join(' · ') + '</div>' : '<div class="note">' + (k ? 'No tracked steps yet.' : 'Not sent yet, so there is nothing to track.') + '</div>') +
+    (function(){ var reqs = FJ.filter(function(x){ return (code && x[1]===code) || String(x[2]).toLowerCase()===String(r[1]).toLowerCase(); });
+      return reqs.length ? '<h2 style="font-size:17px;margin:12px 0 4px">Free-job request' + (reqs.length>1?'s':'') + '</h2>' + reqs.map(function(x){ return '<div class="dl"><b>When</b><span>' + esc(x[0]) + '</span><b>Chore</b><span>' + esc(x[4]) + '</span><b>Name</b><span>' + esc(x[5]) + '</span><b>Contact</b><span>' + esc(x[6]) + '</span></div>'; }).join('') : ''; })() +
+    '<div class="row2" style="margin-top:12px"><button class="btn g" onclick="openEmail(' + idx + ')">&#9654; See the email this owner gets</button></div>';
+  document.getElementById('detail').style.display = 'block';
+}
+function fsLabel(){ var on = !!document.fullscreenElement || document.body.classList.contains('wide'); document.getElementById('fsBtn').innerHTML = on ? '&#x2715; Exit full screen' : '&#x26F6; Full screen'; }
+function toggleFs(){
+  var on = !!document.fullscreenElement || document.body.classList.contains('wide');
+  if (on) { document.body.classList.remove('wide'); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){}); fsLabel(); return; }
+  document.body.classList.add('wide');
+  try { var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+  fsLabel();
+}
+document.addEventListener('fullscreenchange', function(){ if (!document.fullscreenElement) document.body.classList.remove('wide'); fsLabel(); });
+function closeDetail(){ document.getElementById('detail').style.display = 'none'; }
+
+function openEmail(idx){
+  var r = idx>=0 ? rows[idx] : null;
+  document.getElementById('mhead').innerHTML =
+    '<b>From</b> Randy Turner &lt;randy.turner@cpmgdata.com&gt;<br>' +
+    '<b>To</b> ' + (r ? esc(r[1]) + ' &nbsp;<span style="color:var(--dim)">(' + esc(r[4]) + ')</span>' : '<span style="color:var(--dim)">each owner on the list</span>') + '<br>' +
+    '<b>Subject</b> ' + esc(SUBJECT);
+  var box = document.getElementById('emailBox');
+  if (!EMAIL_HTML) {
+    box.innerHTML = '<p style="padding:20px;color:#a6b9da">Loading the real email…</p>';
+    google.script.run.withSuccessHandler(function(h){ EMAIL_HTML = h; openEmail(idx); })
+      .withFailureHandler(function(e){ box.innerHTML = '<p style="padding:20px;color:#ff7a8a">Could not load the email: ' + esc(e.message) + '</p>'; }).cpmgViewEmail();
+    document.getElementById('modal').style.display = 'block';
+    return;
+  }
+  box.innerHTML = EMAIL_HTML;
+  box.querySelectorAll('a[href]').forEach(function(a){ a.target = '_blank'; a.rel = 'noopener'; });
+  document.getElementById('modal').style.display = 'block';
+}
+function closeEmail(){ document.getElementById('modal').style.display = 'none'; }
+function setW(w){ document.getElementById('emailBox').className = w<500 ? 'phone' : ''; }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(document.getElementById('modal').style.display==='block') closeEmail(); else closeDetail(); } });
+
+/* LIVE: read the Sheet through the web app every 30 seconds. Read-only. */
+var lastOk = 0, lastErr = '';
+function paintLight(){
+  var el = document.getElementById('liveLight'), lt = document.getElementById('liveTag');
+  var age = lastOk ? (Date.now() - lastOk) / 1000 : 1e9;
+  var fresh = age < 120, on = STATE.live === true, off = STATE.live === false;
+  var txt, dot, tag, cls;
+  if (!lastOk) { dot='bad'; txt = lastErr ? 'NOT READ: ' + lastErr : 'Reading…'; tag='READING'; cls='snap'; }
+  else if (!fresh) { dot='bad'; txt='STALE · last read ' + readAt + (lastErr ? ' · ' + lastErr : ''); tag='STALE'; cls='stale'; }
+  else if (off) { dot='off'; txt='PAUSED · read ' + readAt; tag='PAUSED'; cls='paused'; }
+  else if (on) { dot=''; txt='LIVE · read ' + readAt; tag='LIVE'; cls='on'; }
+  else { dot='off'; txt='Data live · sender switch not shown yet · read ' + readAt; tag='DATA LIVE'; cls='paused'; }
+  el.innerHTML = '<span class="dotp ' + dot + '"></span>' + esc(txt);
+  el.style.color = dot==='' ? 'var(--green)' : (dot==='off' ? 'var(--warn)' : '#ff7a8a');
+  lt.className = 'live ' + cls; lt.textContent = tag;
+}
+var busy = false;
+function setBusy(b){ busy = b; document.getElementById('readingNow').style.display = b ? 'inline' : 'none'; document.getElementById('refBtn').disabled = b; }
+function pull(){
+  if (busy) return;
+  if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+  setBusy(true);
+  google.script.run.withSuccessHandler(function(s){
+    setBusy(false);
+    var d = JSON.parse(s);
+    rows = d.rows; TRACK = d.track; EVENTS = d.events; FJ = d.fj; STATE = d.state || {}; readAt = d.readAt;
+    if (d.lastSentMs && d.readMs - d.lastSentMs < 12*60*1000) { STATE.live = true; STATE.bySends = true; }
+    isLive = true; lastOk = Date.now(); lastErr = '';
+    var openDet = document.getElementById('detail').style.display === 'block';
+    build(); paintLight();
+  }).withFailureHandler(function(e){ setBusy(false); lastErr = e.message; paintLight(); }).cpmgViewData();
+}
+if (typeof google !== 'undefined' && google.script && google.script.run) { pull(); setInterval(pull, 30000); setInterval(paintLight, 5000); }
+build();
+</script>
+</body>
+</html>
