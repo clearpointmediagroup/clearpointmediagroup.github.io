@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Randy's Recipe Box</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A big-print recipe box app. Search recipes by name, ingredient or category, open one to see its ingredients, toppings, steps and tips, and tap a circle to check off each item or step. Dark navy page with green headings and colorful icons, like a digital recipe card file or cookbook.">
+<style>
+/* Recipe Box web v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
+:root{color-scheme:dark;--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--green-dim:#1f7a41;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a;--body:"Atkinson Hyperlegible","Verdana","Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--navy);color:var(--text);font-family:var(--body);font-size:21px;line-height:1.45}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
+h1{font-size:34px;line-height:1.15;margin:0;color:var(--green)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px}
+.bar h1{flex:1}
+.back{font:inherit;font-size:20px;font-weight:700;color:var(--navy);background:var(--green);border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
+.status{font-size:16px;color:var(--soft);margin:0;min-height:22px}
+.search{width:100%;font:inherit;font-size:22px;padding:14px 16px;border-radius:14px;border:3px solid var(--green);background:var(--panel);color:var(--text)}
+.search::placeholder{color:var(--soft)}
+.search:focus{outline:3px solid var(--tan);outline-offset:2px}
+</style>
+<header class="bar">
+  <button class="back" id="back" type="button" hidden>&larr; All</button>
+  <h1 id="title">📖 Randy's Recipe Box</h1>
+</header>
+<p class="status" id="status">Loading recipes...</p>
+
+<style>
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;margin-bottom:12px}
+.card:focus-visible{outline:3px solid var(--tan)}
+.card .big{font-size:40px;flex:0 0 48px;text-align:center}
+.card b{display:block;font-size:24px;color:var(--green)}
+.card span{font-size:17px;color:var(--soft)}
+.ask{display:block;width:100%;margin-top:12px;padding:16px 12px;border-radius:14px;border:0;background:#2e9e4f;color:#fff;font:inherit;font-size:22px;font-weight:700;cursor:pointer}
+.ask:disabled{opacity:.6;cursor:wait}
+.askmsg{margin:10px 0 0;color:var(--tan);font-size:19px}
+.banner{background:#3a2f12;border:2px solid var(--tan);color:var(--tan);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:19px}
+.empty{background:var(--panel);border:2px dashed var(--line);border-radius:14px;padding:16px;color:var(--soft)}
+</style>
+<section id="listView">
+  <input class="search" id="q" type="search" placeholder="🔍 Search recipes or ingredients" autocomplete="off" aria-label="Search recipes">
+  <button class="ask" id="ask" type="button" hidden></button>
+  <p class="askmsg" id="askmsg" hidden></p>
+  <div id="list" style="margin-top:14px"></div>
+</section>
+
+<style>
+h2{font-size:25px;margin:0;padding:10px 14px;background:var(--green-dim);color:#eafff0;border-radius:10px 10px 0 0}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:12px;margin-bottom:18px}
+ul{list-style:none;margin:0;padding:0}
+button.row{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);padding:13px 14px;cursor:pointer}
+li:first-child button.row{border-top:0}
+button.row:focus-visible{outline:3px solid var(--tan);outline-offset:-3px}
+.dot{flex:0 0 30px;height:30px;margin-top:1px;border:3px solid var(--green);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:var(--navy)}
+button.row[aria-pressed="true"] .dot{background:var(--green)}
+button.row[aria-pressed="true"] .dot::after{content:"\2713"}
+button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-through}
+.ico{flex:0 0 34px;font-size:28px;line-height:1.15;text-align:center}
+.amt{color:var(--tan);font-weight:700}
+.stepn{color:var(--green);font-weight:700}
+.time{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:999px;background:var(--navy);border:1px solid var(--green-dim);color:var(--tan);font-size:18px;font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.fact{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.fact b{display:block;font-size:24px;color:var(--tan)}
+.fact span{font-size:17px;color:var(--soft)}
+.intro{color:var(--soft);font-size:19px;margin:0 0 14px}
+.notes p{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
+.notes p:first-of-type{border-top:0}
+.btn{display:block;width:100%;text-align:center;margin:0 0 12px;padding:18px 12px;border-radius:14px;font:inherit;font-size:22px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.green{background:#2e9e4f;color:#fff}
+.btn.plain{background:none;border:2px solid var(--green-dim);color:var(--text);font-size:19px}
+.ver{display:block;text-align:center;font-size:15px;color:var(--soft)}
+</style>
+<section id="recipeView" hidden></section>
+
+<footer><span class="ver">Recipe Box web v1.0 &middot; Dec 14, 2026 &middot; 6:35 AM</span></footer>
+</main>
+
+<script>
+(function(){
+  var recipes=[], checks={}, db=null, current=null;
+  var $=function(id){return document.getElementById(id)};
+  var listView=$('listView'), recipeView=$('recipeView'), list=$('list'), q=$('q'), back=$('back'), title=$('title'), status=$('status');
+
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function say(t){ status.textContent=t; }
+
+  function haystack(r){
+    var parts=[r.title,r.category,r.intro];
+    (r.ingredients||[]).concat(r.toppings||[]).forEach(function(i){ parts.push(i.amt, i.text); });
+    return parts.join(' ').toLowerCase();
+  }
+
+  function renderList(){
+    list.textContent='';
+    var term=(q.value||'').trim().toLowerCase();
+    var shown=recipes.filter(function(r){ return !term || haystack(r).indexOf(term)>=0; })
+      .sort(function(a,b){ return String(a.title).localeCompare(String(b.title)); });
+    if(preview && preview.title){ var pb=el('button','card'); pb.type='button'; pb.appendChild(el('div','big','📝')); var pt=el('div'); pt.appendChild(el('b',null,'Not saved: '+preview.title)); pt.appendChild(el('span',null,'Tap to look it over and save it')); pb.appendChild(pt); pb.addEventListener('click',function(){ location.hash='new'; }); list.appendChild(pb); }
+    if(!recipes.length){ list.appendChild(el('div','empty','No recipes yet. Ask Claude to add one.')); return; }
+    if(!shown.length){ list.appendChild(el('div','empty','No recipe matches "'+q.value+'". Try another word.')); return; }
+    shown.forEach(function(r){
+      var b=el('button','card'); b.type='button';
+      b.appendChild(el('div','big',r.emoji||'🍽️'));
+      var t=el('div'); t.appendChild(el('b',null,r.title));
+      t.appendChild(el('span',null,[r.category, r.servings? r.servings+' servings':null, r.total].filter(Boolean).join(' · ')));
+      b.appendChild(t);
+      b.addEventListener('click',function(){ location.hash='r-'+r.id; });
+      list.appendChild(b);
+    });
+  }
+
+  function row(r, kind, item, inner){
+    var li=el('li'), b=el('button','row'); b.type='button';
+    var key=r.id+'__'+item.id;
+    b.setAttribute('aria-pressed', checks[key]?'true':'false');
+    b.dataset.key=key;
+    b.appendChild(el('span','dot'));
+    b.appendChild(el('span','ico',item.ico||'•'));
+    var txt=el('span','txt'); inner(txt); b.appendChild(txt);
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed', on?'true':'false');
+      if(on) checks[key]=1; else delete checks[key];
+      try{ localStorage.setItem('rb-checks-v1',JSON.stringify(checks)); }catch(e){}
+      if(db){
+        var d=db.doc('checks/'+key);
+        (on? d.set({on:true,recipe:r.id,item:item.id,at:Date.now()}) : d.delete())
+          .then(function(){ say('Check marks saved on all your devices.'); })
+          .catch(function(){ say('That check mark did not save online. Try again.'); });
+      }
+    });
+    li.appendChild(b); return li;
+  }
+
+  function section(head){ var s=el('div','box'); s.appendChild(el('h2',null,head)); return s; }
+
+  function renderRecipe(r){
+    recipeView.textContent='';
+    if(r.facts && r.facts.length){
+      var f=el('div','facts');
+      r.facts.forEach(function(x){ var d=el('div','fact'); d.appendChild(el('b',null,x.big)); d.appendChild(el('span',null,x.small)); f.appendChild(d); });
+      recipeView.appendChild(f);
+    }
+    if(r.intro) recipeView.appendChild(el('p','intro',r.intro));
+    function itemList(head, items){
+      if(!items || !items.length) return;
+      var s=section(head), ul=el('ul');
+      items.forEach(function(i){ ul.appendChild(row(r,'i',i,function(t){ if(i.amt){ t.appendChild(el('span','amt',i.amt)); t.appendChild(document.createTextNode(' ')); } t.appendChild(document.createTextNode(i.text)); })); });
+      s.appendChild(ul); recipeView.appendChild(s);
+    }
+    itemList('🛒 Ingredients', r.ingredients);
+    if(r.steps && r.steps.length){
+      var s=section('🍳 Steps'), ul=el('ul');
+      r.steps.forEach(function(st,n){ ul.appendChild(row(r,'s',st,function(t){
+        t.appendChild(el('span','stepn',(n+1)+'. '+(st.title||'')+(st.title?'.':'')));
+        t.appendChild(document.createTextNode(' '+st.text));
+        if(st.time){ t.appendChild(el('br')); t.appendChild(el('span','time',st.time)); }
+      })); });
+      s.appendChild(ul); recipeView.appendChild(s);
+    }
+    itemList('🥣 Toppings', r.toppings);
+    if(r.notes && r.notes.length){
+      var n=section('💡 Tips'); n.classList.add('notes');
+      r.notes.forEach(function(p){ n.appendChild(el('p',null,p)); });
+      recipeView.appendChild(n);
+    }
+    if(r.sheet && /^https:\/\//.test(r.sheet)){
+      var a=el('a','btn green','📊 Open the spreadsheet'); a.href=r.sheet; a.target='_blank'; a.rel='noopener';
+      recipeView.appendChild(a);
+    }
+    var clr=el('button','btn plain','Clear all check marks'); clr.type='button';
+    clr.addEventListener('click',function(){
+      Object.keys(checks).forEach(function(k){
+        if(k.indexOf(r.id+'__')===0){ delete checks[k]; }
+      });
+      try{ localStorage.setItem('rb-checks-v1',JSON.stringify(checks)); }catch(e){}
+      renderRecipe(r);
+    });
+    recipeView.appendChild(clr);
+    if(r.version) recipeView.appendChild(el('span','ver',r.version));
+  }
+
+  function route(){
+    if(location.hash==='#new'){ if(preview){ renderPreview(); return; } location.hash=''; return; }
+    var m=/^#r-([A-Za-z0-9_-]+)$/.exec(location.hash||'');
+    var r=m && recipes.filter(function(x){ return x.id===m[1]; })[0];
+    if(r){
+      current=r; listView.hidden=true; recipeView.hidden=false; back.hidden=false;
+      title.textContent=(r.emoji?r.emoji+' ':'')+r.title; renderRecipe(r); window.scrollTo(0,0);
+    } else {
+      current=null; listView.hidden=false; recipeView.hidden=true; back.hidden=true;
+      title.textContent="📖 Randy's Recipe Box"; renderList();
+    }
+  }
+
+  function repaintChecks(){
+    document.querySelectorAll('button.row').forEach(function(b){ b.setAttribute('aria-pressed', checks[b.dataset.key]?'true':'false'); });
+  }
+
+
+  var preview=null; try{ preview=JSON.parse(localStorage.getItem('rb-preview')||'null'); }catch(e){ preview=null; }
+  var sample=null, askBtn=$('ask'), askMsg=$('askmsg'), askCtl=null;
+  function slug(t){ return String(t||'recipe').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'recipe'; }
+  function updateAsk(){
+    var term=(q.value||'').trim();
+    askBtn.hidden=!term || !sample;
+    askBtn.textContent='🤖 Ask Claude for a "'+term+'" recipe';
+  }
+  var ASK=function(term){ return 'You write recipes for a home cook. Find or create the best home-style recipe for: "'+term+'".\n'
+   +'Use plain, simple words a 5th grader can follow, US cups/tablespoons/pounds/ounces, and Fahrenheit.\n'
+   +'Reply with ONLY one JSON object, no other text, in exactly this shape:\n'
+   +'{"title":"...","emoji":"one food emoji","category":"e.g. Beef, Main Dish","servings":6,"total":"about 1 hour",'
+   +'"intro":"one short sentence","facts":[{"big":"6","small":"servings"},{"big":"20 min","small":"prep"},{"big":"1 hr","small":"cook"}],'
+   +'"ingredients":[{"id":"i1","ico":"emoji","amt":"2 cups","text":"flour"}],'
+   +'"steps":[{"id":"s1","ico":"emoji","title":"Short name","text":"What to do, 1 to 3 short sentences.","time":"10 minutes"}],'
+   +'"toppings":[{"id":"t1","ico":"emoji","text":"..."}],"notes":["emoji Short tip: ..."]}\n'
+   +'Toppings may be an empty list. "time" may be left out of a step with no wait. Number ids in order. Up to 16 ingredients and 14 steps. '
+   +'If the request is not food or a recipe, reply {"error":"short reason"}.'; };
+  function cleanRecipe(r){
+    if(!r || typeof r!=='object' || r.error || !r.title) return null;
+    function arr(a){ return Array.isArray(a)? a.filter(function(x){return x&&typeof x==='object'}).slice(0,30) : []; }
+    var out={title:String(r.title).slice(0,80), emoji:String(r.emoji||'🍽️').slice(0,4), category:String(r.category||'').slice(0,60),
+      servings:r.servings, total:String(r.total||'').slice(0,40), intro:String(r.intro||'').slice(0,300),
+      facts:arr(r.facts).slice(0,3).map(function(f){return {big:String(f.big||''),small:String(f.small||'')}}),
+      ingredients:arr(r.ingredients).map(function(x,n){return {id:'i'+(n+1),ico:String(x.ico||'•').slice(0,4),amt:String(x.amt||''),text:String(x.text||'')}}),
+      steps:arr(r.steps).map(function(x,n){var o={id:'s'+(n+1),ico:String(x.ico||'•').slice(0,4),title:String(x.title||''),text:String(x.text||'')}; if(x.time) o.time=String(x.time); return o;}),
+      toppings:arr(r.toppings).map(function(x,n){return {id:'t'+(n+1),ico:String(x.ico||'•').slice(0,4),text:String(x.text||'')}}),
+      notes:(Array.isArray(r.notes)?r.notes:[]).slice(0,8).map(String),
+      version:'Found by Claude · '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+    return out.ingredients.length && out.steps.length ? out : null;
+  }
+  askBtn.addEventListener('click',function(){
+    var term=(q.value||'').trim(); if(!term || !sample) return;
+    if(askCtl) askCtl.abort(); askCtl=new AbortController();
+    askBtn.disabled=true; askMsg.hidden=false; askMsg.textContent='Claude is looking up "'+term+'"... this takes about 20 to 60 seconds.';
+    sample.json(ASK(term),{signal:askCtl.signal}).then(function(r){
+      var c=cleanRecipe(r);
+      if(!c){ askMsg.textContent=(r&&r.error)? 'Claude says: '+String(r.error) : 'Claude could not make that recipe. Try other words.'; return; }
+      askMsg.hidden=true; preview=c; try{localStorage.setItem('rb-preview',JSON.stringify(c));}catch(e){} location.hash='new';
+    }).catch(function(e){
+      var m={not_granted:'Claude was not allowed to answer. Tap the button again and choose Allow.',rate_limited:'Too many asks right now. Wait a minute and try again.',
+        invalid_json:'Claude\'s answer came back garbled. Tap the button to try again.',refused:'Claude would not answer that. Try other words.',cancelled:''};
+      askMsg.textContent=(e && m[e.code]!=null)? m[e.code] : 'Something went wrong. Tap the button to try again.';
+      if(e && (e.code==='sampling_disabled'||e.code==='capability_disabled')){ sample=null; updateAsk(); }
+    }).then(function(){ askBtn.disabled=false; });
+  });
+  function renderPreview(){
+    var r=preview; current=r; listView.hidden=true; recipeView.hidden=false; back.hidden=false;
+    title.textContent=(r.emoji?r.emoji+' ':'')+r.title;
+    var tmp={}; for(var k in r) tmp[k]=r[k]; tmp.id='new';
+    renderRecipe(tmp);
+    var ban=el('div','banner','Not saved yet. This recipe came from Claude. Read it over, then tap Save.');
+    recipeView.insertBefore(ban, recipeView.firstChild);
+    function makeSave(){
+      var save=el('button','btn green','💾 Save to my recipe box'); save.type='button';
+      save.addEventListener('click',function(){
+        if(!db){ say('Cannot save: not connected. Close the page and open it again.'); return; }
+        var id=slug(r.title), n=2; while(recipes.some(function(x){return x.id===id;})){ id=slug(r.title)+'-'+(n++); }
+        document.querySelectorAll('.savebtn').forEach(function(b){ b.disabled=true; b.textContent='Saving...'; });
+        db.doc('recipes/'+id).set(r).then(function(){ preview=null; try{localStorage.removeItem('rb-preview');}catch(e){} location.hash='r-'+id; say('Saved "'+r.title+'" to your box.'); })
+          .catch(function(){ document.querySelectorAll('.savebtn').forEach(function(b){ b.disabled=false; b.textContent='💾 Save to my recipe box'; }); say('Did not save. Tap Save again.'); });
+      });
+      save.classList.add('savebtn'); return save;
+    }
+    recipeView.insertBefore(makeSave(), ban.nextSibling);
+    var clrBtn=recipeView.querySelector('.btn.plain');
+    recipeView.insertBefore(makeSave(), clrBtn);
+    var skip=el('button','btn plain','✖ Don\'t save this one'); skip.type='button';
+    skip.addEventListener('click',function(){ preview=null; try{localStorage.removeItem('rb-preview');}catch(e){} location.hash=''; });
+    recipeView.insertBefore(skip, clrBtn);
+    if(clrBtn) clrBtn.remove();
+    window.scrollTo(0,0);
+  }
+  window.claude && claude.use && claude.use('sample').then(function(x){ sample=x; updateAsk(); }).catch(function(){});
+
+  back.addEventListener('click',function(){ location.hash=''; });
+  q.addEventListener('input',function(){ renderList(); updateAsk(); });
+  window.addEventListener('hashchange',route);
+  renderList();
+
+  var KEY='rb-checks-v1';
+  try{ checks=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ checks={}; }
+  fetch('recipes.json',{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(list){
+    recipes=(Array.isArray(list)?list:[]).filter(function(x){return x && x.id && x.title;});
+    say(recipes.length+(recipes.length===1?' recipe':' recipes')+' in the box.');
+    route();
+  }).catch(function(){ say('Could not load recipes. Pull down to refresh.'); });
+})();
+</script>
+</body>
+</html>
