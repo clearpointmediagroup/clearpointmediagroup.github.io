@@ -318,7 +318,8 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 </div>
 
 <script>
-/* CPMG_FlowDemo v4.3 (Dec 14, 2026, 8:00 AM ET). Plain JS.
+/* CPMG_FlowDemo v4.4 (Dec 14, 2026, 7:50 AM ET). Plain JS.
+   v4.4: the step counter is called without cookies (works when signed in to several Google accounts).
    v4.3: step counter for email links. Only when the page was opened from an owner's email link
    (?r=10-letter code), it tells CPMG's counter which step was reached (opened, ran, finished,
    free-job screen, free-job tap). The code is a scramble, not an email. Nothing typed is sent.
@@ -332,7 +333,8 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
   var REF=(location.search.match(/[?&]r=([a-f0-9]{10})(?:&|$)/)||[])[1]||'';
   var HITS={};
   function hit(t){if(!HIT||!REF||HITS[t])return;HITS[t]=1;var u=HIT+'?t='+t+'&r='+REF;
-    try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(e){}
+    /* v4.4: no cookies sent, so a visitor signed in to more than one Google account still counts */
+    try{if(window.fetch){fetch(u,{mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store'}).catch(function(){});return}}catch(e){}
     try{new Image().src=u}catch(e){}}
   hit('c');
   function money(n){return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
