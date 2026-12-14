@@ -23,3 +23,14 @@ Randy asked (Dec 10): website, Instagram and Facebook links at the bottom of eve
    Source: a test email Randy sent himself on Dec 8 (found by another chat). Not opened in a browser to check.
 2. Put the Website / Facebook / Instagram row on the 8 other /tech/ pages too: automations, change-demo, dashboards, email-domain, email-workflow, examples, forms, spreadsheets. Now all 14 /tech/ pages have it.
 3. Facebook link still not checked in a browser.
+
+## Site v2.14 (Dec 14, 2026, 7:20 AM ET) - PR 7, live
+Demo /tech/try/ v4.2 ends on the free first job request (no prices). All /tech/ pages and pictures in navy, light blue (#5cc8ff) and bright green (#35f0a0). Plans picture that said "fixes" removed.
+
+## Site v2.17 (Dec 14, 2026, 7:30 AM ET) - rule fixes from the Dec 14 audit
+1. Brings in PR 1 (v2.14-v2.16 phone fixes and links footer), recolored to navy and green.
+2. AI wording taken off Home, About and Plans (Randy, Dec 9: do not feature AI to clients).
+3. "Microsoft 365" taken off the "we don't do" lists (Plans, How we work). Rule: never list it.
+4. "Tell us what is broken. We will tell you how we would fix it." now "Tell us one chore you repeat. We will tell you how we would set it up." on all service pages; About and How we work the same.
+5. Home page has a "See the 1-minute demo" button to /tech/try/.
+Not changed: /insurance/ (old redirect from the picture business).
