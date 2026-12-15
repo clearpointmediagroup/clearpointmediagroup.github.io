@@ -14,6 +14,7 @@ It has NO buttons that send, hold, schedule or change anything.
 DATA: names come from the "CPMG Send Queue" Google Sheet (CPMGDATA). Status was read at the time shown on screen.
 When this same file runs as a CPMGDATA web app (later, with Randy's OK), it reads the Sheet live instead.
 REVISION LOG
+v1.8 live (Dec 15, 2026, 12:50 AM ET): Opened tile no longer counts a bounced address (it showed 7, flow showed 6; the 7th was a bounced address). Map labels say Maybe for clicks and opens.
 v1.7 live (Dec 15, 2026, 12:44 AM ET): Randy (phone test): buttons looked dead and the map did not show import/send. Now a CPMG computer sits on the map: winged guys with suitcases fly in from each prospect city (Import replay), winged mail flies out to each city (Send replay), answers fly back. Live mode (on by default) flies each real send when the Sheet marks it SENT (read every 30 s). Tap a city or label for its prospects and status. Buttons always animate (phone reduce-motion no longer skips them) and scroll the map into view. Numbers now agree with the Results tiles: Opened counts only opens; click-only shown apart; upcoming days count spares the same way as the buckets. Still view-only.
 v1.6 live (Dec 15, 2026, 12:25 AM ET): "Call these first" now says Sure only for a demo run, free-job ask or reply; clicks and opens say Maybe (robots and link checkers can make them), per the click study thread.
 v1.5 live (Dec 15, 2026, 12:11 AM ET): Randy asked for map buttons per direction. Added "Inbound: prospects in" (only prospects coming in and getting checked; city dots appear as they are found) and "Outbound: emails out" (only pitch emails flying out and answers back). Opens on the last day that sent until today sends. Still view-only.
@@ -130,7 +131,7 @@ h2{color:var(--green);font-size:20px;margin:18px 0 10px}
   <span id="readingNow" style="display:none;color:var(--blue);font-size:13px"><span class="spin"></span> Reading now…</span>
   <button class="btn g" id="fsBtn" onclick="toggleFs()">&#x26F6; Full screen</button>
   <div id="liveLight" style="font-weight:bold;font-size:14px"></div>
-  <div class="ver">CPMG_OwnerSender_View Live v1.7 · Dec 15, 2026, 12:44 AM ET<br><span id="readAt"></span></div>
+  <div class="ver">CPMG_OwnerSender_View Live v1.8 · Dec 15, 2026, 12:50 AM ET<br><span id="readAt"></span></div>
 </header>
 <main>
   <div class="banner">
@@ -538,7 +539,7 @@ function drawCo(c, color, kind, k){
   el('path', {d:'M' + q[0] + ',' + q[1] + ' C' + (q[0]+60) + ',' + q[1] + ' ' + (x-60) + ',' + (y+17) + ' ' + x + ',' + (y+17), fill:'none', stroke:color, 'stroke-width':1.2, opacity:.8}, g);
   el('rect', {x:x, y:y, width:222, height:34, rx:8, stroke:color, 'stroke-width':1.2}, g);
   var t = el('text', {x:x+10, y:y+15, fill:'#eef4ff', 'font-size':12, 'font-weight':'bold', 'class':'mtext'}, g); t.textContent = c[0];
-  var t2 = el('text', {x:x+10, y:y+28, fill:color, 'font-size':11, 'class':'mtext'}, g); t2.textContent = (kind==='bounce' ? 'Bounced, bad address' : kind==='click' ? 'Clicked to the demo' : 'Opened the email') + ' · ' + trade(c);
+  var t2 = el('text', {x:x+10, y:y+28, fill:color, 'font-size':11, 'class':'mtext'}, g); t2.textContent = (kind==='bounce' ? 'Bounced, bad address' : kind==='click' ? 'Maybe · clicked' : 'Maybe · opened') + ' · ' + trade(c);
 }
 
 async function walkIn(list, id, fast){
@@ -726,7 +727,7 @@ var METRICS = [
   ['sent','Sent','Exact',function(r,k){return r[8]==='SENT';}],
   ['delivered','Delivered','Good: counted unless a bounce comes back',function(r,k){return k&&k[3]==='yes';}],
   ['bounced','Bounced','Good',function(r,k){return k&&/^BOUNCED/.test(k[3]);}],
-  ['opened','Opened','Rough: Apple Mail opens everything; some apps hide pictures',function(r,k){return k&&+k[4]>0;}],
+  ['opened','Opened','Rough: Apple Mail opens everything; some apps hide pictures. Bounced addresses not counted',function(r,k){return k&&+k[4]>0&&!/^BOUNCED/.test(k[3]);}],
   ['clicked','Clicked the demo','Good, not exact: robots that test links are left out',function(r,k){return k&&+k[6]>0;}],
   ['ran','Ran the demo','Strong',function(r,k){return k&&+k[8]>0;}],
   ['finished','Finished the demo','Strong',function(r,k){return k&&+k[9]>0;}],
