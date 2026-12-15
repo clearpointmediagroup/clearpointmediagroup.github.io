@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A big-print recipe box app. Search recipes by name, ingredient or category, open one to see its ingredients, toppings, steps and tips, and tap a circle to check off each item or step. Dark navy page with green headings and colorful icons, like a digital recipe card file or cookbook.">
 <style>
-/* Recipe Box web v1.2 (Dec 15, 2026): search matches each word (red beans finds kidney beans), searches steps and tips, no-match points to the app. v1.1 (Dec 15, 2026): 7 recipes, shows the change log like the app v1.3. v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
+/* Recipe Box web v1.3 (Dec 15, 2026): History of this dish section, Brunswick Stew added, 7 recipes match the app. v1.2 (Dec 15, 2026): search matches each word (red beans finds kidney beans), searches steps and tips, no-match points to the app. v1.1 (Dec 15, 2026): 7 recipes, shows the change log like the app v1.3. v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
 :root{color-scheme:dark;--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--green-dim:#1f7a41;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a;--body:"Atkinson Hyperlegible","Verdana","Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--navy);color:var(--text);font-family:var(--body);font-size:21px;line-height:1.45}
@@ -75,6 +75,8 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
 .intro{color:var(--soft);font-size:19px;margin:0 0 14px}
 .notes p{margin:0;padding:10px 14px;border-top:1px solid var(--line)}
 .notes p:first-of-type{border-top:0}
+.hist p{margin:0;padding:12px 14px;border-top:1px solid var(--line);font-size:19px}
+.hist p:first-of-type{border-top:0}
 .btn{display:block;width:100%;text-align:center;margin:0 0 12px;padding:18px 12px;border-radius:14px;font:inherit;font-size:22px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
 .btn.green{background:#2e9e4f;color:#fff}
 .btn.plain{background:none;border:2px solid var(--green-dim);color:var(--text);font-size:19px}
@@ -82,7 +84,7 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
 </style>
 <section id="recipeView" hidden></section>
 
-<footer><span class="ver">Recipe Box web v1.2 &middot; Dec 15, 2026</span></footer>
+<footer><span class="ver">Recipe Box web v1.3 &middot; Dec 15, 2026</span></footer>
 </main>
 
 <script>
@@ -95,7 +97,7 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
   function say(t){ status.textContent=t; }
 
   function haystack(r){
-    var parts=[r.title,r.category,r.intro];
+    var parts=[r.title,r.category,r.intro,r.history];
     (r.ingredients||[]).concat(r.toppings||[]).forEach(function(i){ parts.push(i.amt, i.text); });
     (r.steps||[]).forEach(function(s){ parts.push(s.title, s.text); });
     (r.notes||[]).forEach(function(n){ parts.push(n); });
@@ -183,6 +185,11 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
       var n=section('💡 Tips'); n.classList.add('notes');
       r.notes.forEach(function(p){ n.appendChild(el('p',null,p)); });
       recipeView.appendChild(n);
+    }
+    if(r.history && String(r.history).trim()){
+      var h=section('📜 History of this dish'); h.classList.add('hist');
+      String(r.history).split(/\n+/).forEach(function(p){ if(p.trim()) h.appendChild(el('p',null,p.trim())); });
+      recipeView.appendChild(h);
     }
     if(r.changeLog && r.changeLog.length){
       var cl=section('📝 Change log');
