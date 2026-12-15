@@ -19,6 +19,12 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v6.12 (Dec 15, 2026, 7:05 AM ET): critics' round 2. Staffing map has client and worker houses and bills the right ones;
+    map names come from each card; the sample night stays on screen (no self-replay); tile lists use the feed's own words;
+    practice copy asks for a contact like the real page.
+  v6.11 (Dec 15, 2026, 6:35 AM ET): critics' round 1 (Rosa owner, Sam logic, Maya trust, Dev phone). Map follows each card's
+    own rules (names from the examples; "ready for your OK" or "goes out on its day" instead of "sent"; no made-up payments);
+    sample labels on the first screen; form holes closed (back while sending, slow reply, junk contact, number list + back key).
   v6.10 (Dec 15, 2026, 5:22 AM ET): Randy: no back button. Big Back button at the top and bottom of the free-job screen,
     "Close" on every example, and the phone's own back key now goes back one step instead of leaving the page.
   v6.9 (Dec 15, 2026, 5:05 AM ET): Randy pressed the free-job button on his phone with no chore picked and it only said
@@ -184,7 +190,7 @@ body.noscroll{overflow:hidden}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .exh b{font-size:16.5px;font-weight:800;color:var(--green)}
 .smp{font-size:12px;font-weight:800;color:var(--lb);padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1.3px var(--lb) inset;text-transform:uppercase;letter-spacing:.06em}
-.exx{margin-left:auto;flex:none;height:36px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset;font-weight:800}
+.exx{margin-left:auto;flex:none;height:44px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset;font-weight:800}
 .em,.xs{background:#eef4ff;color:#0b1f4a;border-radius:10px;overflow:hidden;font-weight:600}
 .emh{background:#d6e4fb;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#2c4577;word-break:break-word}
 .emh b{color:#0b1f4a}
@@ -316,6 +322,8 @@ body.s2 #toMaster{display:none}
 .how span{display:flex;gap:9px;align-items:flex-start;margin-top:7px}
 .how b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--lb);box-shadow:0 0 0 1.8px var(--lb),0 0 10px rgba(92,200,255,.35)}
 .small{font-size:13px;line-height:1.4;color:var(--muted);margin-top:12px;font-weight:500}
+.fsb,.tbtn,.sheet h3 button,.exx,.picks button,.copy{min-height:44px}
+@media(max-width:520px){#replay{display:none!important}}
 .back{font-size:16px;font-weight:800;color:#fff;padding:10px 16px;min-height:44px;border-radius:999px;box-shadow:0 0 0 2px var(--lb) inset;background:#0b1f4a;margin:2px 0 10px}
 
 @media (min-width:900px){
@@ -336,7 +344,7 @@ body.s2 #toMaster{display:none}
 <div class="app">
   <div class="bar">
     <div class="brand"><i></i>ClearPoint Media Group</div>
-    <span class="live" id="liveTag"><i></i>Running</span>
+    <span class="live" id="liveTag"><i></i>Sample</span>
     <button class="tbtn hide" id="toMaster">Master</button>
     <button class="tbtn" id="replay">&#8635; Replay</button>
   </div>
@@ -356,7 +364,7 @@ body.s2 #toMaster{display:none}
     <div class="kinds" id="kinds"></div>
     <div class="jobs" id="jobs"></div>
 
-    <div class="sec" style="margin-top:12px"><h2>Watch it run</h2><small>tonight, in your town</small></div>
+    <div class="sec" style="margin-top:12px"><h2>Watch it run</h2><small>a sample night, made-up names</small></div>
     <div class="grid" style="margin-top:6px">
       <div class="mapbox">
         <button class="fsb" id="fs" aria-label="Full screen">&#x26F6; Full screen</button>
@@ -406,15 +414,15 @@ body.s2 #toMaster{display:none}
           <g id="fly"></g>
         </svg>
         <div class="bign" id="bign"></div>
-        <div class="done" id="done"><span><b>&#10004; All done tonight.</b><small>You typed nothing. It runs again tomorrow. (Sample names.)</small></span><button class="tbtn" id="replay2">&#8635; Replay</button></div>
+        <div class="done" id="done"><span><b>&#10004; All done tonight.</b><small>You typed nothing. The daily jobs run again tomorrow. (Sample names.)</small></span><button class="tbtn" id="replay2">&#8635; Replay</button></div>
       </div>
 
       <div class="under">
           <div class="steps" id="steps">
       <div class="st"><b>1</b><span>Comes in</span></div>
-      <div class="st"><b>2</b><span>Checked</span></div>
-      <div class="st"><b>3</b><span>Done</span></div>
-      <div class="st"><b>4</b><span>Sent out</span></div>
+      <div class="st"><b>2</b><span>Looked up</span></div>
+      <div class="st"><b>3</b><span>Written</span></div>
+      <div class="st"><b>4</b><span>Goes out</span></div>
     </div>
 
       </div>
@@ -427,7 +435,7 @@ body.s2 #toMaster{display:none}
     <div class="sec"><h2>Tonight's numbers</h2><small>tap a number to see the list</small></div>
     <div class="tiles" id="tiles"></div>
 
-    <div class="sec"><h2>This week</h2><small>it runs every day, not once</small></div>
+    <div class="sec"><h2>A sample week</h2><small>made-up numbers: jobs done each night</small></div>
     <div class="week" id="week"></div>
 
     <p class="fine">Randy sets it up in your own Gmail and Google Sheets, tests it, and fixes it if it ever breaks. You approve each change first. No new app to learn. Demo: names and numbers are made up.</p>
@@ -441,9 +449,9 @@ body.s2 #toMaster{display:none}
       <p class="pickd hide" id="pickd"></p>
       <p class="sub">One chore, set up for you. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
       <form class="ask" id="ask" novalidate>
-        <div class="ct">Tap the chore you want gone <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
+        <div class="ct">Pick the one you want set up <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
         <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
-        <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
+        <label class="hide" id="lChore">Tell me the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
         <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -457,7 +465,7 @@ body.s2 #toMaster{display:none}
       </div>
       <div class="sent got hide" id="got" role="status" tabindex="-1">
         <b>&#10004; Got it. Your free job request is in.</b>
-        Randy reads every request and writes back by email. You do not need to do anything else.
+        Randy reads every request and writes back from randy.turner@cpmgdata.com. You do not need to do anything else.
       </div>
       <div class="sent hide" id="sent" role="alert" tabindex="-1">
         <b>That did not go through from this page.</b>
@@ -471,7 +479,7 @@ body.s2 #toMaster{display:none}
         <p class="how"><span><b>1</b> Randy emails you back with a plan.</span><span><b>2</b> You say OK. Randy sets it up in your Google account.</span><span><b>3</b> It runs by itself. Yours to keep.</span></p>
       </div>
       <button class="back" id="back2" type="button" style="display:block;margin:14px auto 6px">&#8249; Back to the jobs</button>
-      <p class="small">We do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
+      <p class="small">I do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
     </div>
   </section>
 </div>
@@ -579,7 +587,7 @@ body.s2 #toMaster{display:none}
   var HASK=!!MYKIND;
   /* round 30: a plumber's link shows plumbing jobs, an electrician's shows electrical jobs (same 8 cards, their own words). */
   var SWAPS={
-    'heating and air':{'Leaky water heater':'Furnace not heating','Water heater leak':'Furnace not heating','Water heater, installed':'New furnace, installed','$1,650':'$4,800','water heater':'furnace','Water heater':'New furnace','Drain repair':'Duct cleaning','Drain is slow':'Heat is weak','Panel upgrade':'New AC unit','Roof patch':'Furnace repair','roof patch':'furnace repair'},
+    'heating and air':{'AC not cooling':'No heat upstairs','AC repair, parts and labor':'Furnace repair, parts and labor','AC repair':'Furnace repair','Leaky water heater':'Furnace not heating','Water heater leak':'Furnace not heating','Water heater, installed':'New furnace, installed','$1,650':'$4,800','water heater':'furnace','Water heater':'New furnace','Drain repair':'Duct cleaning','Drain is slow':'Heat is weak','Panel upgrade':'New AC unit','Roof patch':'Furnace repair','roof patch':'furnace repair'},
     'plumbing':{'Time for your fall check-up':'Get your pipes ready for winter','Want us to look things over before winter?':'Want us to check your pipes and water heater before the first freeze?','Fall check-up':'Winter pipe check','AC repair, parts and labor':'Drain repair, parts and labor','AC not cooling':'Kitchen drain clogged','AC repair':'Drain repair','Drain repair':'Toilet repair','Panel upgrade':'Repipe, one bath','Roof patch':'Faucet repair','roof patch':'faucet repair','Tune-up':'Water heater flush','New thermostat':'New faucet'},
     'electrical':{'Time for your fall check-up':'Time for a fall safety check','Want us to look things over before winter?':'Want us to check your panel and generator before winter storms?','Fall check-up':'Fall safety check','AC repair, parts and labor':'Outlet repair, parts and labor','AC not cooling':'Outlets not working','AC repair':'Outlet repair','Drain repair':'Light install','Drain is slow':'Breaker keeps tripping','Leaky water heater':'Need a car charger','Water heater leak':'Need a car charger','Water heater, installed':'Car charger, installed','water heater':'car charger','Water heater':'Car charger','Roof patch':'Switch repair','roof patch':'switch repair','Tune-up':'Safety check','New thermostat':'New ceiling fan'},
     'insurance':{'We got your bank statements':'We got your driver license','We got them today. We still need your mileage log.':'We got it today. We still need your current policy page.','Your return':'Your quote','Papers we need for your tax return':'Papers we need for your quote','To finish your return, please send:':'To finish your quote, please send:','Bank statements':'Driver license','Mileage log':'Current policy page',"Last year's return":'List of drivers',
@@ -622,7 +630,7 @@ body.s2 #toMaster{display:none}
       el('path',{'class':'hb',d:'M-17 0 L0 -15 L17 0 V16 H-17 Z',fill:'#0b1f4a',stroke:'#5cc8ff','stroke-width':1.8,'stroke-linejoin':'round'},hg);
       el('rect',{x:-4,y:5,width:8,height:11,fill:'#5cc8ff',opacity:.55},hg);
       var t=el('text',{'class':'mtx',y:33,'text-anchor':'middle','font-size':13,fill:'#eef4ff'},hg);t.textContent=M.names[i];
-      var s=el('text',{'class':'mtx',id:'hs'+i,y:47,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},hg);s.textContent='client';
+      var s=el('text',{'class':'mtx',id:'hs'+i,y:47,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},hg);s.textContent=S.trade==='staff'?(i<3?'client':'worker'):(S.trade==='food'?'guest':'client');
       hg.addEventListener('click',function(){touched();openHouse(i)});
     });
     var y=el('g',{transform:'translate('+YOU[0]+','+YOU[1]+')',id:'you'},g);
@@ -635,19 +643,19 @@ body.s2 #toMaster{display:none}
   /* ---- numbers ---- */
   var TILES=[
     ['req','Requests in','came in tonight',0,'blue'],
-    ['sent','Sent for you','emails and reports',0],
-    ['rem','Reminders','sent on time',0,'blue'],
-    ['paid','Money in','marked paid',0],
-    ['hrs','Hours you got back','not typed by you',0],
-    ['typed','Typed by you','tonight',0,'zero']
+    ['sent','Sent or saved','emails, reports, lists',0],
+    ['rem','Reminders sent','on the right day',0,'blue'],
+    ['ok','Waiting for your OK','or for its send date',0],
+    ['hrs','Hours of typing saved','Randy\'s guess',0],
+    ['typed','Typed by you','nothing tonight',0,'zero']
   ];
   function paintTiles(){
     $('tiles').innerHTML=TILES.map(function(t){
       var v=S.tiles[t[0]]||0;
-      var show=t[0]==='paid'?money(v):(t[0]==='hrs'?(v/60).toFixed(1):String(v));
+      var show=t[0]==='hrs'?(v/60).toFixed(1):String(v);
       return '<button class="tile '+(t[4]||'')+'" data-k="'+t[0]+'" id="t_'+t[0]+'"><b>'+show+'</b><span>'+t[1]+'</span><small>'+t[2]+'</small></button>'}).join('');
   }
-  function paintBig(){var t=S.tiles;$('bign').innerHTML='<div><b>'+money(t.paid||0)+'</b><span>Money in</span></div><div><b>'+(t.sent||0)+'</b><span>Sent for you</span></div><div><b>0</b><span>Typed by you</span></div>'}
+  function paintBig(){var t=S.tiles;$('bign').innerHTML='<div><b>'+(t.sent||0)+'</b><span>Sent or saved</span></div><div><b>'+(t.rem||0)+'</b><span>Reminders</span></div><div><b>0</b><span>Typed by you</span></div>'}
   function bump(k,add){S.tiles[k]=(S.tiles[k]||0)+add;paintTiles();paintBig();var b=$('t_'+k);if(b){b.classList.add('bump');setTimeout(function(){b&&b.classList.remove('bump')},700)}}
   $('tiles').addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;touched();openTile(b.getAttribute('data-k'))});
 
@@ -663,10 +671,10 @@ body.s2 #toMaster{display:none}
   /* ---- feed and clock ---- */
   function clockText(){var m=38+S.clock,hh=9+Math.floor(m/60),mm=m%60;return hh+':'+(mm<10?'0':'')+mm+' PM'}
   function addFeed(ev){
-    var icon=ev.k==='in'?'<i class="in">&#8595;</i>':(ev.k==='pay'?'<i class="pay">$</i>':(ev.k==='rem'?'<i class="in">!</i>':'<i class="out">&#8593;</i>'));
+    var icon=ev.k==='in'?'<i class="in">&#8595;</i>':(ev.k==='pay'?'<i class="pay">$</i>':(ev.k==='rem'?'<i class="in">&#8593;</i>':'<i class="out">&#8593;</i>'));
     var li=document.createElement('li');li.innerHTML='<time>'+clockText()+'</time>'+icon+'<span><b>'+esc(ev.t.split(' · ')[0])+'</b>'+(ev.t.indexOf(' · ')>0?' · '+esc(ev.t.split(' · ')[1]):'')+'</span>';
     var f=$('feed');var em=f.querySelector('.empty');if(em)em.remove();f.insertBefore(li,f.firstChild);
-    while(f.children.length>(innerWidth<900?5:12))f.removeChild(f.lastChild);
+    while(f.children.length>12)f.removeChild(f.lastChild);
     S.log.push({time:clockText(),ev:ev});
   }
 
@@ -690,16 +698,27 @@ body.s2 #toMaster{display:none}
   function setHouse(i,state,text){var hg=$('h'+i);if(!hg)return;hg.classList.remove('hit','owe');if(state)hg.classList.add(state);var s=$('hs'+i);if(s){s.textContent=text;s.setAttribute('fill',state==='owe'?'#5cc8ff':'#35f0a0')}}
 
   /* v6.4 round 37: the map plays THIS business's own 8 cards, in card order (top-down: business > cards > examples > map). */
+  /* v6.11 (critics' round 1): the map follows each card's own rules. Names come from the card's example.
+     A job that waits for your OK, or for its day (Monday, Friday, the 1st), or that you start yourself, is shown
+     as "ready", not "sent". No made-up payments. */
   function nightFor(t){
-    var names=['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],ev=[],pays=[180,310,480,640],pi=0;
-    (SETS[t]||SETS.home).forEach(function(c,i){var x=(EX[t]||EX.home)[i],ti=c[1],h=i%6,n=names[h];
-      if(x.t==='email'){var rem=/remind/i.test(ti);
-        ev.push({k:rem?'rem':'out',h:h,lbl:ti,t:ti+' · sent to '+n,scr:[ti,'sent for you'],min:15,st:rem?'got a reminder':'got an email'});
-        if(/bill|invoice|deposit/i.test(ti)&&pi<3){var a=pays[pi++];ev.push({k:'pay',h:h,lbl:'Paid '+money(a),amt:a,t:n+' paid '+money(a)+' · marked paid in your sheet',scr:['Money in','sheet updated'],min:5})}}
+    var names=t==='staff'?['Carter W.','Kim Co.','Brooks D.','Luis O.','Mia C.','Ray K.']:['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],ev=[];
+    var PER=/^[A-Z][a-z]+ [A-Z][a-z]+$/;
+    function firstPerson(x){var f='';(x.rows||[]).concat(x.fields||[]).some(function(r){return (r||[]).some(function(c){if(PER.test(String(c))&&!/Warehouse|Dental|Front|Carter W/.test(c)){f=c;return true}})});return f}
+    function short(n){var m=/^([A-Z][a-z]+) ([A-Z])[a-z]+$/.exec(n||'');return m?m[1]+' '+m[2]+'.':''}
+    (SETS[t]||SETS.home).forEach(function(c,i){var x=(EX[t]||EX.home)[i],hw=(HOW[t]||HOW.home)[i]||[],ti=c[1],h=i%6,n=names[h];
+      var who=x.t==='email'?x.to:firstPerson(x),sn=short(who);if(who&&names.indexOf(who)>=0){h=names.indexOf(who);n=who}else if(sn&&names.indexOf(sn)>=0){h=names.indexOf(sn);n=sn}else if(sn){n=sn}else if(who){n=who}
+      var starts=String(hw[1]||''),you=String(hw[3]||'');
+      var mine=/^You (save|pick|type|send your list|send a new|email)/i.test(starts),dated=/Monday|Friday|1st of the month|late winter|spring|season|date you pick|each week|every week/i.test(starts),needOK=/\bOK\b|Nothing sends until/i.test(you);
+      if(x.t==='clean'||x.t==='domain'){ev.push({k:'ok',h:-1,lbl:ti,t:ti+' · done, ready for your OK',scr:[ti,'ready for your OK']})}
+      else if(mine){ev.push({k:'ok',h:-1,lbl:ti,t:ti+' · ready, starts when you do your part',scr:[ti,'ready when you are']})}
+      else if(dated){ev.push({k:'ok',h:-1,lbl:ti,t:ti+' · ready, goes out on its day',scr:[ti,'goes out on its day']})}
+      else if(needOK&&(x.t==='email'||x.t==='report')){ev.push({k:'ok',h:-1,lbl:ti,t:ti+' · ready for your OK ('+n+')',scr:[ti,'ready for your OK'],min:15})}
+      else if(x.t==='email'){var rem=/remind|follow|chas|renew|nudg/i.test(ti+' '+c[2]);
+        ev.push({k:rem?'rem':'out',h:h,lbl:ti,t:ti+' · sent to '+n,scr:[ti,'sent for you'],min:15,st:rem?'got a reminder':'got an email'})}
       else if(x.t==='report'){ev.push({k:'rep',h:-1,lbl:ti,t:ti+' · sent to you',scr:[ti,'sent to you'],min:30})}
-      else if(x.t==='clean'||x.t==='domain'){ev.push({k:'rep',h:-1,lbl:ti,t:ti+' · done, ready for your OK',scr:[ti,'ready for your OK'],min:30})}
-      else{ev.push({k:'in',h:h,lbl:ti,t:ti+' · new one from '+n,scr:[ti,'added to your list'],st:x.t==='form'?'filled a form':'sent a request'});
-        if(/gift card/i.test(ti)){ev.push({k:'pay',h:h,lbl:'Paid $50',amt:50,t:n+' bought a $50 gift card · added to your list',scr:['Money in','list updated'],min:5})}}
+      else if(/supplier|daily log|reorder|pay sheet|gift card|client files/i.test(ti)){ev.push({k:'rep',h:-1,lbl:ti,t:ti+' · saved to your list',scr:[ti,'saved to your list'],min:15})}
+      else{ev.push({k:'in',h:h,lbl:ti,t:ti+' · new one from '+n,scr:[ti,'added to your list'],st:x.t==='form'?'filled a form':'sent a request'})}
     });
     return {names:names,ev:ev};
   }
@@ -727,11 +746,11 @@ body.s2 #toMaster{display:none}
           setHouse(ev.h,'hit','paid');
           await sleep(600,id);step(3);
         }else{
-          step(1);screen('Checking','name, date, list');await sleep(550,id);
+          step(1);screen('Looking up','the name and the date');await sleep(550,id);
           step(2);screen(ev.scr[0],'');await sleep(400,id);
           step(3);screen(ev.scr[0],ev.scr[1]);
           await flyThing(ev.k==='rem'?'#envB':'#envG',OFF,hp,ev.lbl,ev.k==='rem'?'#5cc8ff':'#35f0a0',id,1500);
-          addFeed(ev);bump(ev.k==='rem'?'rem':(ev.k==='rep'?'sent':'sent'),1);bump('hrs',ev.min||0);
+          addFeed(ev);bump(ev.k==='ok'?'ok':(ev.k==='rem'?'rem':'sent'),1);bump('hrs',ev.min||0);
           if(ev.h>=0)setHouse(ev.h,ev.k==='rem'?'owe':'hit',ev.st||'got an email');
           await sleep(500,id);
         }
@@ -740,28 +759,27 @@ body.s2 #toMaster{display:none}
       step(4);screen('All done','see you tomorrow');
       [].forEach.call($('steps').children,function(s){s.classList.remove('on');s.classList.add('did')});
       $('done').classList.add('on');S.playing=false;hit('d');
-      await sleep(9000,id);play();
     }catch(e){/* stopped by a newer run */}
   }
 
   /* ---- drill-downs ---- */
-  function openSheet(title,p,rows){$('shT').textContent=title;$('shP').textContent=p;
-    $('shL').innerHTML=rows.length?rows.map(function(r){return '<li><time>'+r[0]+'</time><span>'+esc(r[1])+'</span><em>'+esc(r[2]||'')+'</em></li>'}).join(''):'<li class="one"><span>Nothing yet tonight. Give it a few seconds.</span></li>';
+  function openSheet(title,p,rows){if($('sheet').classList.contains('hide'))hPush();$('shT').textContent=title;$('shP').textContent=p+' Sample night. Made-up names and numbers.';
+    $('shL').innerHTML=rows.length?rows.map(function(r){return '<li><time>'+r[0]+'</time><span>'+esc(r[1])+'</span><em>'+esc(r[2]||'')+'</em></li>'}).join(''):'<li class="one"><span>Nothing here in this sample night.</span></li>';
     $('sheet').classList.remove('hide')}
   function openTile(k){
     var T={req:['Requests in','Everything that came in tonight. Each one was added to your list.',function(e){return e.k==='in'}],
-      sent:['Sent for you','Emails and reports, sent for you from your own Gmail.',function(e){return e.k==='out'||e.k==='rep'}],
+      sent:['Sent or saved','Emails and reports sent from your own Gmail, and lists kept up for you.',function(e){return e.k==='out'||e.k==='rep'}],
       rem:['Reminders','Polite reminders, sent on the right day. Nobody had to chase.',function(e){return e.k==='rem'}],
-      paid:['Money in','Payments that came in. Each one was marked paid in your Google Sheet.',function(e){return e.k==='pay'}],
-      hrs:['Hours you got back','About how long each chore takes by hand. Tonight you did none of it.',function(e){return !!e.min}],
+      ok:['Waiting for your OK','Ready, and waiting for your OK or for its send date. Nothing goes out early.',function(e){return e.k==='ok'}],
+      hrs:['Hours of typing saved','Randy\'s guess at how long each chore takes by hand. Yours may be different.',function(e){return !!e.min}],
       typed:['Typed by you','Zero. You were at home. Randy set it up once and keeps it running.',function(){return false}]}[k];
-    var rows=S.log.filter(function(x){return T[2](x.ev)}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],k==='hrs'?x.ev.min+' min':(x.ev.amt?money(x.ev.amt):'done')]});
+    var rows=S.log.filter(function(x){return T[2](x.ev)}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],k==='hrs'?x.ev.min+' min':(x.ev.t.split(' · ')[1]||'done')]});
     if(k==='typed')rows=[];
     openSheet(T[0],T[1],rows);if(k==='typed')$('shL').innerHTML='<li class="one"><span>Nothing. That is the point.</span></li>';
   }
   function openHouse(i){
     var rows=S.log.filter(function(x){return x.ev.h===i}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],x.ev.amt?money(x.ev.amt):'done']});
-    openSheet(M.names[i],'Everything that happened with this client tonight.',rows);
+    openSheet(M.names[i],'Everything that happened with this person tonight.',rows);
   }
   $('shX').addEventListener('click',function(){$('sheet').classList.add('hide')});
   $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').classList.add('hide')});
@@ -788,6 +806,7 @@ body.s2 #toMaster{display:none}
   var HDEPTH=0;
   function hPush(){try{history.pushState({cp:HDEPTH+1},'');HDEPTH++}catch(e){}}
   function closeTop(){var mb=document.querySelector('.mapbox');
+    if(!$('sheet').classList.contains('hide')){$('sheet').classList.add('hide');return true}
     if(mb&&mb.classList.contains('big')){bigOn(false);try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}return true}
     if($('s2').classList.contains('on')){show(1);return true}
     if(document.querySelector('.exp')){closeEx();return true}
@@ -801,7 +820,7 @@ body.s2 #toMaster{display:none}
   function setPick(label,c){[].forEach.call($('picks').children,function(x){x.classList.toggle('on',c!==null&&x.getAttribute('data-c')===c)});
     $('fChore').value=c||'';$('lChore').classList.toggle('hide',c!=='');
     if(c){$('pickd').textContent='\u2713 Your free job: '+label;$('pickd').classList.remove('hide')}else{$('pickd').classList.add('hide')}}
-  $('go').addEventListener('click',function(){freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
+  $('go').addEventListener('click',function(){if(BUSY){show(2);return}freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
   /* v6.9: a link ending in #free opens the free-job form right away (used by the buttons on the other website pages). */
   if(WANTF)setTimeout(function(){try{$('go').click()}catch(e){}},0);
   $('back').addEventListener('click',function(){show(1)});$('back2').addEventListener('click',function(){show(1)});
@@ -843,7 +862,7 @@ body.s2 #toMaster{display:none}
       ['form','Timesheets in one place','Every sheet lands in one list','Timesheets into one sheet'],
       ['doc','Weekly invoices','Made from the hours','Weekly invoices sent for me'],
       ['swap','Rate quotes','Sent the same day','Rate quotes sent for me'],
-      ['mail','New worker forms','See who still owes','New worker form'],
+      ['mail','New worker forms','See whose papers are missing','New worker form'],
       ['broom','Candidate list cleanup','Doubles taken out','Clean up my candidate list'],
       ['chart','Monday report','Hours, billed, owed','A weekly report by email'],
       ['at','Email setup','Your own business name','Business email and domain setup']],
@@ -865,7 +884,7 @@ body.s2 #toMaster{display:none}
       ['at','Email setup','Your own business name','Business email and domain setup']]
   };
   var JOBS;
-  var SUBL={home:'Quotes, follow-ups and bill reminders go out by themselves. <b>No more paperwork on the weekend.</b>',
+  var SUBL={home:'Quote follow-ups, bill reminders and season reminders go out by themselves. <b>No more paperwork on the weekend.</b>',
     hvac:'Quote follow-ups, tune-up reminders and bill reminders go out by themselves. <b>Less paperwork at night.</b>',
     land:'Monthly bills, reminders and spring renewals go out by themselves. <b>Get your billing weekend back.</b>',
     office:'Paper chasing, status updates and due date reminders run by themselves. <b>Less falls through the cracks.</b>',
@@ -908,7 +927,7 @@ body.s2 #toMaster{display:none}
       E('Dana Brooks','Papers we need for your tax return',['Hi Dana,','To finish your return, please send:'],[['Bank statements','missing'],['Mileage log','missing'],['Last year\'s return','got it']],'','Sent by itself when a new client signs up. Shows what is still missing.'),
       E('Sam Carter','Reminder: estimated tax payment due Jan 15',['Hi Sam,','Your next estimated tax payment is due in one month. Reply if anything changed.'],[['Payment','4th quarter estimate'],['Due','Jan 15']],'','Sent 30, 14 and 3 days before the date in your sheet.'),
       FM('New client intake',[['Name','Elena Ruiz'],['Need','Monthly books'],['Start','January']],['Dec 15','Elena Ruiz','Monthly books','January'],'New clients fill the form. A row lands in your client sheet, and you get an email.'),
-      E('Elena Ruiz','Friendly reminder: $300 still due',['Hi Elena,','Just a reminder that this bill is still open.'],[['Monthly books, November','$300'],['Was due','Dec 10']],'',''),
+      E('Luis Ortega','Friendly reminder: $300 still due',['Hi Luis,','Just a reminder that this bill is still open.'],[['Monthly books, November','$300'],['Was due','Dec 10']],'',''),
       IN([['Clients','Dana Brooks','Here are my statements'],['Bills','Office supply co.','Invoice #2231'],['New clients','Ray Kim','Do you do payroll?'],['Clients','Sam Carter','Question about my return']],'Each email filed under its label as it comes in. You open Clients first.'),
       CL(['export_clients.csv: 412 rows','Name;Phone;;Email','"RUIZ, ELENA";5550119'],['Your Google Sheet: 398 clients','Name · Phone · Email in their own columns','Elena Ruiz · 555-0119'],'The file from your other program, moved into your sheet, cleaned and ready to use.'),
       CL(['Dana Brooks · dana@example.com','dana brooks · DANA@EXAMPLE.COM','Ray Kim · ray@','Ray Kim · ray@example.com'],['Dana Brooks · dana@example.com','Ray Kim · ray@example.com'],'Doubles taken out, broken emails found, every row written the same way.'),
@@ -918,7 +937,7 @@ body.s2 #toMaster{display:none}
       SH('Timesheets, week of Dec 7',['Worker','Site','Hours','In?'],[['Luis Ortega','Carter Warehouse','40','Yes'],['Mia Chen','Front desk, Kim Co.','32','Yes'],['Ray Kim','Carter Warehouse','—','Asked']],'Every timesheet lands in one list. You see who is missing at a glance.'),
       E('Carter Warehouse','Invoice for week of Dec 7',['Hi,','Here is this week\'s invoice.'],[['Luis Ortega, 40 hrs x $25','$1,000'],['Ray Kim, 38 hrs x $25','$950'],['Total','$1,950']],'','Made from the timesheets and sent Friday afternoon. No retyping.'),
       E('Kim Co.','Rate quote: front desk temp',['Hi,','Thanks for asking. Here is the rate.'],[['Front desk temp, per hour','$24.50'],['Start','Monday']],'Yes, send someone','Sent the same day they ask, from your rate sheet.'),
-      FM('New worker form',[['Name','Mia Chen'],['Start date','Dec 18'],['Forms sent','2 of 3']],['Dec 15','Mia Chen','Dec 18','Owes 1 form'],'New workers fill it before day one. Their row lands in your sheet.'),
+      FM('New worker form',[['Name','Dana Brooks'],['Start date','Dec 18'],['Papers in','2 of 3']],['Dec 15','Dana Brooks','Dec 18','Missing 1 paper'],'New workers fill it before day one. Their row lands in your sheet.'),
       CL(['Mia Chen · 555-0119 · front desk','mia chen · 5550119 · Front Desk','Ray Kim · no number','Ray Kim · 555-0187'],['Mia Chen · 555-0119 · Front desk','Ray Kim · 555-0187'],'Doubles taken out, numbers written the same way, dead rows marked.'),
       RP('Your Monday report',[['426','hours'],['$10,650','billed'],['$1,950','still owed',1]],[['Carter Warehouse',100,'$5,600'],['Kim Co.',60,'$3,100'],['Brooks Dental',30,'owes $1,950',1]],'Every Monday at 7 AM: hours, billed, still owed.'),
       DM('yourbusiness22@gmail.com','you@yourbusiness.com','Email on your own business name. Clients and workers trust it more.')],
@@ -950,7 +969,7 @@ body.s2 #toMaster{display:none}
   function H_SALES(){return ['So you see how the week went without adding up slips.','Every Monday at 7 AM.','Last week\'s sales are added up, day by day, and emailed to you.','You save the sales file from your register each week. The rest is done for you.']}
   var HOW={
     home:[
-      ['So a quote goes out the same night, not on the weekend.','A client asks for a price, by email or your form.','The quote is made from your price list and sent from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So a quote goes out the same night, not on the weekend.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
       H_REM,
       ['So no job request gets lost in your inbox.','A request comes in, by email or your form.','It is added to one list: who, what they need, phone.','You open one list in the morning and call back.'],
       H_FOL,
@@ -959,10 +978,10 @@ body.s2 #toMaster{display:none}
       H_CLEAN('So every client is in your list one time, written right.'),
       H_MAIL],
     land:[
-      ['So a quote goes out the same night, not typed on Sunday.','A client asks for a price, by email or your form.','The quote is made from your price list and sent from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So a quote goes out the same night, not typed on Sunday.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
       ['So spring sign-ups do not pile up as texts and calls.','A client fills a short sign-up form on their phone.','They land as a new row in your season sheet.','You plan your routes from one list.'],
       H_REM,H_FOL,
-      ['So you do not call 30 people when it rains.','You mark a route "rain day" and type the new day.','Every client on that route gets an email with the new day.','One tap. That is all.'],
+      ['So you do not call 30 people when it rains.','You pick the route and the new day in your list.','Every client on that route gets an email with the new day.','Two picks. That is all.'],
       ['So you know who paid and who owes, without adding it up.','Every Monday at 7 AM.','Your sheet is added up: paid, still owed, jobs done.','You read one email with your coffee.'],
       H_CLEAN('So every client is in your list one time, with the right address.'),
       H_MAIL],
@@ -978,15 +997,15 @@ body.s2 #toMaster{display:none}
     staff:[
       ['So you stop chasing timesheets on Friday.','It is Friday afternoon and some hours are not in.','Only the workers who are missing get a reminder.','Nothing. It stops when their hours come in.'],
       ['So you see all the hours in one place.','A worker sends hours on a short form.','They land in one list, by worker and site.','You see at a glance who is missing.'],
-      ['So invoices go out the same day every week, with no retyping.','The client has approved the week\'s hours.','Each client\'s invoice is made from the hours and your rates, then sent.','Tap OK and it goes. Nothing sends until you do.'],
-      ['So a business that asks for workers hears back the same day.','A business asks for workers.','A rate quote is made from your rate sheet and sent from your own email.','Tap OK and it goes.'],
-      ['So a new worker\'s details are in before day one.','You send a new worker one link.','They fill the form. Their row lands in your sheet, and a reminder goes to anyone who still owes a form.','You see who still owes a form.'],
+      ['So invoices go out the same day every week, with no retyping.','The client has approved the week\'s hours.','Each client\'s invoice is written from the hours and your rates, and waits for you.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So a business that asks for workers hears back the same day.','A business asks for workers.','A rate quote is written from your rate sheet and waits for you.','Tap OK and it goes from your own email.'],
+      ['So a new worker\'s details are in before day one.','You send a new worker one link.','They fill the form. Their row lands in your sheet, and a reminder goes to anyone with papers still missing.','You see whose papers are missing.'],
       H_CLEAN('So every candidate is in your list one time, with the phone written one way.'),
       ['So you know hours, billed and owed, without adding it up.','Every Monday at 7 AM.','Your sheets are added up: hours, billed, still owed.','You read one email with your coffee.'],
       H_MAIL],
     food:[
       ['So no catering request sits in the inbox during a rush.','A catering request comes in, by email or your form.','It is added to one list: who, what, how many, when.','You answer from one list after the rush.'],
-      ['So the catering quote goes out the same day, while they still want it.','A catering request comes in.','A quote is made from your set packages and prices, ready to send from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So the catering quote goes out the same day, while they still want it.','A catering request comes in.','A quote is written from your set packages and prices and waits for you.','Tap OK and it goes. Nothing sends until you do.'],
       ['So the weekly order is never late or forgotten.','It is Wednesday at 3 PM.','The order is built from your order sheet and emailed to your supplier.','You change the numbers in the sheet when you need more or less.'],
       H_SALES(),
       ['So the crew stops texting "when do I work?"','You fill in the schedule sheet one time.','Sunday night, the schedule goes out to the crew by email.','Nothing else.'],
@@ -1005,7 +1024,7 @@ body.s2 #toMaster{display:none}
   };
   var LOOK={email:'What goes out',sheet:'What you get',report:'What you get',form:'What your client sees',clean:'Before and after',inbox:'What you get',domain:'Before and after'};
   function howHTML(hw,x){return '<p class="why">'+esc(hw[0])+'</p><div class="hw"><div class="hwt">How it works</div>'+
-    [['Starts',hw[1]],['By itself',hw[2]],['You',hw[3]]].map(function(r,i){return '<div class="hs"><i>'+(i+1)+'</i><span><b>'+r[0]+':</b> '+esc(r[1])+'</span></div>'}).join('')+'</div><div class="hwt lk">'+(x.look||LOOK[x.t])+'</div>'}
+    [['Starts',hw[1]],['By itself',hw[2]],['Your part',hw[3]]].map(function(r,i){return '<div class="hs"><i>'+(i+1)+'</i><span><b>'+r[0]+':</b> '+esc(r[1])+'</span></div>'}).join('')+'<div class="hs"><i>&#10003;</i><span>Randy sets this up once. No list or form yet? He makes it for you.</span></div></div><div class="hwt lk">'+(x.look||LOOK[x.t])+'</div>'}
   function exHTML(x){
     var h='';
     if(x.t==='email'){h='<div class="em"><div class="emh"><b>From:</b> You &lt;you@yourbusiness.com&gt;<br><b>To:</b> '+esc(x.to)+'<br><b>Subject:</b> '+esc(x.subj)+'</div><div class="emb">'+x.lines.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+
@@ -1037,7 +1056,7 @@ body.s2 #toMaster{display:none}
     d.querySelector('.exnext').addEventListener('click',function(){openEx((i+1)%JOBS.length)});
     if(!quiet){try{cards[i].scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}
   }
-  function pickJob(i){var j=JOBS[i];closeEx();freshForm();show(2);setPick(j[1],j[3])}
+  function pickJob(i){var j=JOBS[i];closeEx();if(BUSY){show(2);return}freshForm();show(2);setPick(j[1],j[3])}
   /* v6.4 rounds 33-36 (Randy, Dec 15, 3:19 AM: a deep dive per kind of business). Cards re-ordered most painful first and
      weak cards replaced, from public trade sources (mostly trade and software blogs; ranking is Claude's judgment, not owners' votes).
      Heating and air is now its own set. Each row: [icon, title, second line, form label, example, how-it-works]. */
@@ -1093,7 +1112,7 @@ body.s2 #toMaster{display:none}
           E('Brooks Dental','Friendly reminder: invoice of $1,950 is past due',['Hi,','Just a reminder that the invoice for the week of Nov 9 is still open.'],[['Invoice, week of Nov 9','$1,950'],['Was due','Dec 10']],'',''),
           ['So past-due clients get a polite reminder without you writing it.','An invoice in your sheet is past due.','A polite reminder goes out from your own email.','Mark it paid. The reminders stop.']],
         ['doc','License reminders','Before papers run out','Reminders before a license runs out',
-          E('Mia Chen','Your forklift card runs out Jan 14',['Hi Mia,','Your forklift card runs out in 30 days. Please send the new one when you have it.'],[['Forklift card','Runs out Jan 14']],'',''),
+          E('Luis Ortega','Your forklift card runs out Jan 14',['Hi Luis,','Your forklift card runs out in 30 days. Please send the new one when you have it.'],[['Forklift card','Runs out Jan 14']],'',''),
           ['So you know before a worker\'s license runs out.','A date in your sheet is 30 days away.','The worker gets a reminder. You get a note too.','Nothing, unless someone needs a push.']],
         pick('staff','Candidate list cleanup')],
       food:[pick('food','Catering requests'),pick('food','Catering quotes'),
@@ -1132,8 +1151,8 @@ body.s2 #toMaster{display:none}
   $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     var c=b.getAttribute('data-c');setPick(b.textContent,c);$('err').classList.add('hide');if(!c)$('fChore').focus()});
   function sendAsk(chore,name,contact,done){
-    var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);done(ok)}
-    var tm=setTimeout(function(){end(false)},15000);
+    var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(t2);done(ok)}
+    var tm=setTimeout(function(){end(false)},30000),t2=setTimeout(function(){if(!fin){try{$('claim').textContent='Still sending...'}catch(e){}}},8000);
     if(!HIT||!window.fetch){end(false);return}
     var q=function(k,v){return '&'+k+'='+encodeURIComponent(v)};
     var u=HIT+'?t=q'+q('r',REF)+q('chore',chore)+q('name',name)+q('contact',contact)+q('hp',$('fHp').value)+q('x',Date.now());
@@ -1143,14 +1162,16 @@ body.s2 #toMaster{display:none}
      a saved file) is a practice copy: it says so and shows the success screen without sending anything. */
   var REAL=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
   if(!REAL){var pn=document.createElement('p');pn.className='note';pn.style.margin='0 0 12px';pn.innerHTML='<b>Practice copy.</b> Nothing is sent from this page.';$('ask').insertBefore(pn,$('ask').firstChild)}
-  if(REF){$('tContact').innerHTML='A better email or phone for you <small>(you can skip this)</small>'}
+  if(REF){$('tContact').innerHTML='Randy writes back to the email he wrote you at. Want a different one? Type it here <small>(you can skip this)</small>'}
   var BUSY=false;
+  $('fContact').addEventListener('input',function(){$('err').classList.add('hide')});
   $('ask').addEventListener('submit',function(e){e.preventDefault();
     if(BUSY)return;
     var chore=$('fChore').value.trim(),name=$('fName').value.trim(),contact=$('fContact').value.trim();
     /* v6.9: never block the button. No chore picked is fine: Randy asks which one. */
-    if(!REAL){$('ask').classList.add('hide');$('practice').classList.remove('hide');try{$('practice').focus()}catch(e){}return}
+    if(!REF&&contact&&!(/\S+@\S+\.\S+/.test(contact)||contact.replace(/\D/g,'').length>=7)){$('err').textContent='That does not look like an email or phone. Please check it, so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();return}
     if(!REF&&!contact){$('err').textContent='One thing first: type your email or phone in the box above, so Randy can write back.';$('err').classList.remove('hide');$('fContact').style.borderColor='#35f0a0';$('fContact').focus();try{$('fContact').scrollIntoView({block:'center'})}catch(e){}return}
+    if(!REAL){$('ask').classList.add('hide');$('practice').classList.remove('hide');try{$('practice').focus()}catch(e){}return}
     $('err').classList.add('hide');$('sent').classList.add('hide');
     if(!chore)chore='Not picked yet. Ask me.';
     var subj='Free first job request'+(name?' - '+name:'');
@@ -1159,7 +1180,7 @@ body.s2 #toMaster{display:none}
     hit('f');
     BUSY=true;var btn=$('claim');btn.disabled=true;btn.textContent='Sending your request...';
     sendAsk(chore,name,contact,function(ok){
-      BUSY=false;btn.disabled=false;
+      BUSY=false;btn.disabled=false;if(!$('s2').classList.contains('on'))show(2);
       if(ok){$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
       else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus()}catch(e){}}
     });
