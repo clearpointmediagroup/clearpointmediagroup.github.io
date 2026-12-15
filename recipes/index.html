@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A big-print recipe box app. Search recipes by name, ingredient or category, open one to see its ingredients, toppings, steps and tips, and tap a circle to check off each item or step. Dark navy page with green headings and colorful icons, like a digital recipe card file or cookbook.">
 <style>
-/* Recipe Box web v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
+/* Recipe Box web v1.1 (Dec 15, 2026): 7 recipes, shows the change log like the app v1.3. v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
 :root{color-scheme:dark;--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--green-dim:#1f7a41;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a;--body:"Atkinson Hyperlegible","Verdana","Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--navy);color:var(--text);font-family:var(--body);font-size:21px;line-height:1.45}
@@ -173,6 +173,11 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
       var n=section('💡 Tips'); n.classList.add('notes');
       r.notes.forEach(function(p){ n.appendChild(el('p',null,p)); });
       recipeView.appendChild(n);
+    }
+    if(r.changeLog && r.changeLog.length){
+      var cl=section('📝 Change log');
+      r.changeLog.forEach(function(c){ cl.appendChild(el('p',null,(c.when?c.when+': ':'')+(c.what||''))); });
+      recipeView.appendChild(cl);
     }
     if(r.sheet && /^https:\/\//.test(r.sheet)){
       var a=el('a','btn green','📊 Open the spreadsheet'); a.href=r.sheet; a.target='_blank'; a.rel='noopener';
