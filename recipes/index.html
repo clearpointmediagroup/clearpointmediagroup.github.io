@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="A big-print recipe box app. Search recipes by name, ingredient or category, open one to see its ingredients, toppings, steps and tips, and tap a circle to check off each item or step. Dark navy page with green headings and colorful icons, like a digital recipe card file or cookbook.">
 <style>
-/* Recipe Box web v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
+/* Recipe Box web v1.2 (Dec 15, 2026): search matches each word (red beans finds kidney beans), searches steps and tips, no-match points to the app. v1.1 (Dec 15, 2026): 7 recipes, shows the change log like the app v1.3. v1.0 (Dec 14, 2026, 6:35 AM): GitHub copy, reads recipes.json, check marks on this device. From Claude v1.2: Save button at top and bottom; unsaved recipe kept until saved. v1.1: Ask Claude search. Navy and green, big print, one dark theme by choice. */
 :root{color-scheme:dark;--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--green-dim:#1f7a41;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a;--body:"Atkinson Hyperlegible","Verdana","Segoe UI",sans-serif}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--navy);color:var(--text);font-family:var(--body);font-size:21px;line-height:1.45}
@@ -82,7 +82,7 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
 </style>
 <section id="recipeView" hidden></section>
 
-<footer><span class="ver">Recipe Box web v1.0 &middot; Dec 14, 2026 &middot; 6:35 AM</span></footer>
+<footer><span class="ver">Recipe Box web v1.2 &middot; Dec 15, 2026</span></footer>
 </main>
 
 <script>
@@ -97,17 +97,27 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
   function haystack(r){
     var parts=[r.title,r.category,r.intro];
     (r.ingredients||[]).concat(r.toppings||[]).forEach(function(i){ parts.push(i.amt, i.text); });
+    (r.steps||[]).forEach(function(s){ parts.push(s.title, s.text); });
+    (r.notes||[]).forEach(function(n){ parts.push(n); });
     return parts.join(' ').toLowerCase();
+  }
+  // Each word counts on its own, so "red beans" finds "dark red kidney beans".
+  function stem(w){ return w.length>3 ? w.replace(/(es|s)$/,'') : w; }
+  function matches(r, term){
+    var hay=haystack(r);
+    return term.split(/[^a-z0-9]+/).filter(Boolean).every(function(w){ return hay.indexOf(stem(w))>=0; });
   }
 
   function renderList(){
     list.textContent='';
     var term=(q.value||'').trim().toLowerCase();
-    var shown=recipes.filter(function(r){ return !term || haystack(r).indexOf(term)>=0; })
+    var shown=recipes.filter(function(r){ return !term || matches(r, term); })
       .sort(function(a,b){ return String(a.title).localeCompare(String(b.title)); });
     if(preview && preview.title){ var pb=el('button','card'); pb.type='button'; pb.appendChild(el('div','big','📝')); var pt=el('div'); pt.appendChild(el('b',null,'Not saved: '+preview.title)); pt.appendChild(el('span',null,'Tap to look it over and save it')); pb.appendChild(pt); pb.addEventListener('click',function(){ location.hash='new'; }); list.appendChild(pb); }
-    if(!recipes.length){ list.appendChild(el('div','empty','No recipes yet. Ask Claude to add one.')); return; }
-    if(!shown.length){ list.appendChild(el('div','empty','No recipe matches "'+q.value+'". Try another word.')); return; }
+    if(!recipes.length){ list.appendChild(el('div','empty','No recipes yet.')); return; }
+    if(!shown.length){ var em=el('div','empty','No recipe here matches "'+q.value+'". Try another word. New recipes are added in the Recipe Box app: ');
+      var al=el('a',null,'open the Recipe Box app'); al.href='https://claude.ai/artifact/SyYrWbLBNWJ1mLGDYtLZkM'; al.target='_blank'; al.rel='noopener'; al.style.color='var(--tan)';
+      em.appendChild(al); list.appendChild(em); return; }
     shown.forEach(function(r){
       var b=el('button','card'); b.type='button';
       b.appendChild(el('div','big',r.emoji||'🍽️'));
@@ -173,6 +183,11 @@ button.row[aria-pressed="true"] .txt{color:var(--soft);text-decoration:line-thro
       var n=section('💡 Tips'); n.classList.add('notes');
       r.notes.forEach(function(p){ n.appendChild(el('p',null,p)); });
       recipeView.appendChild(n);
+    }
+    if(r.changeLog && r.changeLog.length){
+      var cl=section('📝 Change log');
+      r.changeLog.forEach(function(c){ cl.appendChild(el('p',null,(c.when?c.when+': ':'')+(c.what||''))); });
+      recipeView.appendChild(cl);
     }
     if(r.sheet && /^https:\/\//.test(r.sheet)){
       var a=el('a','btn green','📊 Open the spreadsheet'); a.href=r.sheet; a.target='_blank'; a.rel='noopener';
