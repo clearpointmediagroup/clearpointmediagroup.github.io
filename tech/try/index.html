@@ -3,212 +3,295 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClearPoint demo: we set it up for you</title>
-<meta name="claude:search" content="A three-screen demo from ClearPoint Media Group, remote tech help for small business. Done-for-you setup of repeating office chores in the owner's own Gmail and Google Sheets. Screen 1 shows a sample Monday report email with numbers and a chart of who still owes. Screen 2 runs the chore on a messy sample list. Screen 3 is the free first job: what happens next and a short request that opens your email to Randy Turner. No prices on the ending. Sample data is made up.">
+<title>ClearPoint demo: your office, running by itself</title>
+<meta property="og:title" content="Your paperwork, done and kept running">
+<meta property="og:description" content="Quotes, bills, reminders and reports that go out by themselves. Set up and kept running by Randy Turner. Your first job is free.">
+<meta name="description" content="Quotes, bills, reminders and reports that go out by themselves. Set up and kept running by Randy Turner. Your first job is free.">
+<meta name="claude:search" content="A one-screen live demo from ClearPoint Media Group, remote tech help for small business. Cards show the jobs set up for you (quotes, reminders, reports, forms, list cleanup, email setup). A navy town map at night with the owner's office in the middle: requests fly in, quotes, bills and reminders fly out, money flies back, and big tappable numbers count up. It ends on a free first job request. No prices. Sample names and numbers are made up.">
 <!--
-  CPMG_FlowDemo.html
-  v4.2 (Dec 14, 2026, 7:20 AM ET): Randy: the ending asked for money right after promising a free job ("people will think I'm trying to scam them").
-    Screen 3 is now "Get your free first job": what happens next, a short request (pick a chore, name, business) that opens the owner's own email
-    to randy.turner@cpmgdata.com, already filled in. No prices on the ending; the plans link was taken off too. Screen 2 button now says "Get my free job".
-  v4.1 (Dec 14, 2026, 1:00 AM ET): Randy wants dark navy, light blue and green all the way through. White cards and orange are now navy panels; "still owes" is light blue.
-  v4.0 (Dec 12, 2026, 6:10 AM ET): Randy left the open calls to Claude. Pick-your-business on screen 1. Two stories: who still owes you (invoice businesses)
-    and how last week went (businesses paid at the counter). Randy Turner named as the person who does the work. Word 'Work' replaces 'Job' in the sample list.
-  v3.1 (Dec 12, 2026, 5:35 AM ET): after a 20-owner panel. Says the list can come from any app, and that we do not log into other apps and you approve each change.
-  v3.0 (Dec 12, 2026, 5:10 AM ET): rebuilt after 5 sales experts compared it with competitor pages.
-    First screen now shows the real result (a sample Monday report email with numbers and a chart), not a line drawing.
-    Money in the headline. Google Sheet frame on the list. Pick-your-trade. Time chart and plan cards on the offer. Real desktop layout.
-  v2.0 (Dec 12, 2026, 4:25 AM ET): done-for-you pitch. No websites, no inbox. One weekly chore shown start to end.
-  v1.1 (Dec 11, 2026, 2:55 AM ET): fixes after a cold test by 5 reviewers.
-  v1.0 (Dec 11, 2026, 2:30 AM ET): first version, 3 screens.
-  Prices checked against tech/plans-faq/index.html in the site repo (last changed Dec 8, 2026).
-  All names and numbers are made-up sample data. Nothing is sent or saved.
+  CPMG_LiveBoard_Demo.html
+  Version v5.4 · Dec 15, 2026, 2:38 AM ET · Claude for Randy Turner (CPMG)
+  WHAT IT IS: the prospect demo rebuilt with the same feel as Randy's live sender screen
+  (navy map, one computer in the middle, winged mail flying out and back, a live light,
+  big numbers you can tap for the list behind them). Here the computer is the OWNER's office.
+  Ends on the free first job request (same request path as live v4.5). No prices.
+  TRACKING (same counter as v4.5, only when opened from an email link with ?r=code):
+    c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
+  All names and numbers are made-up sample data.
+  REVISION LOG
+  v6.6 (Dec 15, 2026, 3:58 AM ET): round 45. Trades: Season reminders card (before winter and summer; plumber, electrician and
+    roofer wording) replaces Job forms. A website link with no business in it now reads "Set up for your business".
+  v6.5 (Dec 15, 2026, 3:49 AM ET): rounds 38-44. Fixes from 7 review seats: phone tester's 11 problems (full screen lists, form reuse, picked job,
+    small text, labels cut off) and about 50 wording and logic fixes per business. Lawn: Season offers. Office: Paper chasing, Status updates.
+    Shop or salon: Reorder list, Stylist pay sheet. The map plays each business's own 8 cards.
+  v6.4 (Dec 15, 2026, 3:30 AM ET): rounds 33-36, deep dive per kind of business (Randy, 3:19 AM). Cards put most painful first; weak cards
+    replaced (plan renewals, tune-up reminders, review requests, monthly bills, spring renewals, supplier bills, time-off requests,
+    client sign-off, unpaid invoice reminders, license reminders). Heating and air is its own set: 7 sets x 8 = 56 cards.
+  v6.2 (Dec 15, 2026, 3:12 AM ET): rounds 29-31. Sample numbers and dates now add up. A client link shows that owner's own kind of work
+    inside the examples and the map (plumbing, electrical, roofing, heating and air; insurance, rental property, law, real estate).
+  v6.1 (Dec 15, 2026, 3:03 AM ET): Randy: the examples did not explain how they work. Every example now says what it is for (one line)
+    and how it works in 3 steps (what starts it, what happens by itself, what you do), then shows the finished thing. Faster reveal,
+    a tap cue on the cards, a "See the next example" button, one green button at a time.
+  v6.0 (Dec 15, 2026, 2:55 AM ET): Randy: tapping a job card must show an example of that exact job right under it. All 48 cards
+    (6 business types x 8) now open a sample of the finished thing (the email that goes out, the sheet, the report, before and after),
+    then a "Get this job free" button. Two views: CLIENT view shows one business only, no row of other businesses (the rule on the
+    website); MASTER view (#master, or any practice copy) shows the row so Randy can check every version. Heading says
+    "Set up for your <kind of> business". "customer" wording removed from the house list.
+  v5.4 (Dec 15, 2026, 2:36 AM ET): rounds 1-20 (see CPMG_LiveBoard_50Rounds_Log.md): cards change by business, staffing added, shorter words.
+  v5.4 (Dec 15, 2026, 2:38 AM ET): rounds 1-20 of the 50-round pass (log: CPMG_LiveBoard_50Rounds_Log.md). Headline matches the email,
+    cards change by business (6 sets of 8), Staffing added, shorter words, full screen shows 3 numbers, picked job shown on the form.
+  v5.3 (Dec 15, 2026, 2:28 AM ET): Randy: the kinds of jobs we do must be front and center as easy cards. 8 job cards on the first
+    screen, right under the headline (quotes and bills, reminders, weekly reports, inbox sorting, forms, list cleanup, exports, email setup).
+    Tapping a card opens the free-job request with that job picked.
+  v5.2 (Dec 15, 2026, 2:20 AM ET): Randy: "Full screen button." It was hidden on phones. Now a Full screen button sits on the map at every size;
+    it fills the whole screen with the map (works in the Claude app too, where real full screen is blocked). Close brings it back.
+  v5.1 (Dec 15, 2026, 1:55 AM ET): Randy's phone test in the claude.ai viewer showed "did not go through" (previews cannot reach outside servers).
+    Off the real website the form now says "Practice copy" and shows the success screen without sending anything.
+  v5.0 (Dec 15, 2026, 1:45 AM ET): first version. Randy: the sender screen is easy to digest; carry its feel into the demo.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#040a1a;--navy:#0a2a66;--green:#35f0a0;--green2:#19c37d;--amber:#ffb020;--text:#eef4ff;--muted:#a6b9da;--dim:#6a7fab;--grey:#3b4a6e}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:
-  radial-gradient(700px 480px at 50% 30%,rgba(26,92,255,.24),transparent 70%),
-  radial-gradient(460px 320px at 60% 48%,rgba(53,240,160,.10),transparent 70%);pointer-events:none}
+:root{--bg:#050d24;--navy:#071634;--panel:#0b1f4a;--panel2:#10295e;--line:#1f3d7a;--lb:#5cc8ff;--green:#35f0a0;--green2:#19c37d;--text:#eef4ff;--muted:#a6b9da;--dim:#8ea3cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(1200px 600px at 50% -10%,#0d2a66 0%,var(--bg) 60%);background-color:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.app{position:relative;max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px 18px calc(14px + env(safe-area-inset-bottom))}
-.bar{display:flex;align-items:center;justify-content:space-between;height:30px;flex:none}
-.brand{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
-.brand i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green),0 0 0 3px var(--navy)}
-.back{font-size:14px;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;visibility:hidden}
-.back.on{visibility:visible}
-.scr{display:none;flex:1;flex-direction:column;min-height:0}
-.scr.on{display:flex;animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.kick{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-top:8px}
-h1{font-size:clamp(24px,7vw,32px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,.45)}
-.sub{font-size:15px;line-height:1.38;color:var(--muted);margin-top:8px;font-weight:500}
-.sub b{color:var(--text);font-weight:700}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;background:linear-gradient(180deg,#4dfbb3,#19c37d);color:#03231a;font-weight:800;font-size:18px;text-decoration:none;
-  box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px rgba(53,240,160,.75),0 0 28px rgba(53,240,160,.45);animation:beat 3s ease-in-out infinite}
-.cta:active{transform:scale(.98)}
-@keyframes beat{50%{box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px rgba(53,240,160,.9),0 0 44px rgba(53,240,160,.75)}}
-.cta.ghost{background:none;color:var(--muted);box-shadow:none;animation:none;font-size:14px;min-height:34px;text-decoration:underline;text-underline-offset:3px;order:3}
-.foot{flex:none;margin-top:auto;padding-top:12px;display:flex;flex-direction:column}
-.tiny{text-align:center;font-size:11.5px;color:var(--dim);margin-top:8px;order:2}
+.app{max-width:1180px;margin:0 auto;padding:10px 14px 110px}
 .hide{display:none!important}
-.vis{margin-top:14px}
 
-/* glowing frame: green line with dark blue outline */
-.glow{border-radius:16px;box-shadow:0 0 0 3px var(--navy),0 0 0 4.6px var(--green),0 0 34px rgba(53,240,160,.35),0 24px 50px rgba(0,0,0,.55)}
+/* top bar, like the sender screen */
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 8px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.live{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--green);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,240,160,.8)}70%{box-shadow:0 0 0 9px rgba(53,240,160,0)}100%{box-shadow:0 0 0 0 rgba(53,240,160,0)}}
+.tbtn{white-space:nowrap;flex:none;font-size:12.5px;font-weight:800;color:var(--lb);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:32px}
+.tbtn:active{transform:scale(.97)}
 
-/* ---------- the report email (screen 1) ---------- */
-.mailcard{background:#fff;color:#1f2937;overflow:hidden;cursor:pointer;display:block;width:100%;text-align:left}
-.mh{display:flex;align-items:center;gap:10px;padding:11px 13px 9px;border-bottom:1px solid #edf0f4}
-.mh .av{flex:none;width:34px;height:34px;border-radius:50%;background:#19a463;color:#fff;display:grid;place-items:center}
-.mh .av svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.mh b{display:block;font-size:14px;font-weight:800;color:#111827}
-.mh small{display:block;font-size:11.5px;color:#6b7280;font-weight:600}
-.mh time{margin-left:auto;font-size:11.5px;color:#6b7280;font-weight:700;white-space:nowrap}
-.mb{padding:11px 13px 12px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.tile{border-radius:10px;background:#f3f6fa;padding:8px 9px}
-.tile b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#0f172a;font-variant-numeric:tabular-nums}
-.tile small{display:block;font-size:11px;font-weight:700;color:#5b6677;margin-top:1px}
-.tile.owe{background:#fff4dc;box-shadow:inset 0 0 0 1.5px #f5b83d}
-.tile.owe b{color:#8a5200}
-.ct{margin-top:11px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b6677}
-.bars{margin-top:6px;display:grid;gap:5px}
-.br{display:grid;grid-template-columns:84px 1fr 74px;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#1f2937}
-.br i{display:block;height:14px;border-radius:4px;background:#22b573;width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
-.br.owe i{background:#f5a623}
-.br.owe span:last-child{color:#8a5200}
-.br span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;white-space:nowrap}
-.lg{display:flex;gap:14px;margin-top:8px;font-size:11.5px;font-weight:700;color:#5b6677}
-.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:#22b573;margin-right:5px}
-.lg .o i{background:#f5a623}
-.lg em{margin-left:auto;font-style:normal;color:#8a94a6}
-.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:13.5px;font-weight:800;color:var(--green);padding:7px 12px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.25)}
-
-/* ---------- screen 2: the sheet ---------- */
-.chips{display:flex;gap:6px;margin-top:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding:2px 18px 2px 2px}
+/* head */
+.kick{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+h1{font-size:clamp(27px,7.6vw,46px);line-height:1.07;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,.45)}
+.sub{font-size:clamp(14.5px,3.9vw,18px);line-height:1.38;color:var(--muted);margin-top:6px;font-weight:600}
+.sub b{color:var(--text)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none}
-.chips button{font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 10px;border-radius:999px;box-shadow:0 0 0 1.5px #1c3470 inset}
-.chips button.on{color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.25)}
-.gs{background:#fff;color:#1f2937;font-size:12.5px;font-weight:600;overflow:hidden;border-radius:12px;box-shadow:0 0 0 3px var(--navy),0 18px 40px rgba(0,0,0,.5);transition:box-shadow .5s}
-.gs.ok{box-shadow:0 0 0 3px var(--navy),0 0 0 4.6px var(--green),0 0 30px rgba(53,240,160,.35),0 18px 40px rgba(0,0,0,.5)}
-.gs .ttl{display:flex;align-items:center;gap:8px;padding:8px 10px;font-weight:800;font-size:13px;color:#1f2937}
-.gs .ttl i{flex:none;width:14px;height:18px;border-radius:3px;background:#19a463;position:relative}
-.gs .ttl i:after{content:"";position:absolute;left:3px;right:3px;top:6px;height:7px;border:1.5px solid #fff;border-left:0;border-right:0}
-.gs .ttl small{margin-left:auto;font-size:11px;font-weight:700;color:#6b7280}
-.gr{display:grid;grid-template-columns:var(--cols,22px 1.15fr 1.25fr .85fr .5fr);border-top:1px solid #e3e7ee}
-.gr span{padding:6px 6px;border-left:1px solid #e9edf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .4s,color .3s}
-.gr span:first-child{border-left:0;background:#f3f5f8;color:#8a94a6;font-size:10.5px;text-align:center;padding:6px 0}
-.gr.let span{background:#f3f5f8;color:#8a94a6;font-size:10.5px;text-align:center;padding:3px 0}
-.gr.hd span:not(:first-child){font-weight:800;color:#374151;background:#fafbfc}
-#rows .gr{max-height:32px;transition:max-height .45s,opacity .45s}
-.gr .bad{background:#ffe3e6;color:#9b1c2e}
-.gr .fix{background:#d6f8e6;color:#0b5132}
-.gr.now{box-shadow:inset 3px 0 0 #19c37d}
-.gr.gone{max-height:0!important;opacity:0;border-top-width:0}
-.gr.dup span:not(:first-child){text-decoration:line-through;background:#ffe3e6;color:#9b1c2e}
-#rows .hlc{background:#fff3b0!important;color:#3b2f00!important}
-.leg{margin-top:9px;font-size:13px;font-weight:600;color:var(--muted)}
-.rep3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.rep3 button{border-radius:12px;padding:9px 10px;text-align:left;background:#0b1836;box-shadow:0 0 0 1.5px #1c3470 inset;transition:all .35s}
-.rep3 b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--dim);font-variant-numeric:tabular-nums}
-.rep3 small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
-.rep3 button.lit{background:#fff;box-shadow:0 0 0 3px var(--navy),0 0 0 4.4px var(--green),0 0 18px rgba(53,240,160,.35);animation:pop .45s ease}
-.rep3 button.lit b{color:#0f172a}.rep3 button.lit small{color:#5b6677}
-.rep3 button.lit.owe{background:#fff4dc}.rep3 button.lit.owe b{color:#8a5200}
-.rep3 button.sel{box-shadow:0 0 0 3px var(--navy),0 0 0 4.4px #ffd34d,0 0 18px rgba(255,211,77,.45)}
-@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-.mail{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;line-height:1.35;font-weight:600;padding:9px 12px;border-radius:12px;background:#0b3a2a;box-shadow:0 0 0 1.5px rgba(53,240,160,.5);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
-.mail.on{opacity:1;transform:none}
-.mail svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.mail b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.chips button{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset}
+.chips button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
 
-/* ---------- screen 3: offer ---------- */
-.free{font-size:clamp(28px,8.2vw,38px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+/* stepper, like Resting / Waiting / Sending / Done */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:9px 4px 8px;position:relative}
+.st{text-align:center;position:relative}
+.st b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto;border-radius:50%;font-size:13px;font-weight:800;color:var(--dim);box-shadow:0 0 0 1.6px var(--line) inset;transition:all .3s;background:var(--navy)}
+.st span{display:block;font-size:12px;font-weight:800;color:var(--dim);margin-top:4px;transition:color .3s}
+.st.on b{background:var(--green);color:#03231a;box-shadow:0 0 0 4px rgba(53,240,160,.18),0 0 16px rgba(53,240,160,.6)}
+.st.on span{color:var(--green)}
+.st.did b{color:var(--lb);box-shadow:0 0 0 1.6px var(--lb) inset}
+.st.did span{color:var(--lb)}
+
+/* main grid */
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.under{display:block;min-width:0}.grid>*{min-width:0}.under .chips{margin-top:6px}
+.mapbox{position:relative;background:linear-gradient(180deg,#0a1c44,#061230);border-radius:18px;box-shadow:0 0 0 1.5px var(--lb),0 0 26px rgba(92,200,255,.18);overflow:hidden}
+.maphead{position:absolute;left:12px;top:9px;right:12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lb);pointer-events:none}
+.maphead em{font-style:normal;margin-left:auto;color:var(--muted);letter-spacing:.02em;text-transform:none;font-weight:700}
+#map{display:block;width:100%;height:auto}
+.mtx{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800}
+.house{cursor:pointer}
+.house .hb{transition:fill .3s}
+.house.hit .hb{fill:#0e4a3a}
+.house.owe .hb{fill:#123a6e}
+.maphead{right:120px;white-space:nowrap}
+@media (max-width:600px){.maphead .ph{display:none}}
+.fsb{position:absolute;right:8px;top:6px;z-index:3;font-size:12px;font-weight:800;color:var(--green);padding:6px 10px;border-radius:999px;background:rgba(7,22,52,.9);box-shadow:0 0 0 1.5px var(--green) inset;min-height:30px}
+.mapbox.big{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;background:#061230}
+.mapbox.big{flex-direction:column}
+.mapbox.big #map{width:100%;flex:1;min-height:0;height:auto;margin-top:38px}
+.mapbox.big .maphead{top:12px}
+.mapbox.big .done{inset:44px 10px auto 10px}
+body.noscroll{overflow:hidden}
+.bign{display:none}
+.mapbox.big .bign{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none;align-self:stretch;margin:6px 10px calc(8px + env(safe-area-inset-bottom))}
+@media (max-height:480px){.mapbox.big .bign div{padding:4px 10px;display:flex;align-items:baseline;gap:8px}.mapbox.big .bign b{font-size:17px}}
+.bign div{background:rgba(11,31,74,.92);border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 10px}
+.bign b{display:block;font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.bign span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.done{position:absolute;inset:auto 10px 10px 10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(7,22,52,.94);box-shadow:0 0 0 1.5px var(--green) inset,0 0 18px rgba(53,240,160,.3);opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none}
+.done.on{opacity:1;transform:none;pointer-events:auto}
+.done b{display:block;color:var(--green);font-size:15px}
+.done small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.done button{margin-left:auto;flex:none}
+
+/* what just happened (like "What came back") */
+.feed{background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--line) inset;padding:11px 12px}
+.ft{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px}
+.ft em{font-style:normal;margin-left:auto;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:700}
+#feed{list-style:none;margin-top:7px}
+#feed li{display:grid;grid-template-columns:62px 22px 1fr;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.3;animation:slide .45s ease}
+#feed li:first-child{border-top:0}
+#feed time{font-size:12px;color:var(--dim);font-weight:800;font-variant-numeric:tabular-nums}
+#feed i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+#feed i.in{color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset}
+#feed i.out{color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset}
+#feed i.pay{background:var(--green);color:#03231a}
+#feed li b{color:var(--text)}
+#feed li span{color:var(--muted)}
+#feed .empty{display:block;color:var(--dim);font-size:13px;border:0}
+@keyframes slide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* numbers, like the Results tiles */
+.sec{display:flex;align-items:baseline;gap:8px;margin-top:16px;flex-wrap:wrap}
+.sec h2{font-size:19px;font-weight:800;color:var(--green)}
+.sec small{font-size:12.5px;color:var(--muted);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tile{text-align:left;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:10px 11px;min-height:78px;transition:box-shadow .3s,transform .15s}
+.tile:active{transform:scale(.97)}
+.tile b{display:block;font-size:clamp(24px,6.6vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.05}
+.tile.blue b{color:var(--lb)}
+.tile span{display:block;font-size:12.5px;font-weight:800;color:var(--text);margin-top:3px;line-height:1.2}
+.tile small{display:block;font-size:12px;font-weight:600;color:var(--dim);margin-top:2px}
+.tile.bump{box-shadow:0 0 0 1.8px var(--green) inset,0 0 18px rgba(53,240,160,.35)}
+.tile.zero{box-shadow:0 0 0 1.5px var(--green) inset}
+
+/* v5.3: what we set up, as cards on the first screen */
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.job{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1.5px var(--line) inset;padding:10px 10px 11px;min-height:64px;transition:box-shadow .2s,transform .15s}
+.job:hover,.job:focus-visible{box-shadow:0 0 0 1.8px var(--green) inset,0 0 16px rgba(53,240,160,.3);outline:none}
+.job:active{transform:scale(.97)}
+.job svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:#0e3a3a;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.job:nth-child(even) svg{background:#0d3460;stroke:var(--lb)}
+.job b{display:block;font-size:14.5px;font-weight:800;line-height:1.2}
+.job small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:2px}
+@media (min-width:900px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}.job b{font-size:15.5px}.job small{font-size:13px}}
+
+/* v6.0: an example under every card */
+.job{scroll-margin-top:8px}
+.job.sel{background:#0e3a3a;box-shadow:0 0 0 2px var(--green) inset,0 0 16px rgba(53,240,160,.35)}
+.exp{grid-column:1/-1;min-width:0;background:var(--panel2);border-radius:14px;box-shadow:0 0 0 1.8px var(--green) inset,0 0 18px rgba(53,240,160,.22);padding:10px 10px 12px;animation:slide .3s ease}
+.exp>*{max-width:560px;margin-left:auto;margin-right:auto}
+.exh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.exh b{font-size:16.5px;font-weight:800;color:var(--green)}
+.smp{font-size:12px;font-weight:800;color:var(--lb);padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1.3px var(--lb) inset;text-transform:uppercase;letter-spacing:.06em}
+.exx{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset;font-weight:800}
+.em,.xs{background:#eef4ff;color:#0b1f4a;border-radius:10px;overflow:hidden;font-weight:600}
+.emh{background:#d6e4fb;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#2c4577;word-break:break-word}
+.emh b{color:#0b1f4a}
+.emb{padding:9px 11px 11px;font-size:14px;line-height:1.4}
+.emb p{margin-top:4px}
+.ebox{margin-top:8px;border:1.5px solid #b9cdf0;border-radius:8px;overflow:hidden}
+.er{display:flex;justify-content:space-between;gap:10px;padding:7px 9px;font-size:13.5px;border-top:1px solid #d6e4fb}
+.er:first-child{border-top:0}.er b{text-align:right;font-weight:800}
+.er.tot{background:#d6e4fb}
+.ebtn{display:inline-block;margin-top:9px;background:#19c37d;color:#03231a;font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:8px}
+.esig{color:#3d5687;font-size:12.5px;margin-top:8px}
+.xst{background:#19c37d;color:#03231a;font-weight:800;font-size:13.5px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px}
+.xst small{font-weight:700;font-size:12px}
+.xsg{display:grid;font-size:12.5px}
+.xsg span{padding:6px 6px;border-top:1px solid #d6e4fb;border-left:1px solid #d6e4fb;overflow-wrap:anywhere;line-height:1.25}
+.xsg .hd{font-weight:800;background:#d6e4fb;font-size:12px}
+.xsg .new{background:#c9f7e3;font-weight:800}
+.fin{animation:fin .5s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.xk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.xk div{background:#d6e4fb;border-radius:8px;padding:7px 4px;text-align:center}
+.xk b{display:block;font-size:17px;font-weight:800;color:#0b6b47}
+.xk .o b{color:#1f4fa3}
+.xk span{font-size:12px;color:#2c4577}
+.xb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:7px;font-size:13px}
+.xb i{height:8px;background:#d6e4fb;border-radius:9px;overflow:hidden}
+.xb u{display:block;height:100%;background:#19c37d;border-radius:9px}
+.xb.o u{background:#5c9be8}
+.xb span:last-child{font-weight:800;text-align:right}
+.phn{background:#eef4ff;color:#0b1f4a;border-radius:14px;padding:10px 11px 12px;max-width:300px;margin:0 auto;border:3px solid #1f3d7a;font-weight:600}
+.pht{font-weight:800;font-size:15px}
+.phn label{display:block;font-size:12px;color:#2c4577;margin-top:7px}
+.phn label span{display:block;background:#fff;border:1.5px solid #b9cdf0;border-radius:7px;padding:6px 8px;color:#0b1f4a;font-size:14px;margin-top:2px}
+.arw{text-align:center;color:var(--green);font-weight:800;font-size:13px;margin:7px 0}
+.xc>div:not(.arw){border-radius:10px;padding:8px 10px;font-weight:600}
+.xc>div:first-child{background:#0a1838;box-shadow:0 0 0 1.5px var(--line) inset;color:var(--muted)}
+.xc>div:last-child{background:#eef4ff;color:#0b1f4a}
+.xc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-bottom:3px}
+.xc b.bad{color:var(--lb)}.xc b.good{color:#0b6b47}
+.xc span{display:block;font-size:13.5px;padding:3px 0;overflow-wrap:anywhere}
+.xc span.bg2{font-size:18px;font-weight:800}
+.xi{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;padding:6px 0;border-top:1px solid #d6e4fb;font-size:13px}
+.xi:first-child{border-top:0}
+.xi em{grid-row:1/3;font-style:normal;font-size:12px;font-weight:800;background:#c9f7e3;color:#0b6b47;padding:3px 8px;border-radius:999px;min-width:92px;text-align:center}
+.xi b,.xi span{grid-column:2}
+.xn{font-size:13.5px;line-height:1.4;font-weight:700;color:var(--text);margin-top:9px}
+.exp .cta{margin-top:10px;min-height:48px;font-size:16px;animation:none}
+.exp .tiny{font-size:12px}
+
+.mbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:0 0 0 1.5px var(--lb) inset}
+.mbar b{color:var(--lb)}.mbar button{margin-left:auto}
+body.pro .mbar,body.pro #chips,body.pro .kinds{display:none}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.kinds button{font-size:12.5px;font-weight:800;color:var(--lb);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:34px}
+.job{position:relative}
+.job::after{content:"\25BE";position:absolute;right:8px;bottom:5px;font-size:13px;color:var(--lb);opacity:.9}
+.job.sel::after{content:"\25B4";color:var(--green)}
+.job.hint{animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{box-shadow:0 0 0 2px var(--green) inset,0 0 18px rgba(53,240,160,.45)}}
+.exnext{display:block;width:100%;margin-top:8px!important;min-height:44px;border-radius:12px;font-size:15px;font-weight:800;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset}
+body.exopen .foot{display:none}
+.why{font-size:15.5px;line-height:1.35;font-weight:800;color:var(--text)}
+.hw{margin-top:8px;margin-bottom:2px;background:#0a1838;border-radius:10px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 10px 9px}
+.hwt{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--lb)}
+.hwt.lk{margin-top:10px;margin-bottom:5px}
+.hs{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
+.hs i{flex:none;font-style:normal;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green);color:#03231a;margin-top:1px}
+.hs b{color:var(--text)}
+body.s2 #toMaster{display:none}
+/* week buckets */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.day{background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 8px 9px}
+.day b{display:block;font-size:12.5px;font-weight:800}
+.day strong{display:block;font-size:20px;font-weight:800;color:var(--green);margin-top:2px;font-variant-numeric:tabular-nums}
+.day i{display:block;height:5px;border-radius:9px;background:#081838;margin-top:5px;overflow:hidden}
+.day i u{display:block;height:100%;width:100%;background:var(--green2);border-radius:9px}
+.day small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.day.now{box-shadow:0 0 0 1.8px var(--green) inset,0 0 14px rgba(53,240,160,.25)}
+.day.now i u{background:repeating-linear-gradient(45deg,var(--green2) 0 6px,#2ad895 6px 12px);transition:width .5s}
+.fine{font-size:12px;color:var(--dim);font-weight:600;margin-top:8px;line-height:1.4}
+
+/* sticky call to action */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(5,13,36,0),rgba(5,13,36,.94) 28%);}
+.foot .in{max-width:560px;margin:0 auto}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;background:linear-gradient(180deg,#4dfbb3,#19c37d);color:#03231a;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px var(--green),0 0 26px rgba(53,240,160,.45);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px var(--green),0 0 38px rgba(53,240,160,.7)}}
+.cta[disabled]{opacity:.7;animation:none}
+.tiny{text-align:center;font-size:12px;color:var(--dim);margin-top:6px;font-weight:600}
+
+/* drill-down, like tapping a Results number */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(3,8,22,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet .card{width:100%;max-width:560px;max-height:78vh;overflow:auto;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 0 0 1.5px var(--lb);padding:14px 14px 22px}
+.sheet h3{font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sheet h3 button{margin-left:auto;font-size:13px;font-weight:800;color:var(--lb);padding:6px 10px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset}
+.sheet p{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.sheet ul{list-style:none;margin-top:10px}
+.sheet li{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.sheet li.one{display:block}
+.sheet li time{font-size:12px;color:var(--dim);font-weight:800}
+.sheet li em{font-style:normal;font-size:12px;font-weight:800;color:var(--green)}
+
+/* free first job screen (same request as live v4.5) */
+.scr{display:none}.scr.on{display:block}
+.free{font-size:clamp(30px,8.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin-top:8px}
 .free em{font-style:normal;color:var(--green);text-shadow:0 0 22px rgba(53,240,160,.55)}
-.how{margin-top:10px;font-size:15.5px;line-height:1.4;font-weight:700}
-.how span{display:flex;gap:10px;align-items:center;margin-top:5px}
-.how b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--green);box-shadow:0 0 0 1.8px var(--green),0 0 10px rgba(53,240,160,.4)}
-.small{font-size:13px;line-height:1.4;color:var(--muted);margin-top:8px;font-weight:500}
-.chart{padding:10px 13px;background:#0b1836;border-radius:14px;box-shadow:0 0 0 1.5px #1c3470 inset}
-.chart .ct{color:var(--muted);margin-top:0}
-.tb{display:grid;grid-template-columns:92px 1fr;gap:9px;align-items:center;margin-top:7px;font-size:13px;font-weight:700}
-.tb i{display:block;height:22px;border-radius:6px;background:#51607f;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1);position:relative}
-.tb i b{position:absolute;left:8px;top:2px;font-size:12.5px;white-space:nowrap;color:#fff}
-.tb.z i{background:var(--green);box-shadow:0 0 12px var(--green);min-width:6px}
-.tb.z i b{color:var(--green);left:14px}
-.chart p{font-size:11.5px;color:var(--dim);font-weight:600;margin-top:8px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.plan{border-radius:14px;background:#fff;color:#0f172a;padding:11px 12px;box-shadow:0 0 0 3px var(--navy),0 14px 30px rgba(0,0,0,.45)}
-.plan b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
-.plan b small{font-size:12px;font-weight:700;color:#5b6677;letter-spacing:0}
-.plan span{display:block;font-size:13.5px;font-weight:800;color:#0b7a4b;margin-top:2px}
-.then{margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.true{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:11px;font-size:13px;font-weight:700}
-.true span{display:flex;gap:7px;align-items:center}
-.true span:before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:var(--green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500l-4-4 1.800-1.800 2.200 2.200 5.200-5.200 1.800 1.800z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.500 14.500l-4-4 1.800-1.800 2.200 2.200 5.200-5.200 1.800 1.800z'/%3E%3C/svg%3E") center/contain no-repeat}
-.who{margin-top:11px;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--text);padding:9px 12px;border-radius:12px;box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.18)}
-.who b{color:var(--green)}
-#s1 .chips{margin-top:8px}
-.again{order:3;display:block;margin:2px auto 0;font-size:14px;font-weight:700;color:var(--muted);padding:8px 14px;text-decoration:underline;text-underline-offset:3px}
-
-/* ---------- desktop: two columns ---------- */
-@media (min-width:900px){
-  .app{max-width:1060px;padding:26px 36px}
-  .scr.on{display:grid;grid-template-columns:1fr 440px;grid-template-areas:"head vis" "foot vis";grid-template-rows:auto auto;column-gap:64px;align-content:center;align-items:start;padding-bottom:8vh}
-  .head{grid-area:head;align-self:end}.vis{grid-area:vis;align-self:center;margin-top:0}.foot{grid-area:foot;margin-top:0;padding-top:22px;max-width:400px}
-  h1{font-size:46px}.sub{font-size:18px}.free{font-size:52px}.kick{font-size:13px}
-  .tiny{text-align:left}.again{margin-left:0;padding-left:0}
-}
-@media (max-height:640px){h1{font-size:23px}.sub{font-size:14px;margin-top:5px}.free{font-size:27px}.gr span{padding:4px 6px}.vis{margin-top:10px}}
-@media (prefers-reduced-motion:reduce){.cta{animation:none}.scr.on{animation:none}.br i,.tb i{transition:none}}
-
-/* ---------- v4.1: navy, light blue and green all the way through (Randy, Dec 14) ---------- */
-:root{--lb:#5cc8ff;--panel:#0b1f4a;--panel2:#10295e;--line:#1f3d7a}
-.mailcard,.gs,.plan,.rep3 button.lit{background:var(--panel)!important;color:var(--text)!important}
-.mh{border-bottom-color:var(--line)}
-.mh .av{background:var(--green2)}
-.mh b,.tile b,.gs .ttl,.plan b,.rep3 button.lit b{color:var(--text)!important}
-.mh small,.mh time,.tile small,.ct,.lg,.gs .ttl small,.plan b small,.rep3 button.lit small{color:var(--muted)!important}
-.lg em{color:var(--dim)}
-.tile{background:var(--panel2)}
-.tile.owe,.rep3 button.lit.owe{background:#0d3460!important;box-shadow:inset 0 0 0 1.5px var(--lb)}
-.tile.owe b,.br.owe span:last-child,.rep3 button.lit.owe b{color:var(--lb)!important}
-.br{color:var(--text)}
-.br i,.lg i{background:var(--green2)}
-.br.owe i,.lg .o i{background:var(--lb)}
-.gr{border-top-color:var(--line)}
-.gr span{border-left-color:var(--line)}
-.gr span:first-child,.gr.let span{background:#081838;color:var(--dim)}
-.gr.hd span:not(:first-child){background:var(--panel2);color:var(--muted)}
-.gr .bad,.gr.dup span:not(:first-child){background:#123a6e;color:var(--lb)}
-.gr .fix{background:#0e4a3a;color:var(--green)}
-#rows .hlc{background:#1a4f8f!important;color:#eaf6ff!important}
-.rep3 button.sel{box-shadow:0 0 0 3px var(--navy),0 0 0 4.4px var(--lb),0 0 18px rgba(92,200,255,.45)}
-.plan span{color:var(--green)}
-.tb i{background:#2c4f8f}
-
-/* ---------- v4.2: free first job request (Randy, Dec 14) ---------- */
-.next{margin-top:14px;padding:10px 13px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1.5px var(--line) inset}
-.next .ct{margin-top:0;color:var(--lb)}
-.next .how{margin-top:2px;font-size:14.5px}
-.next .how b{color:var(--lb);box-shadow:0 0 0 1.8px var(--lb),0 0 10px rgba(92,200,255,.35)}
-.ask{display:block;margin-top:4px;padding:12px 13px 13px;background:var(--panel)}
-.ask .ct{margin-top:0;color:var(--green)}
+.narrow{max-width:560px;margin:0 auto}
+.pickd{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;font-weight:800;color:var(--green);padding:8px 13px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.25)}
+.ask{display:block;margin-top:14px;padding:12px 13px 13px;background:var(--panel);border-radius:16px;box-shadow:0 0 0 1.5px var(--green),0 0 22px rgba(53,240,160,.2)}
+.ask .ct{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .picks button{font-size:13px;font-weight:700;color:var(--muted);padding:8px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset;min-height:36px}
 .picks button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
-.ask label small{font-weight:600;color:var(--dim)}
 .ask label{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.ask label small{font-weight:600;color:var(--dim);font-size:12px}
 .ask input,.ask textarea{display:block;width:100%;margin-top:4px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);background:#071634;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;resize:none}
 .ask input:focus,.ask textarea:focus{outline:none;border-color:var(--lb);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
-.ask textarea::placeholder{color:var(--dim)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ask textarea::placeholder,.ask input::placeholder{color:var(--dim)}
 .ask .cta{margin-top:14px}
 .note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}.note b{color:var(--text)}
 .err{font-size:13px;font-weight:700;color:var(--lb);margin-top:8px}
@@ -216,95 +299,152 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 .sent b{display:block;color:var(--green);font-size:15.5px;margin-bottom:3px}
 .sent .addr{display:block;color:var(--text);font-weight:800;margin-top:4px;word-break:break-all}
 .sent.got{font-size:15px}.sent.got b{font-size:18px}
-a.copy{display:inline-block;text-decoration:none;margin-right:6px}
-.cta[disabled]{opacity:.7;animation:none}
-.err{scroll-margin:90px}
-.copy{margin-top:8px;font-size:13px;font-weight:800;color:var(--lb);padding:7px 12px;border-radius:10px;box-shadow:0 0 0 1.5px var(--lb) inset}
-#s3 .tiny a{color:var(--lb)}
-#s3 .small{margin-top:12px}
+.copy{display:inline-block;text-decoration:none;margin:8px 6px 0 0;font-size:13px;font-weight:800;color:var(--lb);padding:7px 12px;border-radius:10px;box-shadow:0 0 0 1.5px var(--lb) inset}
+.next{margin-top:14px;padding:10px 13px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1.5px var(--line) inset}
+.next .ct{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lb)}
+.how{margin-top:4px;font-size:14.5px;line-height:1.4;font-weight:700}
+.how span{display:flex;gap:9px;align-items:flex-start;margin-top:7px}
+.how b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--lb);box-shadow:0 0 0 1.8px var(--lb),0 0 10px rgba(92,200,255,.35)}
+.small{font-size:13px;line-height:1.4;color:var(--muted);margin-top:12px;font-weight:500}
+.back{font-size:14px;font-weight:700;color:var(--muted);padding:6px 0}
+
+@media (min-width:900px){
+  .app{padding:16px 24px 120px}
+  .grid{grid-template-columns:1.75fr 1fr}
+  .under{grid-column:1/-1;grid-row:2}
+  #feed{max-height:430px}
+  .tiles{grid-template-columns:repeat(6,1fr)}
+}
+@media (max-width:600px){.bar{flex-wrap:nowrap}.brand{font-size:12px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;min-width:0}
+  .steps{padding:7px 2px 6px;margin-top:10px}.st b{width:24px;height:24px;font-size:12px}.st span{font-size:12px;margin-top:3px}
+  .chips{margin-top:8px}.grid{margin-top:10px}.maphead{font-size:12px;letter-spacing:.04em}}
+@media (max-width:600px){.job{padding:8px 8px 9px;min-height:0;gap:8px}.job svg{width:26px;height:26px;padding:5px}.job b{font-size:13.5px}.job small{font-size:12px}.jobs{gap:6px}}
+@media (max-width:380px){.tile span{font-size:12px}.week{gap:4px}.day{padding:7px 5px}.day strong{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="bar">
-    <button class="back" id="back" aria-label="Back">&#8249; Back</button>
     <div class="brand"><i></i>ClearPoint Media Group</div>
+    <span class="live" id="liveTag"><i></i>Running</span>
+    <button class="tbtn hide" id="toMaster">Master</button>
+    <button class="tbtn" id="replay">&#8635; Replay</button>
   </div>
 
-  <!-- SCREEN 1: the result -->
+  <!-- SCREEN 1: the live board -->
   <section class="scr on" id="s1">
-    <div class="head">
-      <p class="kick">Office chores, done for you</p>
-      <div class="chips" id="chips" role="group" aria-label="Your kind of business"></div>
-      <h1 id="h1"></h1>
-      <p class="sub">This report lands in your inbox by itself. <b>We set it up for you</b> in your own Gmail and Google Sheets.</p>
-    </div>
-    <div class="vis">
-      <button class="mailcard glow" data-go="2" aria-label="Sample Monday report. Tap to see how it gets made.">
-        <span class="mh"><span class="av"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
-          <span><b>Your Monday report</b><small>to: you</small></span><time>Mon 7:00 AM</time></span>
-        <span class="mb" style="display:block">
-          <span class="tiles" id="tiles"></span>
-          <span class="ct" style="display:block" id="ctT"></span>
-          <span class="bars" id="bars"></span>
-          <span class="lg"><span><i></i><span id="lgA"></span></span><span class="o"><i></i><span id="lgB"></span></span><em>Sample numbers</em></span>
-        </span>
-      </button>
-    </div>
-    <div class="foot">
-      <span class="pill">&#10003; Your first job is free</span>
-      <button class="cta" data-go="2" style="margin-top:10px">See how it gets made &#8250;</button>
-      <p class="tiny">Set up by Randy Turner. Demo: made-up names and numbers.</p>
-    </div>
-  </section>
-
-  <!-- SCREEN 2: how it gets made -->
-  <section class="scr" id="s2">
-    <div class="head">
-      <h1 id="h2"></h1>
-    </div>
-    <div class="vis">
-      <div class="gs" id="gs">
-        <div class="ttl"><i></i><span id="gsT"></span><small>Google Sheet</small></div>
-        <div class="gr let" id="let"></div>
-        <div class="gr hd" id="hd"></div>
-        <div id="rows"></div>
+    <div class="top">
+      <div>
+        <h1>Your paperwork, <em>done and kept running.</em></h1>
+        <p class="sub" id="subl">Quotes, bills and the Monday numbers go out by themselves. <b>Less paperwork on the weekend.</b></p>
       </div>
-      <p class="leg" id="leg"></p>
-      <div class="rep3" id="rep3"></div>
-      <div class="mail" id="mail"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 7l9 7 9-7"/></svg><span><b>Emailed to you, Monday 7:00 AM</b>The report you just saw. Nobody typed it.</span></div>
     </div>
-    <div class="foot">
-      <button class="cta" id="send"></button>
-      <button class="cta hide" id="cost" data-go="3">Get my free job &#8250;</button>
-      <p class="tiny">Demo. Names and numbers are made up.</p>
+
+    <div class="sec" style="margin-top:10px"><h2 id="forYou">Set up for your business</h2><small>tap one to see just what goes out</small></div>
+    <div class="mbar" id="mbar"><span><b>Master view.</b> Only you see this row of business types.</span><button class="tbtn" id="asPro">See it as a client</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Your kind of business"></div>
+    <div class="kinds" id="kinds"></div>
+    <div class="jobs" id="jobs"></div>
+
+    <div class="sec" style="margin-top:12px"><h2>Watch it run</h2><small>tonight, in your town</small></div>
+    <div class="grid" style="margin-top:6px">
+      <div class="mapbox">
+        <button class="fsb" id="fs" aria-label="Full screen">&#x26F6; Full screen</button>
+        <div class="maphead"><span>&#9790; Tonight<span class="ph"> &middot; your town</span></span><em id="clock">9:38 PM</em></div>
+        <svg id="map" viewBox="0 0 640 430" role="img" aria-label="Your office in the middle of town. Requests fly in, quotes and bills fly out, money flies back.">
+          <defs>
+            <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <radialGradient id="core"><stop offset="0" stop-color="#b9ffe3"/><stop offset=".45" stop-color="#35f0a0"/><stop offset="1" stop-color="#35f0a0" stop-opacity="0"/></radialGradient>
+            <g id="envG">
+              <path d="M-9,-5 C-21,-17 -27,-3 -12,0 Z" fill="#35f0a0" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 -9 -3;-30 -9 -3;0 -9 -3" dur=".32s" repeatCount="indefinite"/></path>
+              <path d="M9,-5 C21,-17 27,-3 12,0 Z" fill="#35f0a0" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 9 -3;30 9 -3;0 9 -3" dur=".32s" repeatCount="indefinite"/></path>
+              <rect x="-11" y="-7" width="22" height="14" rx="2" fill="#eef4ff" stroke="#35f0a0" stroke-width="1.4"/>
+              <path d="M-11,-7 L0,1.5 L11,-7" fill="none" stroke="#0b1f4a" stroke-width="1.4"/>
+            </g>
+            <g id="envB">
+              <path d="M-9,-5 C-21,-17 -27,-3 -12,0 Z" fill="#5cc8ff" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 -9 -3;-30 -9 -3;0 -9 -3" dur=".32s" repeatCount="indefinite"/></path>
+              <path d="M9,-5 C21,-17 27,-3 12,0 Z" fill="#5cc8ff" opacity=".95"><animateTransform attributeName="transform" type="rotate" values="0 9 -3;30 9 -3;0 9 -3" dur=".32s" repeatCount="indefinite"/></path>
+              <rect x="-11" y="-7" width="22" height="14" rx="2" fill="#eef4ff" stroke="#5cc8ff" stroke-width="1.4"/>
+              <path d="M-11,-7 L0,1.5 L11,-7" fill="none" stroke="#0b1f4a" stroke-width="1.4"/>
+            </g>
+            <g id="coin">
+              <circle r="13" fill="#35f0a0" opacity=".22"/>
+              <circle r="9.5" fill="#35f0a0" stroke="#b9ffe3" stroke-width="1.2" filter="url(#gl)"/>
+              <text y="4.5" text-anchor="middle" font-size="13" font-weight="800" fill="#03231a" font-family="system-ui,sans-serif">$</text>
+            </g>
+          </defs>
+          <!-- stars -->
+          <g fill="#a6b9da" opacity=".55" id="stars"></g>
+          <!-- streets (drawn for wide or tall screens) -->
+          <g id="streets"></g>
+          <!-- houses and the owner's phone go here -->
+          <g id="houses"></g>
+          <!-- the owner's office in the middle -->
+          <g id="offc" transform="translate(320,225)">
+            <circle r="74" fill="url(#core)" opacity=".16" id="halo"/>
+            <circle r="56" fill="none" stroke="#35f0a0" stroke-width="1.2" stroke-dasharray="3 6" opacity=".6">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+            </circle>
+            <rect x="-62" y="-44" width="124" height="80" rx="10" fill="#0b1f4a" stroke="#5cc8ff" stroke-width="2"/>
+            <rect x="-54" y="-36" width="108" height="56" rx="6" fill="#061230" stroke="#1f3d7a"/>
+            <text class="mtx" x="0" y="-17" text-anchor="middle" font-size="11" fill="#5cc8ff" letter-spacing="1">YOUR OFFICE</text>
+            <text class="mtx" id="scrT" x="0" y="2" text-anchor="middle" font-size="13" fill="#35f0a0">Ready</text>
+            <text class="mtx" id="scrS" x="0" y="15" text-anchor="middle" font-size="9.5" fill="#a6b9da">nobody typing</text>
+            <path d="M-14 36 L-20 50 H20 L14 36 Z" fill="#0b1f4a" stroke="#5cc8ff" stroke-width="1.5"/>
+            <circle id="lamp" cx="50" cy="-36" r="4" fill="#35f0a0"/>
+          </g>
+          <g id="fly"></g>
+        </svg>
+        <div class="bign" id="bign"></div>
+        <div class="done" id="done"><span><b>&#10004; All done tonight.</b><small>You typed nothing. It runs again tomorrow. (Sample names.)</small></span><button class="tbtn" id="replay2">&#8635; Replay</button></div>
+      </div>
+
+      <div class="under">
+          <div class="steps" id="steps">
+      <div class="st"><b>1</b><span>Comes in</span></div>
+      <div class="st"><b>2</b><span>Checked</span></div>
+      <div class="st"><b>3</b><span>Done</span></div>
+      <div class="st"><b>4</b><span>Sent out</span></div>
     </div>
+
+      </div>
+      <div class="feed">
+        <div class="ft">What just happened <em>newest on top</em></div>
+        <ul id="feed"><li class="empty">Watch the map. Things start in a second.</li></ul>
+      </div>
+    </div>
+
+    <div class="sec"><h2>Tonight's numbers</h2><small>tap a number to see the list</small></div>
+    <div class="tiles" id="tiles"></div>
+
+    <div class="sec"><h2>This week</h2><small>it runs every day, not once</small></div>
+    <div class="week" id="week"></div>
+
+    <p class="fine">Randy sets it up in your own Gmail and Google Sheets, tests it, and fixes it if it ever breaks. You approve each change first. No new app to learn. Demo: names and numbers are made up.</p>
   </section>
 
-  <!-- SCREEN 3: your free first job (v4.2) -->
-  <section class="scr" id="s3">
-    <div class="head">
+  <!-- SCREEN 2: your free first job (same request path as live v4.5) -->
+  <section class="scr" id="s2">
+    <div class="narrow">
+      <button class="back" id="back">&#8249; Back to the map</button>
       <div class="free">Get your first job <em>free.</em></div>
+      <p class="pickd hide" id="pickd"></p>
       <p class="sub">One chore, set up for you. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
-    </div>
-    <div class="vis">
-      <form class="ask glow" id="ask" novalidate>
+      <form class="ask" id="ask" novalidate>
         <div class="ct">Tap the chore you want gone</div>
-        <div class="picks" id="picks" role="group" aria-label="Pick a chore">
-          <button type="button" data-c="A Monday report like this one">Monday report</button>
-          <button type="button" data-c="Clean up a messy list">Clean up a list</button>
-          <button type="button" data-c="Sort and file my emails">Sort my emails</button>
-          <button type="button" data-c="A form that fills a sheet">A form</button>
-          <button type="button" data-c="">Something else</button>
-        </div>
-        <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every Monday I copy sales into a sheet"></textarea></label>
+        <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
+        <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
         <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: pat@patsplumbing.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert">Tap a chore first.</p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
-        <p class="note" id="note">One tap. <b>Randy gets it and emails you back.</b></p>
+        <p class="note">One tap. <b>Randy gets it and emails you back.</b></p>
       </form>
+      <div class="sent got hide" id="practice" role="status" tabindex="-1">
+        <b>&#10004; This is what the owner sees: "Got it. Your free job request is in."</b>
+        This is a practice copy, so nothing was sent from here. On your website, this same button sends the request to Randy.
+      </div>
       <div class="sent got hide" id="got" role="status" tabindex="-1">
         <b>&#10004; Got it. Your free job request is in.</b>
         Randy reads every request and writes back by email. You do not need to do anything else.
@@ -320,154 +460,654 @@ a.copy{display:inline-block;text-decoration:none;margin-right:6px}
         <div class="ct">What happens next</div>
         <p class="how"><span><b>1</b> Randy emails you back with a plan.</span><span><b>2</b> You say OK. Randy sets it up in your Google account.</span><span><b>3</b> It runs by itself. Yours to keep.</span></p>
       </div>
-      <p class="small">No new app. We do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
-    </div>
-    <div class="foot">
-            <button class="again" id="again">Watch it again</button>
+      <p class="small">We do not log into your other apps. You approve each change before it is made. All by email or Google Meet.</p>
     </div>
   </section>
 </div>
 
+<div class="foot" id="foot"><div class="in">
+  <button class="cta" id="go">Get my first job free &#8250;</button>
+  <p class="tiny">Free. No card needed. Randy emails you back.</p>
+</div></div>
+
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true"><div class="card">
+  <h3><span id="shT"></span><button id="shX">Close</button></h3>
+  <p id="shP"></p>
+  <ul id="shL"></ul>
+</div></div>
+
 <script>
-/* CPMG_FlowDemo v4.5 (Dec 14, 2026, 8:15 AM ET). Plain JS.
-   v4.5: the free-job button no longer needs an email app. It sends the request (chore, name, contact,
-   and the email-link code if there is one) straight to CPMG's request counter and shows "Got it" only
-   when the counter answers. If it cannot get through, it shows Randy's address, a Copy button and an
-   "Open my email" link. The button always does something, even with no chore picked.
-   v4.4: the step counter is called without cookies (works when signed in to several Google accounts).
-   v4.3: step counter for email links. Only when the page was opened from an owner's email link
-   (?r=10-letter code), it tells CPMG's counter which step was reached (opened, ran, finished,
-   free-job screen, free-job tap). The code is a scramble, not an email. Nothing typed is sent.
-   Without ?r= nothing leaves the page. v4.2 (7:20 AM ET): free-job ending. */
+/* CPMG_LiveBoard_Demo v5.4 (Dec 15, 2026, 2:38 AM ET). Plain JS, no libraries. */
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
-  var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  /* step counter (v4.3) */
+  var NS='http://www.w3.org/2000/svg';
+
+  /* ---- step counter (same as live v4.5; only with ?r=code from an email link) ---- */
   var HIT='https://script.google.com/macros/s/AKfycbwu7z9V0174utwaeMJnhEK41bIJ4N48CtGsPPamAC4QeEKcN3N2fUT-5J7ILup89yzB/exec';
   var REF=(location.search.match(/[?&]r=([a-f0-9]{10})(?:&|$)/)||[])[1]||'';
   var HITS={};
   function hit(t){if(!HIT||!REF||HITS[t])return;HITS[t]=1;var u=HIT+'?t='+t+'&r='+REF;
-    /* v4.4: no cookies sent, so a visitor signed in to more than one Google account still counts */
     try{if(window.fetch){fetch(u,{mode:'no-cors',credentials:'omit',keepalive:true,cache:'no-store'}).catch(function(){});return}}catch(e){}
     try{new Image().src=u}catch(e){}}
   hit('c');
-  function money(n){return '$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  function whole(n){return '$'+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
-  /* STORY 1: who still owes you. One made-up week. Row 3 is a double of row 1. */
-  function owes(work){
-    var P=[['Dana Brooks',240,true],['Sam Carter',310,true],null,['Elena Ruiz',180,false],['Luis Ortega',95,false],['Mia Chen',415.5,true]];
-    var W=[work[0],work[1],work[0],work[2],work[3],work[4]];
-    var mn=['dana brooks','SAM CARTER','Dana Brooks','Elena  Ruiz','luis ortega','Mia Chen'],ma=['$240','310.00','$240','$ 180','95','$415.5'],mp=['yes','Y','yes','no','N','yes'];
-    var mw=function(j,i){return [j.toLowerCase(),j.toUpperCase(),j.toLowerCase(),j.replace(' ','  '),j.toLowerCase(),j][i]};
-    var real=P.filter(Boolean),tot=0,owe=0;real.forEach(function(p){tot+=p[1];if(!p[2])owe+=p[1]});
-    var max=Math.max.apply(null,real.map(function(p){return p[1]}));
-    return {h1:'Who still owes you money? <em>Know every Monday.</em>',cols:['Client','Work','Amount','Paid'],grid:'22px 1.15fr 1.25fr .85fr .5fr',
-      title:'This week\'s sales',
-      messy:P.map(function(p,i){return [mn[i],mw(W[i],i),ma[i],mp[i]]}),
-      clean:P.map(function(p,i){return p?[p[0],W[i],money(p[1]),p[2]?'Yes':'No']:null}),
-      kpi:[[String(real.length),'clients'],[money(tot),'billed'],[money(owe),'not paid yet',1]],
-      hl:[{col:0},{col:2},{rows:[3,4]}],
-      chart:'Who paid, who still owes',lg:['Paid','Still owes'],
-      bars:real.map(function(p){return [p[0],Math.round(p[1]/max*100),p[2]?money(p[1]):'owes '+whole(p[1]),!p[2]]})};
-  }
-  /* STORY 2: how last week went (businesses paid at the counter). Row 4 is a double of row 3. */
-  function sales(){
-    var D=[['Mon',1180,41],['Tue',960,35],['Wed',1240,44],null,['Thu',1105,38],['Fri',1630,57],['Sat',1815,63]];
-    var md=['mon','TUES','Wed','wed','thurs','FRI','Sat.'],ms=['$1,180','960.00','$1240','$1240','$ 1,105','1630','$1,815.0'],mo=['41','35 ','44','44','38','57','63'];
-    var real=D.filter(Boolean),tot=0,ord=0,best=real[0],slow=real[0];real.forEach(function(d){tot+=d[1];ord+=d[2];if(d[1]>best[1])best=d;if(d[1]<slow[1])slow=d});
-    return {h1:'How did last week go? <em>Know every Monday.</em>',cols:['Day','Sales','Orders'],grid:'22px .8fr 1.1fr .8fr',
-      title:'Last week\'s daily sales',
-      messy:D.map(function(d,i){return [md[i],ms[i],mo[i]]}),
-      clean:D.map(function(d){return d?[d[0],whole(d[1]),String(d[2])]:null}),
-      kpi:[[whole(tot),'sales'],[String(ord),'orders'],[{Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'}[slow[0]],'slowest day',1]],
-      hl:[{col:1},{col:2},{rows:[D.indexOf(slow)]}],
-      chart:'Sales by day',lg:['Sales','Slowest day'],
-      bars:real.map(function(d){return [d[0],Math.round(d[1]/best[1]*100),whole(d[1]),d===slow]})};
+  function touched(){hit('r')}
+
+  /* ---- the businesses. Houses: 6 customers. Events play in order. ----
+     kind: in = request flies in (light blue), out = sent for you (green), rem = reminder (light blue),
+           pay = money flies back, rep = report to you. h = house number. min = minutes it would take by hand. */
+  function money(n){return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function trade(names,req,jobs,repName,qw){qw=qw||'Quote';
+    var n=names;
+    return {names:n,repName:repName,ev:[
+      {k:'in', h:0,lbl:req[0],     t:'Request from '+n[0]+' \u00b7 '+req[0],          scr:['Request in','checking it']},
+      {k:'out',h:0,q:1,lbl:qw+' sent',t:qw+' sent to '+n[0]+' · '+jobs[0][0]+' '+money(jobs[0][1]),scr:[qw+' made','sent for you'],min:20},
+      {k:'pay',h:1,lbl:'Paid '+money(jobs[1][1]),amt:jobs[1][1],t:n[1]+' paid '+money(jobs[1][1])+' · marked paid in your sheet',scr:['Money in','sheet updated'],min:5},
+      {k:'out',h:2,lbl:'Bill sent',t:'Bill sent to '+n[2]+' · '+jobs[2][0]+' '+money(jobs[2][1]),scr:['Bill made','sent for you'],min:15},
+      {k:'rem',h:3,lbl:'Reminder',t:'Reminder sent to '+n[3]+' · '+money(jobs[3][1])+' still due',scr:['Still owes','reminder sent'],min:10},
+      {k:'in', h:4,lbl:req[1],     t:'Request from '+n[4]+' \u00b7 '+req[1],          scr:['Request in','checking it']},
+      {k:'out',h:4,q:1,lbl:qw+' sent',t:qw+' sent to '+n[4]+' · '+jobs[4][0]+' '+money(jobs[4][1]),scr:[qw+' made','sent for you'],min:20},
+      {k:'pay',h:3,lbl:'Paid '+money(jobs[3][1]),amt:jobs[3][1],t:n[3]+' paid '+money(jobs[3][1])+' after the reminder',scr:['Money in','sheet updated'],min:5},
+      {k:'out',h:5,lbl:'Bill sent',t:'Bill sent to '+n[5]+' · '+jobs[5][0]+' '+money(jobs[5][1]),scr:['Bill made','sent for you'],min:15},
+      {k:'pay',h:2,lbl:'Paid '+money(jobs[2][1]),amt:jobs[2][1],t:n[2]+' paid '+money(jobs[2][1]),scr:['Money in','sheet updated'],min:5},
+      {k:'rep',h:-1,lbl:repName,t:'Sent to you: '+repName+' (who paid, who still owes)',scr:['Report made','sent to you'],min:30}
+    ]};
   }
   var TR={
-    home:{chip:'Trades',make:function(){return owes(['AC tune-up','Drain repair','Panel upgrade','Roof patch','Water heater'])}},
-    land:{chip:'Lawn care',make:function(){return owes(['Spring cleanup','Mowing, 4 visits','Hedge trim','Weed control','Mulch beds'])}},
-    office:{chip:'Office',make:function(){return owes(['Monthly books','Tax return','Consult, 1 hour','Policy review','Payroll setup'])}},
-    food:{chip:'Food',make:sales},
-    shop:{chip:'Shop or salon',make:sales}
+    home:{chip:'Trades',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['AC not cooling','Leaky water heater'],
+      [['AC repair',480],['Drain repair',310],['Panel upgrade',1240],['Roof patch',180],['Water heater',1650],['Tune-up',129]],'Your Monday report')}},
+    hvac:{chip:'Heating and air',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['AC not cooling','Leaky water heater'],
+      [['AC repair',480],['Drain repair',310],['Panel upgrade',1240],['Roof patch',180],['Water heater',1650],['Tune-up',129]],'Your Monday report')}},
+    land:{chip:'Lawn care',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['Spring cleanup?','Weekly mowing?'],
+      [['Spring cleanup',350],['Mowing, 4 visits',160],['Patio install',2400],['Hedge trim',95],['Mowing, all season',1120],['Mulch beds',240]],'Your Monday report')}},
+    office:{chip:'Office',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['Need help with taxes','Payroll question'],
+      [['Tax return',450],['Monthly books',300],['Year-end books',1200],['Consult, 1 hour',150],['Payroll setup',600],['Books review',200]],'Your Monday report','Checklist')}},
+    staff:{chip:'Staffing',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['Need 3 workers Monday','Front desk temp'],
+      [['Rate quote, 3 workers',1450],['Placement fee',2200],['Weekly timesheets',3860],['Invoice, week 49',640],['Rate quote, front desk',980],['Weekly invoice',1720]],'Your Monday report')}},
+    food:{chip:'Food',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['Catering for 40','Office lunch order'],
+      [['Catering, 40 people',920],['Party trays',280],['Wedding dinner',3100],['Lunch order',165],['Office lunches',640],['Deposit',200]],'Your sales report')}},
+    shop:{chip:'Shop or salon',make:function(){return trade(['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],['Special order','Group booking'],
+      [['Special order',260],['Gift cards',150],['Bridal party',780],['Balance due',90],['Group booking',420],['Custom order',310]],'Your sales report','Price')}}
   };
-  var ALIAS={hvac:'home',plumbing:'home',electric:'home',roofing:'home',trades:'home',landscaping:'land',landscape:'land',lawn:'land',restaurant:'food',cafe:'food',bakery:'food',rest:'food',retail:'shop',store:'shop',salon:'shop',any:'home'};
-  var S={scr:1,trade:'home',timers:[],state:0},M;
-  var h=(location.hash||'').replace('#','').toLowerCase();h=ALIAS[h]||h;if(TR[h])S.trade=h;
-  function later(fn,ms){var t=setTimeout(fn,ms);S.timers.push(t);return t}
-  function stopAll(){S.timers.forEach(clearTimeout);S.timers=[]}
+  var ALIAS={hvac:'hvac',heating:'hvac',ac:'hvac',plumbing:'home',electric:'home',roofing:'home',trades:'home',landscaping:'land',landscape:'land',lawn:'land',restaurant:'food',cafe:'food',bakery:'food',rest:'food',retail:'shop',store:'shop',salon:'shop',accounting:'office',lawyer:'office',law:'office',realestate:'office','real-estate':'office',property:'office',cpa:'office',bookkeeping:'office',insurance:'office',staffing:'staff',recruiting:'staff',staff:'staff',any:'home'};
+
+  /* house spots on the map, and the owner's phone */
+  var SPOT,YOU,OFF,LAY='',VBW=640;
+  var WIDE={vb:'0 0 640 430',off:[320,225],you:[400,92],spots:[[78,92],[250,82],[560,96],[86,352],[246,372],[560,362]],
+    h:[150,300],v:[160,480],road:'M0 410 C140 380 220 230 320 230 C420 230 500 90 640 60'};
+  var TALL={vb:'0 0 400 470',off:[200,238],you:[350,238],spots:[[62,78],[200,70],[338,78],[62,392],[200,402],[338,392]],
+    h:[148,330],v:[128,272],road:'M0 455 C80 430 120 300 200 300 C280 300 330 120 400 100'};
+  function layout(){
+    var L=window.innerWidth<700?TALL:WIDE,key=L===TALL?'t':'w';if(key===LAY)return false;LAY=key;
+    SPOT=L.spots;YOU=L.you;OFF=L.off;
+    var m=$('map');m.setAttribute('viewBox',L.vb);var vb=L.vb.split(' '),W=+vb[2],H=+vb[3];VBW=W;
+    $('offc').setAttribute('transform','translate('+OFF[0]+','+OFF[1]+')');
+    var g=$('streets');g.innerHTML='';
+    var a=el('g',{stroke:'#1f3d7a','stroke-width':10,'stroke-linecap':'round',opacity:.55,fill:'none'},g);
+    var b=el('g',{stroke:'#2a5096','stroke-width':1,'stroke-dasharray':'6 7',opacity:.7,fill:'none'},g);
+    L.h.forEach(function(y){[a,b].forEach(function(x){el('path',{d:'M0 '+y+' H'+W},x)})});
+    L.v.forEach(function(v){[a,b].forEach(function(x){el('path',{d:'M'+v+' 40 V'+H},x)})});
+    el('path',{d:L.road,'stroke-width':7,opacity:.7},a);
+    var st=$('stars');st.innerHTML='';for(var i=0;i<34;i++){el('circle',{cx:(i*137)%W,cy:(i*61)%H,r:i%5?0.9:1.5},st)}
+    return true;
+  }
+
+  var S={trade:'home',run:0,clock:0,tiles:{},log:[],playing:false},M;
+  /* v6.0: two views of one page (Randy, Dec 15, 2:47 AM). CLIENT view = one business only, no row of other businesses.
+     MASTER view = the row of business types, for Randy to check every version. On the real website the client view is the
+     rule; master needs #master in the link. A practice copy (not on the website) opens in master view. */
+  var ONSITE=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
+  var hs=(location.hash||'').replace('#','').toLowerCase().split(/[-,+]/),WANTM=false;
+  /* the owner's own kind of business, in words, so the page reads as made for them */
+  var KIND={hvac:'heating and air',plumbing:'plumbing',electric:'electrical',roofing:'roofing',landscaping:'lawn care',landscape:'lawn care',lawn:'lawn care',land:'lawn care',
+    restaurant:'restaurant',cafe:'cafe',bakery:'bakery',food:'food',retail:'shop',store:'shop',shop:'shop',salon:'salon',accounting:'accounting',cpa:'accounting',bookkeeping:'bookkeeping',
+    lawyer:'law',law:'law',realestate:'real estate','real':'real estate',property:'property',insurance:'insurance',office:'office',staffing:'staffing',recruiting:'staffing',staff:'staffing'},MYKIND='';
+  var DEFK={hvac:'heating and air',home:'trade',land:'lawn care',office:'office',staff:'staffing',food:'food',shop:'shop or salon'};
+  var GAVE=false;hs.forEach(function(h){if(h==='master'){WANTM=true;return}if(KIND[h])MYKIND=KIND[h];h=ALIAS[h]||h;if(TR[h]){S.trade=h;GAVE=true}});
+  var MYTRADE=S.trade;
+  var HASK=!!MYKIND;
+  /* round 30: a plumber's link shows plumbing jobs, an electrician's shows electrical jobs (same 8 cards, their own words). */
+  var SWAPS={
+    'heating and air':{'Leaky water heater':'Furnace not heating','Water heater leak':'Furnace not heating','Water heater, installed':'New furnace, installed','$1,650':'$4,800','water heater':'furnace','Water heater':'New furnace','Drain repair':'Duct cleaning','Drain is slow':'Heat is weak','Panel upgrade':'New AC unit','Roof patch':'Furnace repair','roof patch':'furnace repair'},
+    'plumbing':{'Time for your fall check-up':'Get your pipes ready for winter','Want us to look things over before winter?':'Want us to check your pipes and water heater before the first freeze?','Fall check-up':'Winter pipe check','AC repair, parts and labor':'Drain repair, parts and labor','AC not cooling':'Kitchen drain clogged','AC repair':'Drain repair','Drain repair':'Toilet repair','Panel upgrade':'Repipe, one bath','Roof patch':'Faucet repair','roof patch':'faucet repair','Tune-up':'Water heater flush','New thermostat':'New faucet'},
+    'electrical':{'Time for your fall check-up':'Time for a fall safety check','Want us to look things over before winter?':'Want us to check your panel and generator before winter storms?','Fall check-up':'Fall safety check','AC repair, parts and labor':'Outlet repair, parts and labor','AC not cooling':'Outlets not working','AC repair':'Outlet repair','Drain repair':'Light install','Drain is slow':'Breaker keeps tripping','Leaky water heater':'Need a car charger','Water heater leak':'Need a car charger','Water heater, installed':'Car charger, installed','water heater':'car charger','Water heater':'Car charger','Roof patch':'Switch repair','roof patch':'switch repair','Tune-up':'Safety check','New thermostat':'New ceiling fan'},
+    'insurance':{'We got your bank statements':'We got your driver license','We got them today. We still need your mileage log.':'We got it today. We still need your current policy page.','Your return':'Your quote','Papers we need for your tax return':'Papers we need for your quote','To finish your return, please send:':'To finish your quote, please send:','Bank statements':'Driver license','Mileage log':'Current policy page',"Last year's return":'List of drivers',
+      'Reminder: estimated tax payment due Jan 15':'Reminder: your policy renews Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your policy renews in 30 days. Reply if anything changed.','4th quarter estimate':'Home, #4471','Payment':'Policy','Due</span><b>Jan 15':'Renews</span><b>Jan 14',
+      'Monthly books, November':'Agency fee, November','Monthly books':'Auto policy','Need help with taxes':'Need a home quote','Payroll question':'Add a car to my policy','Tax return':'Home policy','Year-end books':'Business policy','Payroll setup':'Renters policy','Books review':'Policy review','Consult, 1 hour':'Coverage check','Here are my statements':'Here is my license','Do you do payroll?':'Do you do renters?'},
+    'property':{'We got your bank statements':'We got your application','We got them today. We still need your mileage log.':'We got it today. We still need proof of income.','Your return':'Your lease','Papers we need for your tax return':'Papers we need for your lease','To finish your return, please send:':'To finish your lease, please send:','Bank statements':'Proof of income','Mileage log':'Photo ID',"Last year's return":'Signed application',
+      'Reminder: estimated tax payment due Jan 15':'Reminder: your lease ends Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your lease ends in 30 days. Reply to renew or to give notice.','4th quarter estimate':'Unit 4B','Payment':'Lease','Due</span><b>Jan 15':'Ends</span><b>Jan 14',
+      'Monthly books, November':'Rent, November','Monthly books':'Lease renewal','Need help with taxes':'Is the 2-bedroom open?','Payroll question':'Repair request','Tax return':'Rent, unit 2A','Year-end books':'Rent, unit 4B','Payroll setup':'Deposit','Books review':'Late fee','Consult, 1 hour':'Application fee','Here are my statements':'Here is my application','Do you do payroll?':'Is the 2-bedroom open?'},
+    'law':{'We got your bank statements':'We got your signed agreement','We got them today. We still need your mileage log.':'We got it today. We still need your intake form.','Your return':'Your file','Papers we need for your tax return':'Papers we need to get started','To finish your return, please send:':'To get started, please send:','Bank statements':'Signed agreement','Mileage log':'Photo ID',"Last year's return":'Intake form',
+      'Reminder: estimated tax payment due Jan 15':'Reminder: your signing is Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your signing is in 30 days. Reply if anything changed.','4th quarter estimate':'Will signing','Payment':'Visit','Due</span><b>Jan 15':'Date</span><b>Jan 14',
+      'Monthly books, November':'Retainer, November','Monthly books':'A will','Need help with taxes':'Need a will','Payroll question':'Lease question','Tax return':'Will','Year-end books':'Estate plan','Payroll setup':'Lease review','Books review':'Contract review','Here are my statements':'Here are my papers','Do you do payroll?':'Do you do wills?'},
+    'real estate':{'We got your bank statements':'We got your signed listing form','We got them today. We still need your mileage log.':'We got it today. We still need a spare key.','Your return':'Your listing','Papers we need for your tax return':'Papers we need to list your home','To finish your return, please send:':'To list your home, please send:','Bank statements':'Signed listing form','Mileage log':'Spare key',"Last year's return":'Home details',
+      'Reminder: estimated tax payment due Jan 15':'Reminder: your closing is Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your closing is in 30 days. Reply if anything changed.','4th quarter estimate':'14 Oak St','Payment':'Home','Due</span><b>Jan 15':'Closing</span><b>Jan 14',
+      'Monthly books, November':'Property care, November','Monthly books':'Selling a home','Need help with taxes':'What is my home worth?','Payroll question':'Can I see 14 Oak St?','Tax return':'Listing photos','Year-end books':'Staging','Payroll setup':'Property care','Books review':'Sign rental','Consult, 1 hour':'Lockbox fee','Here are my statements':'Here is the signed form','Do you do payroll?':'Can I see 14 Oak St?'},
+    'roofing':{'Time for your fall check-up':'Get your roof ready for winter','Want us to look things over before winter?':'Want us to check your roof and gutters before the first storm?','Fall check-up':'Fall roof check','AC repair, parts and labor':'Leak repair, parts and labor','AC not cooling':'Roof is leaking','AC repair':'Leak repair','Drain repair':'Gutter repair','Drain is slow':'Shingles missing','Leaky water heater':'Storm damage','Water heater leak':'Storm damage','Water heater, installed':'Roof section, replaced','water heater':'roof','Water heater':'Roof section','Panel upgrade':'Flashing repair','Tune-up':'Roof check','New thermostat':'Gutter cleaning'}
+  };
+  var KINDSOF={home:[['plumbing','Plumber'],['electrical','Electrician'],['roofing','Roofer']],hvac:[['heating and air','Heating and air']],land:[['lawn care','Lawn care']],
+    office:[['accounting','Accountant'],['insurance','Insurance'],['property','Rental office'],['law','Law office'],['real estate','Real estate']],staff:[['staffing','Staffing']],
+    food:[['restaurant','Restaurant'],['cafe','Cafe'],['bakery','Bakery']],shop:[['shop','Shop'],['salon','Salon']]};
+  function paintKinds(){var k=$('kinds');k.innerHTML='<span>See one client\'s version:</span>'+(KINDSOF[S.trade]||[]).map(function(x){return '<button data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')}
+  function swap(t){var m=S.trade==='hvac'?SWAPS['heating and air']:(S.trade===MYTRADE&&!MASTER&&SWAPS[MYKIND]);if(!m)return t;
+    var keys=Object.keys(m).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});
+    return String(t).replace(new RegExp(keys.join('|'),'g'),function(k){return m[k]})}
+  var MASTER=WANTM||!ONSITE;
+  function setMode(m){var was=MASTER;MASTER=m;if(was!==m&&typeof play==='function'&&SPOT)play();if(typeof JOBS!=='undefined'&&JOBS){var o=OPEN;paintJobs()}document.body.classList.toggle('pro',!m);var tm=$('toMaster');if(tm)tm.classList.toggle('hide',m||ONSITE&&!WANTM)}
+
+  function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function sleep(ms,id){return new Promise(function(res,rej){setTimeout(function(){id===S.run?res():rej('stop')},ms)})}
+  function tween(ms,id,fn){return new Promise(function(res,rej){var t0=performance.now();(function f(now){if(id!==S.run){rej('stop');return}var p=Math.min(1,(now-t0)/ms);fn(p);if(p<1)requestAnimationFrame(f);else res()})(t0)})}
+  function ease(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
 
-  /* ----- screen 1: the report ----- */
-  function paint1(){
-    M=TR[S.trade].make();
-    $('h1').innerHTML=M.h1;
-    $('tiles').innerHTML=M.kpi.map(function(k){return '<span class="tile'+(k[2]?' owe':'')+'"><b>'+esc(k[0])+'</b><small>'+esc(k[1])+'</small></span>'}).join('');
-    $('ctT').textContent=M.chart;$('lgA').textContent=M.lg[0];$('lgB').textContent=M.lg[1];
-    var el=$('bars');el.innerHTML=M.bars.map(function(b){return '<span class="br'+(b[3]?' owe':'')+'"><span>'+esc(b[0])+'</span><span><i data-w="'+b[1]+'"></i></span><span>'+esc(b[2])+'</span></span>'}).join('');
-    [].forEach.call(el.querySelectorAll('i'),function(i,k){later(function(){i.style.width=i.getAttribute('data-w')+'%'},REDUCE?0:300+k*110)});
-    var c=$('chips');c.innerHTML='';
-    Object.keys(TR).forEach(function(k){var b=document.createElement('button');b.textContent=TR[k].chip;b.className=k===S.trade?'on':'';
-      b.addEventListener('click',function(){S.trade=k;stopAll();paint1()});c.appendChild(b)});
+
+  /* ---- draw houses ---- */
+  function drawHouses(){
+    var g=$('houses');g.innerHTML='';
+    SPOT.forEach(function(p,i){
+      var hg=el('g',{'class':'house',id:'h'+i,transform:'translate('+p[0]+','+p[1]+')',tabindex:0},g);
+      el('circle',{r:30,fill:'#5cc8ff',opacity:.06},hg);
+      el('path',{'class':'hb',d:'M-17 0 L0 -15 L17 0 V16 H-17 Z',fill:'#0b1f4a',stroke:'#5cc8ff','stroke-width':1.8,'stroke-linejoin':'round'},hg);
+      el('rect',{x:-4,y:5,width:8,height:11,fill:'#5cc8ff',opacity:.55},hg);
+      var t=el('text',{'class':'mtx',y:33,'text-anchor':'middle','font-size':13,fill:'#eef4ff'},hg);t.textContent=M.names[i];
+      var s=el('text',{'class':'mtx',id:'hs'+i,y:47,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},hg);s.textContent='client';
+      hg.addEventListener('click',function(){touched();openHouse(i)});
+    });
+    var y=el('g',{transform:'translate('+YOU[0]+','+YOU[1]+')',id:'you'},g);
+    el('rect',{x:-11,y:-19,width:22,height:36,rx:4,fill:'#0b1f4a',stroke:'#35f0a0','stroke-width':1.8},y);
+    el('rect',{x:-7,y:-14,width:14,height:23,rx:1.5,fill:'#0e3a3a'},y);
+    var yt=el('text',{'class':'mtx',y:32,'text-anchor':'middle','font-size':13,fill:'#35f0a0'},y);yt.textContent='YOU';
+    var ys=el('text',{'class':'mtx',y:46,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},y);ys.textContent='at home';
   }
 
-  /* ----- screen 2 ----- */
-  function reset2(){
-    stopAll();S.state=0;M=TR[S.trade].make();
-    $('gs').style.setProperty('--cols',M.grid);
-    $('let').innerHTML='<span></span>'+M.cols.map(function(c,i){return '<span>'+'ABCD'[i]+'</span>'}).join('');
-    $('hd').innerHTML='<span>1</span>'+M.cols.map(function(c){return '<span>'+c+'</span>'}).join('');
-    $('rows').innerHTML=M.messy.map(function(r,i){var cl=M.clean[i];
-      return '<div class="gr" data-i="'+i+'"><span>'+(i+2)+'</span>'+r.map(function(c,k){var bad=!cl||cl[k]!==c;return '<span class="c'+k+(bad?' bad':'')+'">'+esc(c).replace(/  /g,' &nbsp;')+'</span>'}).join('')+'</div>'}).join('');
-    $('gs').className='gs';$('gsT').textContent=M.title+' (messy)';
-    $('rep3').innerHTML=M.kpi.map(function(k,i){return '<button data-k="'+i+'"'+(k[2]?' class="owe"':'')+'><b>&nbsp;</b><small>'+esc(k[1])+'</small></button>'}).join('');
-    $('mail').classList.remove('on');$('send').className='cta';$('send').innerHTML='&#9654; Run Monday\'s chore';$('cost').classList.add('hide');
-    $('h2').innerHTML='Your list comes in messy. <em>Tap Run.</em>';
-    $('leg').textContent='Red = mistakes. One row is in there twice. The list can come from any app you use.';
+  /* ---- numbers ---- */
+  var TILES=[
+    ['req','Requests in','came in tonight',0,'blue'],
+    ['sent','Sent for you','emails and reports',0],
+    ['rem','Reminders','sent on time',0,'blue'],
+    ['paid','Money in','marked paid',0],
+    ['hrs','Hours you got back','not typed by you',0],
+    ['typed','Typed by you','tonight',0,'zero']
+  ];
+  function paintTiles(){
+    $('tiles').innerHTML=TILES.map(function(t){
+      var v=S.tiles[t[0]]||0;
+      var show=t[0]==='paid'?money(v):(t[0]==='hrs'?(v/60).toFixed(1):String(v));
+      return '<button class="tile '+(t[4]||'')+'" data-k="'+t[0]+'" id="t_'+t[0]+'"><b>'+show+'</b><span>'+t[1]+'</span><small>'+t[2]+'</small></button>'}).join('');
   }
-  function cleanRow(el,i,flash){
-    var cl=M.clean[i];
-    if(!cl){el.classList.add('dup');if(flash)later(function(){el.classList.add('gone')},REDUCE?0:520);else el.classList.add('gone');return}
-    [].forEach.call(el.querySelectorAll('span:not(:first-child)'),function(sp,k){var was=sp.classList.contains('bad');sp.textContent=cl[k];sp.classList.remove('bad');if(was&&flash)sp.classList.add('fix')});
-  }
-  function litK(k){var b=$('rep3').children[k];b.classList.add('lit');b.querySelector('b').textContent=M.kpi[k][0]}
-  function finish(){
-    [].forEach.call($('rows').querySelectorAll('.fix'),function(sp){sp.classList.remove('fix')});
-    S.state=2;hit('d');$('gs').classList.add('ok');$('gsT').textContent=M.title+' (clean)';
-    $('mail').classList.add('on');$('cost').classList.remove('hide');
-    $('h2').innerHTML='Done. <em>You did not touch it.</em>';
-    $('leg').textContent='Tap a number to see where it comes from.';
-    $('send').className='cta ghost';$('send').innerHTML='&#8635; Run it again';
-  }
-  function fire(){
-    if(S.state===1)return;
-    reset2();S.state=1;hit('r');$('send').classList.add('hide');
-    var step=REDUCE?0:380,rows=$('rows').children,n=M.messy.length;
-    M.messy.forEach(function(r,i){later(function(){var el=rows[i];el.classList.add('now');cleanRow(el,i,true);later(function(){el.classList.remove('now')},step)},i*step+60)});
-    var t=n*step+450;
-    [0,1,2].forEach(function(k){later(function(){litK(k)},t+k*(REDUCE?0:330))});
-    later(function(){finish();try{$('cost').scrollIntoView({block:'end',behavior:REDUCE?'auto':'smooth'})}catch(e){}},t+3*(REDUCE?0:330)+150);
-  }
-  $('send').addEventListener('click',fire);
-  $('rep3').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    if(S.state===0){fire();return} if(S.state===1)return;
-    var k=+b.getAttribute('data-k'),on=b.classList.contains('sel'),rows=$('rows').children;
-    [].forEach.call($('rep3').children,function(x){x.classList.remove('sel')});
-    [].forEach.call($('rows').querySelectorAll('.hlc'),function(x){x.classList.remove('hlc')});
-    if(on)return;
-    b.classList.add('sel');var spec=M.hl[k];
-    [].forEach.call(rows,function(row,i){if(row.classList.contains('gone'))return;
-      [].forEach.call(row.querySelectorAll('span:not(:first-child)'),function(sp,c){if((spec.col!==undefined&&spec.col===c)||(spec.rows&&spec.rows.indexOf(i)>=0))sp.classList.add('hlc')})});
-  });
+  function paintBig(){var t=S.tiles;$('bign').innerHTML='<div><b>'+money(t.paid||0)+'</b><span>Money in</span></div><div><b>'+(t.sent||0)+'</b><span>Sent for you</span></div><div><b>0</b><span>Typed by you</span></div>'}
+  function bump(k,add){S.tiles[k]=(S.tiles[k]||0)+add;paintTiles();paintBig();var b=$('t_'+k);if(b){b.classList.add('bump');setTimeout(function(){b&&b.classList.remove('bump')},700)}}
+  $('tiles').addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;touched();openTile(b.getAttribute('data-k'))});
 
-  /* ----- screen 3: free first job request (v4.5). Sent only when the visitor presses the button. ----- */
+  /* ---- week buckets ---- */
+  function paintWeek(doneNow,totalNow){
+    var N=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],C=[14,11,13,12],D=[],d=new Date();
+    while(D.length<4){d.setDate(d.getDate()-1);if(d.getDay()%6)D.unshift([N[d.getDay()],0])}
+    D.forEach(function(x,i){x[1]=C[i]});
+    $('week').innerHTML=D.map(function(d){return '<div class="day"><b>'+d[0]+'</b><strong>'+d[1]+'</strong><i><u></u></i><small>&#10003; done</small></div>'}).join('')+
+      '<div class="day now"><b>Tonight</b><strong>'+doneNow+'</strong><i><u style="width:'+Math.round(doneNow/totalNow*100)+'%"></u></i><small>'+(doneNow>=totalNow?'&#10003; done':'running')+'</small></div>';
+  }
+
+  /* ---- feed and clock ---- */
+  function clockText(){var m=38+S.clock,hh=9+Math.floor(m/60),mm=m%60;return hh+':'+(mm<10?'0':'')+mm+' PM'}
+  function addFeed(ev){
+    var icon=ev.k==='in'?'<i class="in">&#8595;</i>':(ev.k==='pay'?'<i class="pay">$</i>':(ev.k==='rem'?'<i class="in">!</i>':'<i class="out">&#8593;</i>'));
+    var li=document.createElement('li');li.innerHTML='<time>'+clockText()+'</time>'+icon+'<span><b>'+esc(ev.t.split(' · ')[0])+'</b>'+(ev.t.indexOf(' · ')>0?' · '+esc(ev.t.split(' · ')[1]):'')+'</span>';
+    var f=$('feed');var em=f.querySelector('.empty');if(em)em.remove();f.insertBefore(li,f.firstChild);
+    while(f.children.length>(innerWidth<900?5:12))f.removeChild(f.lastChild);
+    S.log.push({time:clockText(),ev:ev});
+  }
+
+  /* ---- stepper ---- */
+  function step(n){[].forEach.call($('steps').children,function(s,i){s.classList.toggle('on',i===n);s.classList.toggle('did',i<n)})}
+  function fitT(e,t,max){e.textContent=t;if(t.length*7>max){e.setAttribute('textLength',max);e.setAttribute('lengthAdjust','spacingAndGlyphs')}else{e.removeAttribute('textLength');e.removeAttribute('lengthAdjust')}}
+  function screen(a,b){fitT($('scrT'),a,100);fitT($('scrS'),b,100)}
+
+  /* ---- flying things (same moves as the sender screen) ---- */
+  function arc(from,to,lift){var mx=(from[0]+to[0])/2,my=Math.min(from[1],to[1])-lift;return function(p){var e=ease(p),a=1-e;return [a*a*from[0]+2*a*e*mx+e*e*to[0],a*a*from[1]+2*a*e*my+e*e*to[1]]}}
+  function ring(x,y,color){var r=el('circle',{cx:x,cy:y,r:4,fill:'none',stroke:color,'stroke-width':2.2},$('fly'));var t0=performance.now();(function f(now){var p=Math.min(1,(now-t0)/700);r.setAttribute('r',4+22*p);r.setAttribute('opacity',1-p);if(p<1)requestAnimationFrame(f);else r.remove()})(t0)}
+  function label(text,color){var g=el('g',{},$('fly'));var w=text.length*7.2+18;el('rect',{x:-w/2,y:-38,width:w,height:20,rx:10,fill:'#071634',stroke:color,'stroke-width':1.3},g);var t=el('text',{'class':'mtx',y:-24,'text-anchor':'middle','font-size':11.5,fill:color},g);t.textContent=text;return g}
+  function flyThing(use,from,to,text,color,id,ms){
+    var g=el('g',{},$('fly'));el('use',{href:use},g);var lb=label(text,color);g.appendChild(lb);
+    var path=arc(from,to,70+Math.random()*30);
+    ring(from[0],from[1],color);
+    return tween(ms||1500,id,function(p){var q=path(p),s=0.85+0.4*Math.sin(p*Math.PI);g.setAttribute('transform','translate('+q[0]+','+q[1]+') scale('+s+')');var hw=(text.length*7.2+18)/2*s+4,dx=Math.max(hw,Math.min(VBW-hw,q[0]))-q[0];lb.setAttribute('transform','translate('+(dx/s)+','+(q[1]<75?58:0)+')')})
+      .then(function(){g.remove();ring(to[0],to[1],color)},function(e){g.remove();throw e});
+  }
+  function officePulse(color){ring(OFF[0],OFF[1],color);var l=$('lamp');l.setAttribute('fill',color);setTimeout(function(){l.setAttribute('fill','#35f0a0')},600)}
+  function setHouse(i,state,text){var hg=$('h'+i);if(!hg)return;hg.classList.remove('hit','owe');if(state)hg.classList.add(state);var s=$('hs'+i);if(s){s.textContent=text;s.setAttribute('fill',state==='owe'?'#5cc8ff':'#35f0a0')}}
+
+  /* v6.4 round 37: the map plays THIS business's own 8 cards, in card order (top-down: business > cards > examples > map). */
+  function nightFor(t){
+    var names=['Dana B.','Sam C.','Elena R.','Luis O.','Mia C.','Ray K.'],ev=[],pays=[180,310,480,640],pi=0;
+    (SETS[t]||SETS.home).forEach(function(c,i){var x=(EX[t]||EX.home)[i],ti=c[1],h=i%6,n=names[h];
+      if(x.t==='email'){var rem=/remind/i.test(ti);
+        ev.push({k:rem?'rem':'out',h:h,lbl:ti,t:ti+' · sent to '+n,scr:[ti,'sent for you'],min:15,st:rem?'got a reminder':'got an email'});
+        if(/bill|invoice|deposit/i.test(ti)&&pi<3){var a=pays[pi++];ev.push({k:'pay',h:h,lbl:'Paid '+money(a),amt:a,t:n+' paid '+money(a)+' · marked paid in your sheet',scr:['Money in','sheet updated'],min:5})}}
+      else if(x.t==='report'){ev.push({k:'rep',h:-1,lbl:ti,t:ti+' · sent to you',scr:[ti,'sent to you'],min:30})}
+      else if(x.t==='clean'||x.t==='domain'){ev.push({k:'rep',h:-1,lbl:ti,t:ti+' · done, ready for your OK',scr:[ti,'ready for your OK'],min:30})}
+      else{ev.push({k:'in',h:h,lbl:ti,t:ti+' · new one from '+n,scr:[ti,'added to your list'],st:x.t==='form'?'filled a form':'sent a request'});
+        if(/gift card/i.test(ti)){ev.push({k:'pay',h:h,lbl:'Paid $50',amt:50,t:n+' bought a $50 gift card · added to your list',scr:['Money in','list updated'],min:5})}}
+    });
+    return {names:names,ev:ev};
+  }
+  /* ---- one night, played in order ---- */
+  async function play(){
+    layout();var id=++S.run;S.clock=0;S.tiles={};S.log=[];S.playing=true;
+    M=nightFor(S.trade);drawHouses();paintTiles();paintBig();paintWeek(0,M.ev.length);
+    $('feed').innerHTML='<li class="empty">Watch the map. Things start in a second.</li>';
+    $('done').classList.remove('on');$('fly').innerHTML='';screen('Ready','nobody typing');step(-1);$('clock').innerHTML=clockText()+'<span class="ph"> · you are off</span>';
+    try{
+      await sleep(700,id);
+      for(var i=0;i<M.ev.length;i++){
+        var ev=M.ev[i],hp=ev.h>=0?SPOT[ev.h]:YOU;
+        S.clock+=3+(i*7)%5;$('clock').innerHTML=clockText()+'<span class="ph"> · you are off</span>';
+        if(ev.k==='in'){
+          step(0);screen('Incoming','new request');
+          await flyThing('#envB',hp,OFF,ev.lbl,'#5cc8ff',id,1500);
+          officePulse('#5cc8ff');step(1);screen(ev.scr[0],ev.scr[1]);addFeed(ev);bump('req',1);
+          setHouse(ev.h,'owe',ev.st||'sent a request');
+          await sleep(650,id);
+        }else if(ev.k==='pay'){
+          step(0);screen('Incoming','payment');
+          await flyThing('#coin',hp,OFF,ev.lbl,'#35f0a0',id,1500);
+          officePulse('#35f0a0');step(2);screen(ev.scr[0],ev.scr[1]);addFeed(ev);bump('paid',ev.amt);bump('hrs',ev.min||0);
+          setHouse(ev.h,'hit','paid');
+          await sleep(600,id);step(3);
+        }else{
+          step(1);screen('Checking','name, date, list');await sleep(550,id);
+          step(2);screen(ev.scr[0],'');await sleep(400,id);
+          step(3);screen(ev.scr[0],ev.scr[1]);
+          await flyThing(ev.k==='rem'?'#envB':'#envG',OFF,hp,ev.lbl,ev.k==='rem'?'#5cc8ff':'#35f0a0',id,1500);
+          addFeed(ev);bump(ev.k==='rem'?'rem':(ev.k==='rep'?'sent':'sent'),1);bump('hrs',ev.min||0);
+          if(ev.h>=0)setHouse(ev.h,ev.k==='rem'?'owe':'hit',ev.st||'got an email');
+          await sleep(500,id);
+        }
+        paintWeek(i+1,M.ev.length);
+      }
+      step(4);screen('All done','see you tomorrow');
+      [].forEach.call($('steps').children,function(s){s.classList.remove('on');s.classList.add('did')});
+      $('done').classList.add('on');S.playing=false;hit('d');
+      await sleep(9000,id);play();
+    }catch(e){/* stopped by a newer run */}
+  }
+
+  /* ---- drill-downs ---- */
+  function openSheet(title,p,rows){$('shT').textContent=title;$('shP').textContent=p;
+    $('shL').innerHTML=rows.length?rows.map(function(r){return '<li><time>'+r[0]+'</time><span>'+esc(r[1])+'</span><em>'+esc(r[2]||'')+'</em></li>'}).join(''):'<li class="one"><span>Nothing yet tonight. Give it a few seconds.</span></li>';
+    $('sheet').classList.remove('hide')}
+  function openTile(k){
+    var T={req:['Requests in','Everything that came in tonight. Each one was added to your list.',function(e){return e.k==='in'}],
+      sent:['Sent for you','Emails and reports, sent for you from your own Gmail.',function(e){return e.k==='out'||e.k==='rep'}],
+      rem:['Reminders','Polite reminders, sent on the right day. Nobody had to chase.',function(e){return e.k==='rem'}],
+      paid:['Money in','Payments that came in. Each one was marked paid in your Google Sheet.',function(e){return e.k==='pay'}],
+      hrs:['Hours you got back','About how long each chore takes by hand. Tonight you did none of it.',function(e){return !!e.min}],
+      typed:['Typed by you','Zero. You were at home. Randy set it up once and keeps it running.',function(){return false}]}[k];
+    var rows=S.log.filter(function(x){return T[2](x.ev)}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],k==='hrs'?x.ev.min+' min':(x.ev.amt?money(x.ev.amt):'done')]});
+    if(k==='typed')rows=[];
+    openSheet(T[0],T[1],rows);if(k==='typed')$('shL').innerHTML='<li class="one"><span>Nothing. That is the point.</span></li>';
+  }
+  function openHouse(i){
+    var rows=S.log.filter(function(x){return x.ev.h===i}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],x.ev.amt?money(x.ev.amt):'done']});
+    openSheet(M.names[i],'Everything that happened with this client tonight.',rows);
+  }
+  $('shX').addEventListener('click',function(){$('sheet').classList.add('hide')});
+  $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))$('sheet').classList.add('hide')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('sheet').classList.add('hide')});
+
+  /* ---- chips, replay, full screen ---- */
+  function paintChips(){var c=$('chips');c.innerHTML='';Object.keys(TR).forEach(function(k){var b=document.createElement('button');b.textContent=TR[k].chip;b.className=k===S.trade?'on':'';
+    if(k===S.trade)setTimeout(function(){try{c.scrollLeft=Math.max(0,b.offsetLeft-c.offsetLeft-40)}catch(e){}},0);b.addEventListener('click',function(){touched();MYKIND='';HASK=false;MYTRADE=k;GAVE=true;S.trade=k;paintChips();paintJobs();play()});c.appendChild(b)})}
+  $('replay').addEventListener('click',function(){touched();show(1);play();try{$('map').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}});
+  $('replay2').addEventListener('click',function(){touched();play()});
+  /* v5.2: Full screen fills the screen with the map. Real full screen when the browser allows it;
+     inside the Claude app (which blocks it) the map still fills the page. Tap again (Close) to go back. */
+  function bigOn(on){var b=document.querySelector('.mapbox');b.classList.toggle('big',on);document.body.classList.toggle('noscroll',on);
+    $('fs').innerHTML=on?'&#10005; Close':'&#x26F6; Full screen';$('fs').setAttribute('aria-label',on?'Close full screen':'Full screen')}
+  $('fs').addEventListener('click',function(){touched();var b=document.querySelector('.mapbox'),on=!b.classList.contains('big');
+    bigOn(on);
+    try{if(on){var de=document.documentElement,f=de.requestFullscreen||de.webkitRequestFullscreen;if(f){var r=f.call(de);if(r&&r.catch)r.catch(function(){})}}
+      else if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}});
+  ['fullscreenchange','webkitfullscreenchange'].forEach(function(n){document.addEventListener(n,function(){if(!(document.fullscreenElement||document.webkitFullscreenElement))bigOn(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){bigOn(false);closeEx()}});
+
+  /* ---- screens ---- */
+  function show(n){$('s1').classList.toggle('on',n===1);$('s2').classList.toggle('on',n===2);$('foot').classList.toggle('hide',n===2);
+    $('replay').classList.toggle('hide',n===2);
+    document.body.classList.toggle('s2',n===2);window.scrollTo(0,0);if(n===2)hit('v')}
+  function freshForm(){$('ask').classList.remove('hide');['practice','got','sent','err'].forEach(function(k){$(k).classList.add('hide')});var b=$('claim');b.disabled=false;b.innerHTML='Ask for my free job &#8250;'}
+  function setPick(label,c){[].forEach.call($('picks').children,function(x){x.classList.toggle('on',c!==null&&x.getAttribute('data-c')===c)});
+    $('fChore').value=c||'';$('lChore').classList.toggle('hide',c!=='');
+    if(c){$('pickd').textContent='\u2713 Your free job: '+label;$('pickd').classList.remove('hide')}else{$('pickd').classList.add('hide')}}
+  $('go').addEventListener('click',function(){freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
+  $('back').addEventListener('click',function(){show(1)});
+
+  /* ---- free first job request (same as live v4.5) ---- */
   var TO='randy.turner@cpmgdata.com';
+  /* v5.3: the kinds of jobs, front and center (Randy, Dec 15). Same list in the free-job form. */
+  var IC={doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/>',broom:'<path d="M4 20l7-7M9 11l4 4M13 15l-5 6-5-1 1-5 5-5"/><path d="M14 10l6-6"/>',
+    swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',at:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/>'};
+  /* v5.4 round 10: one master page, the cards change with the kind of business (Randy: different businesses, different pains). */
+  var SETS={
+    home:[['doc','Quotes','Sent the same night','Quotes sent for me'],
+      ['bell','Bill reminders','For people who still owe','Bill reminders'],
+      ['mail','Job requests','All in one list','Job requests into one list'],
+      ['swap','Quote follow-ups','When nobody answers','Quote follow-ups'],
+      ['chart','Monday report','Who paid, who owes','A weekly report by email'],
+      ['form','Job forms','Fills your sheet','A form that fills a sheet'],
+      ['broom','Client list cleanup','Doubles taken out','Clean up my client list'],
+      ['at','Email setup','Your own business name','Business email and domain setup']],
+    land:[['doc','Quotes','Sent the same night','Quotes sent for me'],
+      ['form','Season sign-ups','Fills your sheet','Season sign-up form'],
+      ['bell','Bill reminders','For people who still owe','Bill reminders'],
+      ['swap','Quote follow-ups','When nobody answers','Quote follow-ups'],
+      ['mail','Rain day notices','One email, whole route','Rain day emails to clients'],
+      ['chart','Monday report','Who paid, who owes','A weekly report by email'],
+      ['broom','Client list cleanup','Doubles taken out','Clean up my client list'],
+      ['at','Email setup','Your own business name','Business email and domain setup']],
+    office:[['doc','Document requests','Ask clients for papers','Client document requests'],
+      ['bell','Reminders','Due dates and renewals','Reminders to clients'],
+      ['form','Intake forms','New clients fill your sheet','Intake form that fills a sheet'],
+      ['chart','Monthly bills','Sent on the same day','Monthly bills sent for me'],
+      ['mail','Inbox sorting','Sorted and filed','Sort and file my emails'],
+      ['swap','Exports and imports','Into your sheets','Move a CSV export into Google Sheets'],
+      ['broom','List cleanup','Doubles taken out','Clean up a messy list'],
+      ['at','Email setup','Your own business name','Business email and domain setup']],
+    staff:[['bell','Timesheet reminders','No chasing on Friday','Timesheet reminders'],
+      ['form','Timesheets in one place','Every sheet lands in one list','Timesheets into one sheet'],
+      ['doc','Weekly invoices','Made from the hours','Weekly invoices sent for me'],
+      ['swap','Rate quotes','Sent the same day','Rate quotes sent for me'],
+      ['mail','New worker forms','See who still owes','New worker form'],
+      ['broom','Candidate list cleanup','Doubles taken out','Clean up my candidate list'],
+      ['chart','Monday report','Hours, billed, owed','A weekly report by email'],
+      ['at','Email setup','Your own business name','Business email and domain setup']],
+    food:[['mail','Catering requests','All in one list','Catering requests into one list'],
+      ['doc','Catering quotes','Sent the same day','Catering quotes sent for me'],
+      ['swap','Supplier orders','Emailed every week','Supplier order emails'],
+      ['chart','Sales report','Every Monday','A weekly sales report by email'],
+      ['form','Staff schedule','Emailed to the crew','Staff schedule emailed each week'],
+      ['bell','Deposit reminders','For unpaid catering','Catering deposit reminders'],
+      ['broom','List cleanup','Doubles taken out','Clean up a messy list'],
+      ['at','Email setup','Your own business name','Business email and domain setup']],
+    shop:[['mail','Booking requests','All in one list','Booking requests into one list'],
+      ['bell','Reminder emails','The day before','Appointment reminder emails'],
+      ['swap','Special orders','When the order is in','Special order emails'],
+      ['chart','Sales report','Every Monday','A weekly sales report by email'],
+      ['form','Forms','Fills your sheet','A form that fills a sheet'],
+      ['doc','Gift card list','Kept up to date','Gift card list in a sheet'],
+      ['broom','Client list cleanup','Doubles taken out','Clean up my client list'],
+      ['at','Email setup','Your own business name','Business email and domain setup']]
+  };
+  var JOBS;
+  var SUBL={home:'Quotes, follow-ups and bill reminders go out by themselves. <b>No more paperwork on the weekend.</b>',
+    hvac:'Quote follow-ups, tune-up reminders and bill reminders go out by themselves. <b>Less paperwork at night.</b>',
+    land:'Monthly bills, reminders and spring renewals go out by themselves. <b>Get your billing weekend back.</b>',
+    office:'Paper chasing, status updates and due date reminders run by themselves. <b>Less falls through the cracks.</b>',
+    staff:'Timesheet reminders, client sign-off and new-hire forms run by themselves. <b>Less chasing on Friday.</b>',
+    food:'Catering requests, follow-ups and supplier invoices get handled for you. <b>You stay in the kitchen.</b>',
+    shop:'Reorder lists, special orders and the weekly numbers are done for you. <b>You stay with your clients.</b>'};
+  function paintJobs(){closeEx();paintKinds();var hk={law:'law office',property:'rental business',office:'office',restaurant:'restaurant',cafe:'cafe',bakery:'bakery',salon:'salon',shop:'shop'}[MYKIND];$('forYou').textContent='Set up for your '+(MASTER?DEFK[S.trade]+' business':(HASK?(hk||MYKIND+' business'):({hvac:'heating and air business',land:'lawn care business',office:'office',staff:'staffing business',food:'restaurant',home:(GAVE?'trade business':'business'),shop:'shop or salon'}[S.trade]||'business')));JOBS=SETS[S.trade]||SETS.home;$('subl').innerHTML=SUBL[S.trade]||SUBL.home;
+    $('jobs').innerHTML=JOBS.map(function(j,i){return '<button class="job'+(i===0&&!SEEN?' hint':'')+'" data-j="'+i+'" aria-label="'+j[1]+': see an example"><svg viewBox="0 0 24 24">'+IC[j[0]]+'</svg><span><b>'+j[1]+'</b><small>'+j[2]+'</small></span></button>'}).join('');
+    $('picks').innerHTML=JOBS.map(function(j){return '<button type="button" data-c="'+j[3]+'">'+j[1]+'</button>'}).join('')+'<button type="button" data-c="">Something else</button>';}
+  /* v5.5 rounds 21-30: an example under every card (Randy, Dec 15, 2:37 AM: "it should exactly show what the job looks like").
+     Kinds: email, sheet, report, form, clean, inbox, domain. All names are made-up samples. */
+  function E(to,subj,lines,box,btn,note){return {t:'email',to:to,subj:subj,lines:lines,box:box||[],btn:btn||'',note:note}}
+  function SH(title,cols,rows,note){return {t:'sheet',title:title,cols:cols,rows:rows,note:note}}
+  function RP(title,kpi,bars,note){return {t:'report',title:title,kpi:kpi,bars:bars,note:note}}
+  function FM(title,fields,row,note){return {t:'form',title:title,fields:fields,row:row,note:note}}
+  function CL(before,after,note){return {t:'clean',before:before,after:after,note:note}}
+  function IN(rows,note){return {t:'inbox',rows:rows,note:note}}
+  function DM(before,after,note){return {t:'domain',before:before,after:after,note:note}}
+  var EMAILSET=DM('yourbusiness22@gmail.com','you@yourbusiness.com','Your email on your own business name. Set up with your domain, and it still works in the Gmail app you know.');
+  var EX={
+    home:[
+      E('Dana Brooks','Your quote: AC repair',['Hi Dana,','Thanks for asking. Here is your quote.'],[['AC repair, parts and labor','$480'],['Total','$480']],'Yes, call me','Made from your price list and sent at 9:46 PM, the same night she asked. You never typed it.'),
+      E('Luis Ortega','Friendly reminder: $180 still due',['Hi Luis,','Just a reminder that the bill for the roof patch on Dec 2 is still open.'],[['Roof patch','$180'],['Was due','Dec 7']],'','Goes out by itself 7 days after the bill. Stops the moment he pays.'),
+      SH('Job requests',['When','Name','Job','Phone'],[['Mon 9:41 PM','Dana Brooks','AC not cooling','555-0142'],['Tue 7:10 AM','Ray Kim','Water heater leak','555-0187'],['Tue 6:22 PM','Mia Chen','New thermostat','555-0119']],'Every request from email or your form lands in one list. Nothing gets lost in the inbox.'),
+      E('Mia Chen','Still want that water heater quote?',['Hi Mia,','I sent your quote on Monday. Want to get on the schedule this week?'],[['Water heater, installed','$1,650']],'Yes, call me','Sent 3 days after a quote with no answer. One nudge, polite, then it stops.'),
+      RP('Your Monday report',[['$2,030','paid'],['$180','still owed',1],['4','jobs billed']],[['Dana B.',60,'$480'],['Sam C.',40,'$310'],['Elena R.',100,'$1,240'],['Luis O.',25,'owes $180',1]],'In your inbox every Monday at 7 AM. Who paid, who owes, how the week went.'),
+      FM('Ask for a job',[['Name','Sam Carter'],['Phone','555-0163'],['What do you need?','Drain is slow']],['Tue 8:05 AM','Sam Carter','555-0163','Drain is slow'],'Your client fills the form on a phone. A new row shows up in your sheet. You get an email.'),
+      CL(['dana brooks · 555 0142','Dana Brooks · 555-0142','SAM CARTER · (555)0163','luis ortega · no phone'],['Dana Brooks · 555-0142','Sam Carter · 555-0163','Luis Ortega · (phone missing)'],'Doubles taken out, names and numbers written the same way, gaps marked.'),
+      EMAILSET],
+    land:[
+      E('Dana Brooks','Your quote: spring cleanup',['Hi Dana,','Thanks for asking. Here is your quote for the spring cleanup.'],[['Spring cleanup, beds and leaves','$350'],['Total','$350']],'Yes, call me','Sent the same night she asked. No more quotes typed on Sunday.'),
+      FM('Sign up for the season',[['Name','Mia Chen'],['Address','14 Oak St'],['Service','Mowing, every week']],['Dec 15','Mia Chen','14 Oak St','Weekly mowing'],'Clients sign up on their phone. Each one lands as a row in your season sheet.'),
+      E('Luis Ortega','Friendly reminder: $95 still due',['Hi Luis,','Just a reminder that the bill for the hedge trim is still open.'],[['Hedge trim','$95'],['Was due','Dec 7']],'','Goes out by itself 7 days after the bill. Stops when he pays.'),
+      E('Mia Chen','Still want your new flower bed?',['Hi Mia,','I sent your quote for the new flower bed. Still want it done?'],[['New flower bed','$1,120']],'Yes, call me','One polite nudge 3 days after a quote with no answer.'),
+      E('Each client on your Tuesday route','Rain day: we will come Wednesday',['Hi,','Rain today. Your visit moves to Wednesday. No need to reply.'],[],'','You change one cell in your sheet. Every client on that route gets the email.'),
+      RP('Your Monday report',[['$750','paid'],['$95','still owed',1],['12','jobs done']],[['Dana B.',100,'$350'],['Sam C.',45,'$160'],['Elena R.',70,'$240'],['Luis O.',27,'owes $95',1]],'Every Monday at 7 AM: who paid, who owes, yards done.'),
+      CL(['14 oak st · Mia Chen','14 Oak Street · mia chen','22 Pine Rd · Ray K','RAY KIM · 22 pine rd'],['Mia Chen · 14 Oak St','Ray Kim · 22 Pine Rd'],'Doubles taken out and every address written the same way, so the route is right.'),
+      DM('yourbusiness22@gmail.com','you@yourbusiness.com','Your email on your own business name. It still works on your phone.')],
+    office:[
+      E('Dana Brooks','Papers we need for your tax return',['Hi Dana,','To finish your return, please send:'],[['Bank statements','missing'],['Mileage log','missing'],['Last year\'s return','got it']],'','Sent by itself when a new client signs up. Shows what is still missing.'),
+      E('Sam Carter','Reminder: estimated tax payment due Jan 15',['Hi Sam,','Your next estimated tax payment is due in one month. Reply if anything changed.'],[['Payment','4th quarter estimate'],['Due','Jan 15']],'','Sent 30, 14 and 3 days before the date in your sheet.'),
+      FM('New client intake',[['Name','Elena Ruiz'],['Need','Monthly books'],['Start','January']],['Dec 15','Elena Ruiz','Monthly books','January'],'New clients fill the form. A row lands in your client sheet, and you get an email.'),
+      E('Elena Ruiz','Friendly reminder: $300 still due',['Hi Elena,','Just a reminder that this bill is still open.'],[['Monthly books, November','$300'],['Was due','Dec 10']],'',''),
+      IN([['Clients','Dana Brooks','Here are my statements'],['Bills','Office supply co.','Invoice #2231'],['New clients','Ray Kim','Do you do payroll?'],['Clients','Sam Carter','Question about my return']],'Each email filed under its label as it comes in. You open Clients first.'),
+      CL(['export_clients.csv: 412 rows','Name;Phone;;Email','"RUIZ, ELENA";5550119'],['Your Google Sheet: 398 clients','Name · Phone · Email in their own columns','Elena Ruiz · 555-0119'],'The file from your other program, moved into your sheet, cleaned and ready to use.'),
+      CL(['Dana Brooks · dana@example.com','dana brooks · DANA@EXAMPLE.COM','Ray Kim · ray@','Ray Kim · ray@example.com'],['Dana Brooks · dana@example.com','Ray Kim · ray@example.com'],'Doubles taken out, broken emails found, every row written the same way.'),
+      DM('yourbusiness22@gmail.com','you@yourbusiness.com','Email on your own business name. Clients trust it more.')],
+    staff:[
+      E('Ray Kim','Timesheet due by 5 PM today',['Hi Ray,','Please send your hours for this week by 5 PM.'],[['Week','Dec 7 to Dec 11'],['Site','Carter Warehouse']],'Send my hours','Goes to every worker who has not sent hours. Stops when they do.'),
+      SH('Timesheets, week of Dec 7',['Worker','Site','Hours','In?'],[['Luis Ortega','Carter Warehouse','40','Yes'],['Mia Chen','Front desk, Kim Co.','32','Yes'],['Ray Kim','Carter Warehouse','—','Asked']],'Every timesheet lands in one list. You see who is missing at a glance.'),
+      E('Carter Warehouse','Invoice for week of Dec 7',['Hi,','Here is this week\'s invoice.'],[['Luis Ortega, 40 hrs x $25','$1,000'],['Ray Kim, 38 hrs x $25','$950'],['Total','$1,950']],'','Made from the timesheets and sent Friday afternoon. No retyping.'),
+      E('Kim Co.','Rate quote: front desk temp',['Hi,','Thanks for asking. Here is the rate.'],[['Front desk temp, per hour','$24.50'],['Start','Monday']],'Yes, send someone','Sent the same day they ask, from your rate sheet.'),
+      FM('New worker form',[['Name','Mia Chen'],['Start date','Dec 18'],['Forms sent','2 of 3']],['Dec 15','Mia Chen','Dec 18','Owes 1 form'],'New workers fill it before day one. Their row lands in your sheet.'),
+      CL(['Mia Chen · 555-0119 · front desk','mia chen · 5550119 · Front Desk','Ray Kim · no number','Ray Kim · 555-0187'],['Mia Chen · 555-0119 · Front desk','Ray Kim · 555-0187'],'Doubles taken out, numbers written the same way, dead rows marked.'),
+      RP('Your Monday report',[['426','hours'],['$10,650','billed'],['$1,950','still owed',1]],[['Carter Warehouse',100,'$5,600'],['Kim Co.',60,'$3,100'],['Brooks Dental',30,'owes $1,950',1]],'Every Monday at 7 AM: hours, billed, still owed.'),
+      DM('yourbusiness22@gmail.com','you@yourbusiness.com','Email on your own business name. Clients and workers trust it more.')],
+    food:[
+      SH('Catering requests',['When','Name','Event','People'],[['Mon 8:12 PM','Dana Brooks','Office lunch','40'],['Tue 10:30 AM','Sam Carter','Birthday','25'],['Tue 4:05 PM','Elena Ruiz','Wedding','120']],'Every catering request from email or your form, in one list. None sit in the inbox.'),
+      E('Dana Brooks','Your catering quote: lunch for 40',['Hi Dana,','Thanks for asking. Here is your quote.'],[['Lunch for 40, sandwiches and sides','$920'],['Deposit to hold the date','$200']],'Yes, call me','Made from your menu prices and sent the same day.'),
+      E('Main Street Produce','Order for Friday',['Hi,','Here is our order for Friday morning.'],[['Romaine, cases','6'],['Tomatoes, cases','4'],['Lemons, cases','2']],'','Built from your order sheet and emailed every Wednesday at 3 PM.'),
+      RP('Your weekly sales report',[['$9,640','sales'],['412','orders'],['Tuesday','slowest day',1]],[['Mon',50,'$1,180'],['Tue',40,'$960',1],['Fri',80,'$1,630'],['Sat',100,'$1,815']],'Every Monday at 7 AM: how the week went, day by day.'),
+      E('Kitchen crew','Your schedule for next week',['Hi team,','Here is next week. Reply if you need a swap.'],[['Mia','Mon, Wed, Fri · 10 to 4'],['Luis','Tue, Thu, Sat · 4 to 10']],'','You fill the schedule sheet once. Everyone gets their week by email Sunday night.'),
+      E('Elena Ruiz','Deposit reminder: wedding Jun 6',['Hi Elena,','A reminder that the deposit holds your date.'],[['Wedding dinner, 120 people','Total $3,100'],['Deposit','$700'],['Due','Dec 18']],'','Sent by itself if the deposit is not in after 5 days.'),
+      CL(['Dana Brooks · dana@example.com','dana brooks · DANA@EXAMPLE.COM','Sam C · sam@example.com'],['Dana Brooks · dana@example.com','Sam Carter · sam@example.com'],'Doubles taken out and every row written the same way.'),
+      DM('yourbusiness22@gmail.com','you@yourbusiness.com','Email on your own business name. Catering clients trust it more.')],
+    shop:[
+      SH('Booking requests',['When','Name','Service','Wants'],[['Mon 9:02 PM','Dana Brooks','Color','Sat AM'],['Tue 7:40 AM','Mia Chen','Cut','Thu PM'],['Tue 1:15 PM','Elena Ruiz','Bridal, 5 people','Jun 6']],'Every booking request lands in one list. You answer in one place.'),
+      E('Mia Chen','See you tomorrow at 3 PM',['Hi Mia,','A reminder of your visit tomorrow.'],[['Cut','Thu 3:00 PM'],['With','Ana']],'Need to change it?','Sent the day before every visit in your sheet.'),
+      E('Sam Carter','Your special order is in',['Hi Sam,','Good news. Your order came in today.'],[['Order','Leather boots, size 10'],['Pick up','Any day this week']],'','Sent when you mark the order "in" in your sheet.'),
+      RP('Your weekly sales report',[['$6,210','sales'],['188','visits'],['Monday','slowest day',1]],[['Mon',30,'$540',1],['Wed',60,'$1,020'],['Fri',90,'$1,560'],['Sat',100,'$1,740']],'Every Monday at 7 AM: how the week went.'),
+      FM('Join our list',[['Name','Elena Ruiz'],['Email','elena@example.com'],['Interested in','Bridal']],['Dec 15','Elena Ruiz','elena@example.com','Bridal'],'People sign up on their phone. Each one lands as a row in your sheet.'),
+      SH('Gift cards',['Card','Name','Value','Left'],[['#1041','Dana Brooks','$100','$40'],['#1042','Sam Carter','$50','$50'],['#1043','Ray Kim','$75','$0']],'Every gift card in one sheet, kept up to date, so no one argues at the counter.'),
+      CL(['Dana Brooks · dana@example.com','DANA BROOKS · dana@example.com','Ray Kim · ray@mail','Ray Kim · ray@example.com'],['Dana Brooks · dana@example.com','Ray Kim · ray@example.com'],'Doubles taken out and broken emails found, so your notes reach people.'),
+      DM('yourbusiness22@gmail.com','you@yourbusiness.com','Email on your own business name. Clients trust it more.')]
+  };
+  /* v6.1 round 28 (Randy, Dec 15, 2:55 AM: "no explanation as to how they work"): every example says what it is for and how it works.
+     Each row: [what it is for, what starts it, what happens by itself, what you do]. */
+  var H_REM=['So you stop chasing people for money.','A bill in your sheet is 7 days past due.','A polite reminder goes out from your own email.','Mark it paid when the money comes. Then it stops.'];
+  var H_FOL=['So a quote with no answer does not just die.','A quote gets no answer for 3 days.','A polite follow-up goes out from your own email. One more goes a few days later.','Nothing. It stops when they answer.'];
+  var H_MAIL=['So your email shows your business name, not a free address.','You pick the name you want.','Randy sets up the name and the email, and tests it.','You keep using the Gmail app you know.'];
+  function H_CLEAN(why){return [why,'You send your list one time.','A clean copy is made: doubles out, every row written the same way.','You look it over and say OK before your list changes.']}
+  function H_SALES(){return ['So you see how the week went without adding up slips.','Every Monday at 7 AM.','Last week\'s sales are added up, day by day, and emailed to you.','You save the sales file from your register each week. The rest is done for you.']}
+  var HOW={
+    home:[
+      ['So a quote goes out the same night, not on the weekend.','A client asks for a price, by email or your form.','The quote is made from your price list and sent from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      H_REM,
+      ['So no job request gets lost in your inbox.','A request comes in, by email or your form.','It is added to one list: who, what they need, phone.','You open one list in the morning and call back.'],
+      H_FOL,
+      ['So you know who paid and who owes, without adding it up.','Every Monday at 7 AM.','Your sheet is added up: paid, still owed, jobs billed.','You read one email with your coffee.'],
+      ['So clients can ask for a job any time, without a phone call.','A client fills a short form on their phone.','Their answers land as a new row in your sheet. You get an email.','You call them back. No retyping.'],
+      H_CLEAN('So every client is in your list one time, written right.'),
+      H_MAIL],
+    land:[
+      ['So a quote goes out the same night, not typed on Sunday.','A client asks for a price, by email or your form.','The quote is made from your price list and sent from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So spring sign-ups do not pile up as texts and calls.','A client fills a short sign-up form on their phone.','They land as a new row in your season sheet.','You plan your routes from one list.'],
+      H_REM,H_FOL,
+      ['So you do not call 30 people when it rains.','You mark a route "rain day" and type the new day.','Every client on that route gets an email with the new day.','One tap. That is all.'],
+      ['So you know who paid and who owes, without adding it up.','Every Monday at 7 AM.','Your sheet is added up: paid, still owed, jobs done.','You read one email with your coffee.'],
+      H_CLEAN('So every client is in your list one time, with the right address.'),
+      H_MAIL],
+    office:[
+      ['So you stop asking clients for the same papers again and again.','A client still owes you papers.','They get an email that lists what is missing. It goes again each week until the papers are in.','You tick off papers as they come in.'],
+      ['So no due date or renewal slips by.','A date in your sheet is 30 days away.','The client gets a reminder at 30, 14 and 3 days before. It stops when you mark it done.','You only answer the replies.'],
+      ['So new clients give you their details one time, the same way.','A new client fills a short form.','A row lands in your client sheet. You get an email.','You start the work with the details in one place.'],
+      ['So you stop chasing clients for money.','A bill in your sheet is past due.','A polite reminder goes out from your own email.','Mark it paid when the money comes. Then it stops.'],
+      ['So client emails are not buried under bills and ads.','An email comes in.','It is filed under the right label: clients, bills, new clients.','You open "Clients" first.'],
+      ['So you stop copying from one program to another by hand.','You save the file from your other program.','It is moved into your Google Sheet, cleaned, each thing in its own column.','You open a sheet that is ready to use.'],
+      H_CLEAN('So every client is in your list one time, with an email that works.'),
+      H_MAIL],
+    staff:[
+      ['So you stop chasing timesheets on Friday.','It is Friday afternoon and some hours are not in.','Only the workers who are missing get a reminder.','Nothing. It stops when their hours come in.'],
+      ['So you see all the hours in one place.','A worker sends hours on a short form.','They land in one list, by worker and site.','You see at a glance who is missing.'],
+      ['So invoices go out the same day every week, with no retyping.','The client has approved the week\'s hours.','Each client\'s invoice is made from the hours and your rates, then sent.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So a business that asks for workers hears back the same day.','A business asks for workers.','A rate quote is made from your rate sheet and sent from your own email.','Tap OK and it goes.'],
+      ['So a new worker\'s details are in before day one.','You send a new worker one link.','They fill the form. Their row lands in your sheet, and a reminder goes to anyone who still owes a form.','You see who still owes a form.'],
+      H_CLEAN('So every candidate is in your list one time, with the phone written one way.'),
+      ['So you know hours, billed and owed, without adding it up.','Every Monday at 7 AM.','Your sheets are added up: hours, billed, still owed.','You read one email with your coffee.'],
+      H_MAIL],
+    food:[
+      ['So no catering request sits in the inbox during a rush.','A catering request comes in, by email or your form.','It is added to one list: who, what, how many, when.','You answer from one list after the rush.'],
+      ['So the catering quote goes out the same day, while they still want it.','A catering request comes in.','A quote is made from your set packages and prices, ready to send from your own email.','Tap OK and it goes. Nothing sends until you do.'],
+      ['So the weekly order is never late or forgotten.','It is Wednesday at 3 PM.','The order is built from your order sheet and emailed to your supplier.','You change the numbers in the sheet when you need more or less.'],
+      H_SALES(),
+      ['So the crew stops texting "when do I work?"','You fill in the schedule sheet one time.','Sunday night, the schedule goes out to the crew by email.','Nothing else.'],
+      ['So you do not hold a date for someone who has not paid.','A deposit is due in 3 days and not marked paid.','A polite reminder goes out from your own email.','Mark it paid in your list. The reminders stop.'],
+      H_CLEAN('So every catering client is in your list one time, written right.'),
+      H_MAIL],
+    shop:[
+      ['So no booking request gets lost while you are with a client.','A booking request comes in, by email or your form.','It is added to one list: who, what, when they want.','You answer from one list between clients.'],
+      ['So fewer people forget their visit.','It is the day before a visit in your sheet.','The client gets a reminder with the day and time.','Nothing. It runs every day.'],
+      ['So clients hear the same day their order is in.','You mark the order "in" on your sheet.','The client gets an email: it is here, come pick it up.','One tap. That is all.'],
+      H_SALES(),
+      ['So people can join your list from their phone.','Someone fills a short form.','They land as a new row in your sheet.','You have a clean list to write to.'],
+      ['So you always know what is left on a gift card.','A card is sold or used. You type one line.','The sheet does the math and shows what is left.','You look it up in seconds at the counter.'],
+      H_CLEAN('So every client is in your list one time, with an email that works.'),
+      H_MAIL]
+  };
+  var LOOK={email:'What goes out',sheet:'What you get',report:'What you get',form:'What your client sees',clean:'Before and after',inbox:'What you get',domain:'Before and after'};
+  function howHTML(hw,x){return '<p class="why">'+esc(hw[0])+'</p><div class="hw"><div class="hwt">How it works</div>'+
+    [['Starts',hw[1]],['By itself',hw[2]],['You',hw[3]]].map(function(r,i){return '<div class="hs"><i>'+(i+1)+'</i><span><b>'+r[0]+':</b> '+esc(r[1])+'</span></div>'}).join('')+'</div><div class="hwt lk">'+(x.look||LOOK[x.t])+'</div>'}
+  function exHTML(x){
+    var h='';
+    if(x.t==='email'){h='<div class="em"><div class="emh"><b>From:</b> You &lt;you@yourbusiness.com&gt;<br><b>To:</b> '+esc(x.to)+'<br><b>Subject:</b> '+esc(x.subj)+'</div><div class="emb">'+x.lines.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+
+      (x.box.length?'<div class="ebox">'+x.box.map(function(r,i){return '<div class="er'+(i===x.box.length-1&&x.box.length>1?' tot':'')+'"><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')+'</div>':'')+
+      (x.btn?'<span class="ebtn">'+esc(x.btn)+'</span>':'')+'<p class="esig">Your name, your business</p></div></div>'}
+    else if(x.t==='sheet'){h='<div class="xs"><div class="xst">'+esc(x.title)+'<small>Google Sheet</small></div><div class="xsg" style="grid-template-columns:repeat('+x.cols.length+',minmax(0,1fr))">'+x.cols.map(function(c){return '<span class="hd">'+esc(c)+'</span>'}).join('')+
+      x.rows.map(function(r,i){return r.map(function(c){return '<span class="fin" style="animation-delay:'+(0.12*i+0.05)+'s">'+esc(c)+'</span>'}).join('')}).join('')+'</div></div>'}
+    else if(x.t==='report'){h='<div class="em"><div class="emh"><b>To:</b> you · Monday 7:00 AM<br><b>Subject:</b> '+esc(x.title)+'</div><div class="emb"><div class="xk">'+x.kpi.map(function(k){return '<div'+(k[2]?' class="o"':'')+'><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join('')+'</div>'+
+      x.bars.map(function(b){return '<div class="xb'+(b[3]?' o':'')+'"><span>'+esc(b[0])+'</span><i><u style="width:'+b[1]+'%"></u></i><span>'+esc(b[2])+'</span></div>'}).join('')+'</div></div>'}
+    else if(x.t==='form'){h='<div class="xf"><div class="phn"><div class="pht">'+esc(x.title)+'</div>'+x.fields.map(function(f){return '<label>'+esc(f[0])+'<span>'+esc(f[1])+'</span></label>'}).join('')+'<span class="ebtn">Send</span></div><div class="arw">&#8595; lands in your sheet</div>'+
+      '<div class="xs"><div class="xsg" style="grid-template-columns:repeat('+x.row.length+',minmax(0,1fr))">'+x.row.map(function(c){return '<span class="fin new" style="animation-delay:.35s">'+esc(c)+'</span>'}).join('')+'</div></div></div>'}
+    else if(x.t==='clean'){h='<div class="xc"><div><b class="bad">Before</b>'+x.before.map(function(r){return '<span>'+esc(r)+'</span>'}).join('')+'</div><div class="arw">&#8595; cleaned</div><div><b class="good">After</b>'+x.after.map(function(r,i){return '<span class="fin" style="animation-delay:'+(0.12*i+0.15)+'s">'+esc(r)+'</span>'}).join('')+'</div></div>'}
+    else if(x.t==='inbox'){h='<div class="em"><div class="emh"><b>Your inbox</b> · sorted as mail comes in</div><div class="emb">'+x.rows.map(function(r,i){return '<div class="xi fin" style="animation-delay:'+(0.12*i+0.05)+'s"><em>'+esc(r[0])+'</em><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div>'}).join('')+'</div></div>'}
+    else if(x.t==='domain'){h='<div class="xc"><div><b class="bad">Now</b><span>'+esc(x.before)+'</span></div><div class="arw">&#8595; set up for you</div><div><b class="good">After</b><span class="fin bg2" style="animation-delay:.15s">'+esc(x.after)+'</span></div></div>'}
+    return h;
+  }
+  var OPEN=-1,SEEN=false;
+  function closeEx(){var o=document.querySelector('.exp');if(o)o.remove();[].forEach.call(document.querySelectorAll('.job.sel'),function(b){b.classList.remove('sel')});OPEN=-1;document.body.classList.remove('exopen')}
+  function openEx(i,quiet){
+    var same=OPEN===i&&!quiet;closeEx();if(same)return;OPEN=i;SEEN=true;var hn=document.querySelector('.job.hint');if(hn)hn.classList.remove('hint');document.body.classList.add('exopen');
+    var j=JOBS[i],x=(EX[S.trade]||EX.home)[i],cards=$('jobs').children,cols=getComputedStyle($('jobs')).gridTemplateColumns.split(' ').length;
+    var after=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);cards[i].classList.add('sel');
+    var d=document.createElement('div');d.className='exp';d.setAttribute('role','region');d.setAttribute('aria-label','Example: '+j[1]);
+    d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Close example">&#10005;</button></div>'+howHTML((HOW[S.trade]||HOW.home)[i],x)+swap(exHTML(x))+
+      '<button class="cta exgo">Get this job free &#8250;</button><button class="exnext">See the next example &#8250;</button><p class="tiny">Sample names. Your own words and prices go in.</p>';
+    cards[after].insertAdjacentElement('afterend',d);
+    d.querySelector('.exx').addEventListener('click',closeEx);
+    d.querySelector('.exgo').addEventListener('click',function(){pickJob(i)});
+    d.querySelector('.exnext').addEventListener('click',function(){openEx((i+1)%JOBS.length)});
+    if(!quiet){try{cards[i].scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}}
+  }
+  function pickJob(i){var j=JOBS[i];closeEx();freshForm();show(2);setPick(j[1],j[3])}
+  /* v6.4 rounds 33-36 (Randy, Dec 15, 3:19 AM: a deep dive per kind of business). Cards re-ordered most painful first and
+     weak cards replaced, from public trade sources (mostly trade and software blogs; ranking is Claude's judgment, not owners' votes).
+     Heating and air is now its own set. Each row: [icon, title, second line, form label, example, how-it-works]. */
+  (function(){
+    function pick(t,title){var i=-1;SETS[t].forEach(function(r,k){if(r[1]===title)i=k});if(i<0)throw new Error('card not found: '+t+' '+title);return [SETS[t][i][0],SETS[t][i][1],SETS[t][i][2],SETS[t][i][3],EX[t][i],HOW[t][i]]}
+    var REVIEW=['chart','Review requests','After every job','Review request emails',
+      E('Dana Brooks','How did we do?',['Hi Dana,','Thanks for having us out. If you have one minute, a short review helps a small business like ours a lot.'],[],'Leave a review',''),
+      ['So every finished job ends with a thank-you and a review request.','You mark a job done in your sheet.','The client gets a thank-you email with your review link.','Nothing else.']];
+    var N={
+      home:[pick('home','Quote follow-ups'),pick('home','Bill reminders'),pick('home','Quotes'),pick('home','Job requests'),REVIEW,
+        ['mail','Season reminders','Before winter and summer','Season reminder emails',
+          E('Elena Ruiz','Time for your fall check-up',['Hi Elena,','Cold weather is coming. Want us to look things over before winter?'],[['Fall check-up','About 1 hour']],'Yes, call me',''),
+          ['So past clients hear from you before each season, without you remembering.','It is the date you pick: before winter, before summer.','Every client on your list gets the reminder from your own email.','You book the ones who say yes.']],
+        pick('home','Monday report'),pick('home','Client list cleanup')],
+      hvac:[pick('home','Quote follow-ups'),
+        ['mail','Tune-up reminders','Spring and fall emails','Spring and fall tune-up emails',
+          E('Elena Ruiz','Time for your fall furnace check',['Hi Elena,','Cold weather is coming. Want us to check your furnace before you need it?'],[['Fall furnace check','About 1 hour']],'Yes, call me',''),
+          ['So every client gets a tune-up reminder in spring and fall, without you remembering.','It is the date you pick: spring for the AC, fall for the furnace.','Every client on your list gets the reminder from your own email.','You book the ones who say yes.']],
+        pick('home','Bill reminders'),pick('home','Job requests'),
+        ['bell','Plan renewals','Before they run out','Tune-up plan renewal emails',
+          E('Sam Carter','Your tune-up plan ends Jan 14',['Hi Sam,','Your yearly tune-up plan ends in 30 days. Want to keep it going?'],[['Plan','2 tune-ups a year'],['Ends','Jan 14']],'Yes, renew it',''),
+          ['So no tune-up plan runs out without anyone noticing.','A plan in your sheet ends in 30 days.','The client gets a renewal email from your own email. One more follows if there is no answer.','Nothing. You see who said yes.']],
+        pick('home','Quotes'),REVIEW,pick('home','Client list cleanup')],
+      land:[
+        ['doc','Monthly bills','From your list of cuts','Monthly bills sent for me',
+          E('Sam Carter','Your bill for November',['Hi Sam,','Here is your bill for last month.'],[['Leaf cleanup, 2 visits','$160'],['Due','Dec 10']],'',''),
+          ['So there is no more billing weekend.','It is the 1st of the month.','Each client\'s bill is made from your list of cuts and sent from your own email.','Nothing. You get a list of what was sent.']],
+        pick('land','Bill reminders'),
+        ['form','Spring renewals','Who is back this year','Spring renewal emails',
+          E('Elena Ruiz','Same lawn plan this spring?',['Hi Elena,','Spring is close. Want us back on the same plan as last year?'],[['Plan','Weekly mowing'],['Starts','April 1']],'Yes, sign me up',''),
+          ['So you know in February who is back this year.','It is the date you pick in late winter.','Every client from last year gets a renewal email. A second one goes to those who have not answered.','You see one list: yes, no, no answer yet.']],
+        pick('land','Quote follow-ups'),
+        ['mail','Season offers','Leaf cleanup, mulch, snow','Season offer emails',
+          E('Dana Brooks','Spring mulch for your beds?',['Hi Dana,','We are booking spring mulch now. Want your beds done?'],[['Spring mulch, front beds','$280']],'Yes, put me down',''),
+          ['So every client hears about your extra work, not just the ones you call.','It is the date you pick for each offer: fall leaves, winter work, spring mulch.','Every client on your list gets the offer from your own email.','You see one list of who said yes.']],
+        pick('land','Client list cleanup'),pick('land','Rain day notices'),pick('land','Monday report')],
+      office:[
+        (function(){var r=pick('office','Document requests');r[1]='Paper chasing';r[2]='Reminded until it is in';r[3]='Chasing clients for papers';return r})(),
+        ['mail','Status updates','Clients stop asking','Status update emails to clients',
+          E('Dana Brooks','We got your bank statements',['Hi Dana,','We got them today. We still need your mileage log.'],[['Your return','Waiting on 1 paper']],'',''),
+          ['So clients stop asking where things stand.','You change a client\'s step in your sheet.','They get a short email: what we got, what is next.','You answer fewer "where is my return?" emails.']],
+        (function(){var r=pick('office','Reminders');r[1]='Due dates';r[2]='Reminders until done';r[3]='Due date reminders to clients';return r})(),
+        pick('office','Intake forms'),
+        (function(){var r=pick('office','Monthly bills');r[0]='bell';r[1]='Bill reminders';r[2]='Until you mark paid';r[3]='Bill reminders';return r})(),
+        pick('office','Inbox sorting'),pick('office','List cleanup'),
+        (function(){var r=pick('office','Exports and imports');r[1]='Client files';r[2]='Cleaned for import';return r})()],
+      staff:[pick('staff','Timesheet reminders'),
+        ['mail','Client sign-off','Hours approved by email','Client approval of hours by email',
+          E('Carter Warehouse','Please approve hours: week of Dec 7',['Hi,','Here are this week\'s hours. Reply OK to approve, or tell us what to change.'],[['Luis Ortega','40 hrs'],['Ray Kim','38 hrs']],'OK, approved',''),
+          ['So clients approve the hours before the invoice, not argue after.','The week\'s timesheets are in.','Each client gets the hours for their site and is asked to reply OK. A nudge goes out until they do.','Nothing. You see who has approved.']],
+        pick('staff','Timesheets in one place'),(function(){var r=pick('staff','New worker forms');r[6]='What your worker sees';return r})(),pick('staff','Weekly invoices'),
+        ['bell','Unpaid invoice reminders','Polite nudges, sent for you','Unpaid invoice reminders',
+          E('Brooks Dental','Friendly reminder: invoice of $1,950 is past due',['Hi,','Just a reminder that the invoice for the week of Nov 9 is still open.'],[['Invoice, week of Nov 9','$1,950'],['Was due','Dec 10']],'',''),
+          ['So past-due clients get a polite reminder without you writing it.','An invoice in your sheet is past due.','A polite reminder goes out from your own email.','Mark it paid. The reminders stop.']],
+        ['doc','License reminders','Before papers run out','Reminders before a license runs out',
+          E('Mia Chen','Your forklift card runs out Jan 14',['Hi Mia,','Your forklift card runs out in 30 days. Please send the new one when you have it.'],[['Forklift card','Runs out Jan 14']],'',''),
+          ['So you know before a worker\'s license runs out.','A date in your sheet is 30 days away.','The worker gets a reminder. You get a note too.','Nothing, unless someone needs a push.']],
+        pick('staff','Candidate list cleanup')],
+      food:[pick('food','Catering requests'),pick('food','Catering quotes'),
+        ['swap','Catering follow-ups','When they go quiet','Catering follow-up emails',
+          E('Sam Carter','Still planning your birthday party?',['Hi Sam,','You asked about a party for 25. Still want Sat, Jan 9?'],[['Birthday, 25 people','Sat, Jan 9']],'Yes, call me',''),
+          ['So a party request that goes quiet gets a second chance.','You sent a quote. The guest is quiet for 1 day.','A polite follow-up goes out from your own email. One more goes at 3 days.','Nothing. It stops when they answer.']],
+        ['mail','Supplier invoices','Logged in one sheet','Supplier invoices logged in one sheet',
+          SH('Supplier invoices',['Date','From','Email says','File'],[['Dec 7','Main Street Produce','Invoice #2231','Saved'],['Dec 9','City Meats','Invoice #8840','Saved'],['Dec 11','Paper and Cups Co.','Invoice #117','Saved']],''),
+          ['So you stop digging for invoices late at night.','A supplier emails you an invoice.','It is filed under "Invoices" and logged in one sheet, with the file saved.','You see every invoice in one place.']],
+        ['form','Hiring form','One form, one list','Hiring form',
+          FM('Apply to work here',[['Name','Luis Ortega'],['Phone','555-0142'],['Job','Line cook'],['Can work','Nights and weekends']],['Luis Ortega','555-0142','Line cook','Nights, weekends'],''),
+          ['So job applications are not on scraps of paper by the register.','Someone fills out your form on their phone.','Each one lands in one list: name, phone, job, when they can work.','You call the ones who fit.'],'What they fill in'],
+        ['doc','Daily logs','Saved for the inspector','Temp logs and closing checks on a phone form',
+          FM('Closing checklist',[['Walk-in cooler temp','38 F'],['Floors mopped','Yes'],['Closed by','Mia']],['Dec 15','38 F','Yes','Mia'],''),
+          ['So temp logs and closing checks are saved and easy to show the inspector.','The closer fills a short form on a phone.','Each night is saved by date in one sheet.','You look back any time.'],'What your crew fills in'],
+        pick('food','Deposit reminders'),
+        (function(){var r=pick('food','List cleanup');r[1]='Guest list cleanup';r[3]='Clean up my guest list';r[5]=H_CLEAN('So your guest emails from five places become one clean list.');return r})()],
+      shop:[
+        ['chart','Reorder list','What is running low','A reorder list by email',
+          SH('Running low',['Item','Left','Order from'],[['Hand cream','2','Vendor A'],['Gift wrap','1','Vendor B'],['Candles','3','Vendor A']],''),
+          ['So you order before you run out.','You save your register\'s stock file to one folder.','Low items are listed by vendor and emailed to you.','You check it and place the orders.']],
+        pick('shop','Special orders'),
+        ['doc','Stylist pay sheet','No calculator','A weekly pay sheet for stylists',
+          SH('Pay sheet, week of Dec 7',['Name','Sales','Share','Pay'],[['Ana','$2,400','45%','$1,080'],['Mia','$1,800','40%','$720'],['Jo','booth rent','','$250 due']],''),
+          ['So pay day takes minutes.','You save the week\'s file from your booking app.','Each stylist\'s sales and share are added up.','You check it and pay.']],
+        (function(){var r=pick('shop','Sales report');r[1]='Weekly numbers';r[2]='From your register file';return r})(),
+        pick('shop','Client list cleanup'),
+        (function(){var r=pick('shop','Booking requests');r[1]='Big requests';r[2]='Bridal, custom, groups';r[3]='Big requests into one list';r[5]=['So a bridal party or custom order does not get lost while you are with a client.','Someone fills your short form.','It is added to one list: who, what, when they want.','You answer from one list between clients.'];return r})(),
+        pick('shop','Gift card list'),
+        (function(){var r=pick('shop','Forms');r[1]='Sign-up form';return r})()]
+    };
+    for(var t in N){if(N[t].length!==8)throw new Error('set '+t+' needs 8 cards');SETS[t]=N[t].map(function(r){return r.slice(0,4)});EX[t]=N[t].map(function(r){if(r[6])r[4].look=r[6];return r[4]});HOW[t]=N[t].map(function(r){return r[5]})}
+  })();
+  paintJobs();
+  $('jobs').addEventListener('click',function(e){var b=e.target.closest('.job');if(!b)return;touched();openEx(+b.getAttribute('data-j'))});
   $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    [].forEach.call($('picks').children,function(x){x.classList.toggle('on',x===b)});
-    var c=b.getAttribute('data-c');$('fChore').value=c;$('err').classList.add('hide');
-    $('lChore').classList.toggle('hide',!!c);if(!c)$('fChore').focus()});
-  /* v4.5: send the request to CPMG's counter. done(true) only when the counter answers "ok". */
+    var c=b.getAttribute('data-c');setPick(b.textContent,c);$('err').classList.add('hide');if(!c)$('fChore').focus()});
   function sendAsk(chore,name,contact,done){
     var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);done(ok)}
     var tm=setTimeout(function(){end(false)},15000);
@@ -476,11 +1116,17 @@ a.copy{display:inline-block;text-decoration:none;margin-right:6px}
     var u=HIT+'?t=q'+q('r',REF)+q('chore',chore)+q('name',name)+q('contact',contact)+q('hp',$('fHp').value)+q('x',Date.now());
     try{fetch(u,{credentials:'omit',cache:'no-store'}).then(function(r){return r.text()}).then(function(x){end(String(x).trim()==='ok')}).catch(function(){end(false)})}catch(e){end(false)}
   }
+  /* v5.1: only the real website can reach the request counter. Anywhere else (the claude.ai preview,
+     a saved file) is a practice copy: it says so and shows the success screen without sending anything. */
+  var REAL=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
+  if(!REAL){var pn=document.createElement('p');pn.className='note';pn.innerHTML='<b>Practice copy.</b> Nothing is sent from this page.';$('ask').insertBefore(pn,$('ask').firstChild)}
   if(REF){$('tContact').innerHTML='A better email or phone for you <small>(you can skip this)</small>'}
   var BUSY=false;
   $('ask').addEventListener('submit',function(e){e.preventDefault();
     if(BUSY)return;
     var chore=$('fChore').value.trim(),name=$('fName').value.trim(),contact=$('fContact').value.trim();
+    if(!chore){$('err').textContent=$('picks').querySelector('.on')?'Tell us the chore in a few words.':'Tap a chore first.';$('err').classList.remove('hide');return}
+    if(!REAL){$('ask').classList.add('hide');$('practice').classList.remove('hide');try{$('practice').focus()}catch(e){}return}
     if(!REF&&!contact){$('err').textContent='Add your email or phone so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();return}
     $('err').classList.add('hide');$('sent').classList.add('hide');
     if(!chore)chore='Not picked yet. Ask me.';
@@ -488,31 +1134,22 @@ a.copy{display:inline-block;text-decoration:none;margin-right:6px}
     var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+(contact?'Reach me at: '+contact+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
     $('mailto').href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
     hit('f');
-    BUSY=true;var btn=$('claim'),was=btn.innerHTML;btn.disabled=true;btn.textContent='Sending your request...';
+    BUSY=true;var btn=$('claim');btn.disabled=true;btn.textContent='Sending your request...';
     sendAsk(chore,name,contact,function(ok){
       BUSY=false;btn.disabled=false;
-      if(ok){$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus();$('got').scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'})}catch(e){}}
-      else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus();$('sent').scrollIntoView({block:'center',behavior:REDUCE?'auto':'smooth'})}catch(e){}}
+      if(ok){$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
+      else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus()}catch(e){}}
     });
   });
   $('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='Copied'}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,function(){})}else{ok()}});
-  function chart3(){}
-  $('again').addEventListener('click',function(){show(1)});
 
-  /* ----- moving between screens ----- */
-  function show(n){
-    stopAll();S.scr=n;
-    [1,2,3].forEach(function(i){$('s'+i).classList.toggle('on',i===n)});
-    $('back').classList.toggle('on',n>1);
-    window.scrollTo(0,0);
-    if(n===1)paint1();
-    if(n===2)reset2();
-    if(n===3){chart3();hit('v')}
-  }
-  document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();show(+g.getAttribute('data-go'))}});
-  $('back').addEventListener('click',function(){show(S.scr-1)});
-  show(1);
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(OPEN>=0)openEx(OPEN,true);if(layout())play()},300)});
+  setMode(MASTER);
+  $('kinds').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;MYKIND=b.getAttribute('data-k');HASK=true;MYTRADE=S.trade;setMode(false);window.scrollTo(0,0)});
+  $('asPro').addEventListener('click',function(){setMode(false);window.scrollTo(0,0)});
+  $('toMaster').addEventListener('click',function(){MYKIND='';HASK=false;setMode(true)});
+  paintChips();play();
 })();
 </script>
 </body>
