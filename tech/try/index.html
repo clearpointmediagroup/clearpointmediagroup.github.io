@@ -19,6 +19,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v6.13 (Dec 15, 2026, 7:47 AM ET): Randy: the name and email boxes were not obvious. They are now white boxes with a
+    thick green border, dark text, bigger white labels that say "Type ... here".
   v6.12 (Dec 15, 2026, 7:05 AM ET): critics' round 2. Staffing map has client and worker houses and bills the right ones;
     map names come from each card; the sample night stays on screen (no self-replay); tile lists use the feed's own words;
     practice copy asks for a contact like the real page.
@@ -303,11 +305,11 @@ body.s2 #toMaster{display:none}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .picks button{font-size:13px;font-weight:700;color:var(--muted);padding:8px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset;min-height:36px}
 .picks button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
-.ask label{display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.ask label small{font-weight:600;color:var(--dim);font-size:12px}
-.ask input,.ask textarea{display:block;width:100%;margin-top:4px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--text);background:#071634;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;resize:none}
-.ask input:focus,.ask textarea:focus{outline:none;border-color:var(--lb);box-shadow:0 0 0 3px rgba(92,200,255,.2)}
-.ask textarea::placeholder,.ask input::placeholder{color:var(--dim)}
+.ask label{display:block;margin-top:14px;font-size:15px;font-weight:800;color:#fff}
+.ask label small{font-weight:600;color:var(--muted);font-size:13px}
+.ask input,.ask textarea{display:block;width:100%;margin-top:4px;font:600 16px "Plus Jakarta Sans",system-ui,sans-serif;color:#071634;background:#fff;border:3px solid #35f0a0;border-radius:12px;padding:13px 12px;min-height:52px;resize:none}
+.ask input:focus,.ask textarea:focus{outline:none;border-color:#5cc8ff;box-shadow:0 0 0 4px rgba(92,200,255,.45)}
+.ask textarea::placeholder,.ask input::placeholder{color:#5a6b8c;font-weight:500}
 .ask .cta{margin-top:14px}
 .note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}.note b{color:var(--text)}
 .err{font-size:13px;font-weight:700;color:var(--lb);margin-top:8px}
@@ -452,8 +454,8 @@ body.s2 #toMaster{display:none}
         <div class="ct">Pick the one you want set up <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
         <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
         <label class="hide" id="lChore">Tell me the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
-        <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
-        <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
+        <label>&#9998; Type your name and business here <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
+        <label id="lContact"><span id="tContact">&#9998; Type your email or phone here, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert" style="font-size:16px;font-weight:800;color:#fff;border:2px solid #5cc8ff;border-radius:12px;padding:10px 12px;background:#0b1f4a"></p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
@@ -1170,7 +1172,7 @@ body.s2 #toMaster{display:none}
     var chore=$('fChore').value.trim(),name=$('fName').value.trim(),contact=$('fContact').value.trim();
     /* v6.9: never block the button. No chore picked is fine: Randy asks which one. */
     if(!REF&&contact&&!(/\S+@\S+\.\S+/.test(contact)||contact.replace(/\D/g,'').length>=7)){$('err').textContent='That does not look like an email or phone. Please check it, so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();return}
-    if(!REF&&!contact){$('err').textContent='One thing first: type your email or phone in the box above, so Randy can write back.';$('err').classList.remove('hide');$('fContact').style.borderColor='#35f0a0';$('fContact').focus();try{$('fContact').scrollIntoView({block:'center'})}catch(e){}return}
+    if(!REF&&!contact){$('err').textContent='One thing first: type your email or phone in the box above, so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();try{$('fContact').scrollIntoView({block:'center'})}catch(e){}return}
     if(!REAL){$('ask').classList.add('hide');$('practice').classList.remove('hide');try{$('practice').focus()}catch(e){}return}
     $('err').classList.add('hide');$('sent').classList.add('hide');
     if(!chore)chore='Not picked yet. Ask me.';
