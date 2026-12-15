@@ -14,7 +14,7 @@ It has NO buttons that send, hold, schedule or change anything.
 DATA: names come from the "CPMG Send Queue" Google Sheet (CPMGDATA). Status was read at the time shown on screen.
 When this same file runs as a CPMGDATA web app (later, with Randy's OK), it reads the Sheet live instead.
 REVISION LOG
-v1.8 live (Dec 15, 2026, 12:50 AM ET): Opened tile no longer counts a bounced address (it showed 7, flow showed 6; the 7th was a bounced address). Map labels say Maybe for clicks and opens.
+v1.8 live (Dec 15, 2026, 12:50 AM ET): Day tiles: "On today's list" + "Set aside (skipped or failed)" so 100 = sent + not sent yet + set aside. Opened tile no longer counts a bounced address (it showed 7, flow showed 6; the 7th was a bounced address). Map labels say Maybe for clicks and opens.
 v1.7 live (Dec 15, 2026, 12:44 AM ET): Randy (phone test): buttons looked dead and the map did not show import/send. Now a CPMG computer sits on the map: winged guys with suitcases fly in from each prospect city (Import replay), winged mail flies out to each city (Send replay), answers fly back. Live mode (on by default) flies each real send when the Sheet marks it SENT (read every 30 s). Tap a city or label for its prospects and status. Buttons always animate (phone reduce-motion no longer skips them) and scroll the map into view. Numbers now agree with the Results tiles: Opened counts only opens; click-only shown apart; upcoming days count spares the same way as the buckets. Still view-only.
 v1.6 live (Dec 15, 2026, 12:25 AM ET): "Call these first" now says Sure only for a demo run, free-job ask or reply; clicks and opens say Maybe (robots and link checkers can make them), per the click study thread.
 v1.5 live (Dec 15, 2026, 12:11 AM ET): Randy asked for map buttons per direction. Added "Inbound: prospects in" (only prospects coming in and getting checked; city dots appear as they are found) and "Outbound: emails out" (only pitch emails flying out and answers back). Opens on the last day that sent until today sends. Still view-only.
@@ -131,7 +131,7 @@ h2{color:var(--green);font-size:20px;margin:18px 0 10px}
   <span id="readingNow" style="display:none;color:var(--blue);font-size:13px"><span class="spin"></span> Reading now…</span>
   <button class="btn g" id="fsBtn" onclick="toggleFs()">&#x26F6; Full screen</button>
   <div id="liveLight" style="font-weight:bold;font-size:14px"></div>
-  <div class="ver">CPMG_OwnerSender_View Live v1.8 · Dec 15, 2026, 12:50 AM ET<br><span id="readAt"></span></div>
+  <div class="ver">CPMG_OwnerSender_View Live v1.8 · Dec 15, 2026, 12:55 AM ET<br><span id="readAt"></span></div>
 </header>
 <main>
   <div class="banner">
@@ -852,10 +852,10 @@ function build(){
   var dayName = sel==='SPARE' ? 'Spares' : (DAYS.filter(function(d){return d[0]===sel;})[0]||['','',''])[1]+' '+(DAYS.filter(function(d){return d[0]===sel;})[0]||['','',''])[2];
   var waiting = list.filter(function(r){return !r[8];}).length;
   document.getElementById('tiles').innerHTML =
-    tile(sel==='SPARE'?list.length:p.planned, sel===today?'Going out today':(sel==='SPARE'?'Spare names':'Going out '+dayName),'') +
+    tile(sel==='SPARE'?list.length:p.planned, sel===today?'On today\'s list':(sel==='SPARE'?'Spare names':'On '+dayName+' list'),'') +
     tile(sel==='SPARE'?list.filter(function(r){return r[8]==='SENT';}).length:p.sent,'Sent','g') +
     tile(waiting,'Not sent yet','b') +
-    tile(sel==='SPARE'?list.filter(function(r){return r[8]==='FAILED';}).length:p.failed,'Failed','');
+    tile(list.filter(function(r){return r[8] && r[8]!=='SENT';}).length,'Set aside (skipped or failed)','');
   document.getElementById('listTitle').textContent = (sel===today?'Today\'s emails · ':dayName+' · ') + list.length + ' names';
   document.getElementById('clearBox').innerHTML = '';
   if (mf) {
