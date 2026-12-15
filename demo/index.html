@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- CPMG client demo v2.2 (Nov 28, 2026, 6:40 AM ET) -->
+<!-- CPMG client demo v2.3 (Dec 15, 2026, ET) - v2.3: fixed 16:9 stage in landscape so it fills a TV when cast; full screen also locks landscape -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -133,9 +133,12 @@ h2{font-size:clamp(26px,4.2vw,48px);font-weight:900}
 #ver{position:fixed;top:32px;right:14px;font-size:12px;color:var(--dim);z-index:9}
 @media(max-width:700px){#ver{top:auto;bottom:74px;right:10px;font-size:11px}.note{bottom:96px}.lbase{margin:0 -8px}.scene{padding-top:20px}.pic{flex-direction:column}.laptop{width:92vw;transform:rotateY(10deg)}.bars{height:42vh}.mapwrap{max-height:40vh}.side{align-items:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0;overflow:hidden;transform:translateZ(0)}
+@media (orientation:landscape){#stage{inset:auto;left:50%;top:50%;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);translate:-50% -50%}}
 </style>
 </head>
 <body>
+<div id="stage">
 <div id="bg"></div><div class="grid"></div>
 <div id="ver">CPMG </div>
 
@@ -195,6 +198,7 @@ h2{font-size:clamp(26px,4.2vw,48px);font-weight:900}
 </div></div>
 <nav id="ctl"><button id="prev" aria-label="Back">&#9664;</button><button id="play" aria-label="Pause">&#10074;&#10074;</button><button id="next" aria-label="Next">&#9654;</button><div id="dots"></div><button id="fs" aria-label="Full screen" title="Full screen">&#x26F6;</button></nav><div id="msg"></div>
 
+</div>
 <script>
 {
 const setH=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
@@ -353,7 +357,7 @@ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 fsb.onclick=async()=>{
   try{
     if(fsEl()){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);}
-    else{const r=document.documentElement;await (r.requestFullscreen||r.webkitRequestFullscreen).call(r);}
+    else{const r=document.documentElement;await (r.requestFullscreen||r.webkitRequestFullscreen).call(r);try{await screen.orientation.lock("landscape");}catch(e){}}
   }catch(e){msg.textContent='Full screen is blocked here. Open this page in Chrome, then tap the full screen button again.';msg.style.display='block';setTimeout(()=>msg.style.display='none',6000);}
 };
 document.addEventListener('fullscreenchange',()=>{fsb.innerHTML=fsEl()?'&#x2715;':'&#x26F6;';fsb.setAttribute('aria-label',fsEl()?'Exit full screen':'Full screen');});
