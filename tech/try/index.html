@@ -19,6 +19,10 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v6.9 (Dec 15, 2026, 5:05 AM ET): Randy pressed the free-job button on his phone with no chore picked and it only said
+    "Tap a chore first" in small print. The button now always sends; with no chore picked the request says "Not picked yet. Ask me."
+    The one thing still needed from a visitor with no email code (a way to write back) is asked in a big clear box.
+    A link ending in #free opens the form right away. Tested by tools/button.js: 144 of 144 presses sent.
   v6.8 (Dec 15, 2026, 4:10 AM ET): rounds 47-48. Checked inside the Claude viewer (no errors). Form sample address is
     you@yourbusiness.com; more room under the practice copy note.
   v6.7 (Dec 15, 2026, 4:03 AM ET): round 46. Staffing first line says "new worker forms" like its card. Master view headings read right
@@ -435,13 +439,13 @@ body.s2 #toMaster{display:none}
       <p class="pickd hide" id="pickd"></p>
       <p class="sub">One chore, set up for you. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
       <form class="ask" id="ask" novalidate>
-        <div class="ct">Tap the chore you want gone</div>
+        <div class="ct">Tap the chore you want gone <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
         <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
         <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
         <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-        <p class="err hide" id="err" role="alert">Tap a chore first.</p>
+        <p class="err hide" id="err" role="alert" style="font-size:16px;font-weight:800;color:#fff;border:2px solid #5cc8ff;border-radius:12px;padding:10px 12px;background:#0b1f4a"></p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
         <p class="note">One tap. <b>Randy gets it and emails you back.</b></p>
       </form>
@@ -567,7 +571,7 @@ body.s2 #toMaster{display:none}
     restaurant:'restaurant',cafe:'cafe',bakery:'bakery',food:'food',retail:'shop',store:'shop',shop:'shop',salon:'salon',accounting:'accounting',cpa:'accounting',bookkeeping:'bookkeeping',
     lawyer:'law',law:'law',realestate:'real estate','real':'real estate',property:'property',insurance:'insurance',office:'office',staffing:'staffing',recruiting:'staffing',staff:'staffing'},MYKIND='';
   var DEFK={hvac:'heating and air',home:'trade',land:'lawn care',office:'office',staff:'staffing',food:'food',shop:'shop or salon'};
-  var GAVE=false;hs.forEach(function(h){if(h==='master'){WANTM=true;return}if(KIND[h])MYKIND=KIND[h];h=ALIAS[h]||h;if(TR[h]){S.trade=h;GAVE=true}});
+  var GAVE=false,WANTF=false;hs.forEach(function(h){if(h==='free'){WANTF=true;return}if(h==='master'){WANTM=true;return}if(KIND[h])MYKIND=KIND[h];h=ALIAS[h]||h;if(TR[h]){S.trade=h;GAVE=true}});
   var MYTRADE=S.trade;
   var HASK=!!MYKIND;
   /* round 30: a plumber's link shows plumbing jobs, an electrician's shows electrical jobs (same 8 cards, their own words). */
@@ -785,6 +789,8 @@ body.s2 #toMaster{display:none}
     $('fChore').value=c||'';$('lChore').classList.toggle('hide',c!=='');
     if(c){$('pickd').textContent='\u2713 Your free job: '+label;$('pickd').classList.remove('hide')}else{$('pickd').classList.add('hide')}}
   $('go').addEventListener('click',function(){freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
+  /* v6.9: a link ending in #free opens the free-job form right away (used by the buttons on the other website pages). */
+  if(WANTF)setTimeout(function(){try{$('go').click()}catch(e){}},0);
   $('back').addEventListener('click',function(){show(1)});
 
   /* ---- free first job request (same as live v4.5) ---- */
@@ -1129,9 +1135,9 @@ body.s2 #toMaster{display:none}
   $('ask').addEventListener('submit',function(e){e.preventDefault();
     if(BUSY)return;
     var chore=$('fChore').value.trim(),name=$('fName').value.trim(),contact=$('fContact').value.trim();
-    if(!chore){$('err').textContent=$('picks').querySelector('.on')?'Tell us the chore in a few words.':'Tap a chore first.';$('err').classList.remove('hide');return}
+    /* v6.9: never block the button. No chore picked is fine: Randy asks which one. */
     if(!REAL){$('ask').classList.add('hide');$('practice').classList.remove('hide');try{$('practice').focus()}catch(e){}return}
-    if(!REF&&!contact){$('err').textContent='Add your email or phone so Randy can write back.';$('err').classList.remove('hide');$('fContact').focus();return}
+    if(!REF&&!contact){$('err').textContent='One thing first: type your email or phone in the box above, so Randy can write back.';$('err').classList.remove('hide');$('fContact').style.borderColor='#35f0a0';$('fContact').focus();try{$('fContact').scrollIntoView({block:'center'})}catch(e){}return}
     $('err').classList.add('hide');$('sent').classList.add('hide');
     if(!chore)chore='Not picked yet. Ask me.';
     var subj='Free first job request'+(name?' - '+name:'');
