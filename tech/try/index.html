@@ -19,6 +19,10 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v6.8 (Dec 15, 2026, 4:10 AM ET): rounds 47-48. Checked inside the Claude viewer (no errors). Form sample address is
+    you@yourbusiness.com; more room under the practice copy note.
+  v6.7 (Dec 15, 2026, 4:03 AM ET): round 46. Staffing first line says "new worker forms" like its card. Master view headings read right
+    ("your office", "your restaurant").
   v6.6 (Dec 15, 2026, 3:58 AM ET): round 45. Trades: Season reminders card (before winter and summer; plumber, electrician and
     roofer wording) replaces Job forms. A website link with no business in it now reads "Set up for your business".
   v6.5 (Dec 15, 2026, 3:49 AM ET): rounds 38-44. Fixes from 7 review seats: phone tester's 11 problems (full screen lists, form reuse, picked job,
@@ -435,7 +439,7 @@ body.s2 #toMaster{display:none}
         <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
         <label class="hide" id="lChore">Tell us the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>Your name and business <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
-        <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: pat@patsplumbing.com"></label>
+        <label id="lContact"><span id="tContact">Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert">Tap a chore first.</p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
@@ -846,10 +850,10 @@ body.s2 #toMaster{display:none}
     hvac:'Quote follow-ups, tune-up reminders and bill reminders go out by themselves. <b>Less paperwork at night.</b>',
     land:'Monthly bills, reminders and spring renewals go out by themselves. <b>Get your billing weekend back.</b>',
     office:'Paper chasing, status updates and due date reminders run by themselves. <b>Less falls through the cracks.</b>',
-    staff:'Timesheet reminders, client sign-off and new-hire forms run by themselves. <b>Less chasing on Friday.</b>',
+    staff:'Timesheet reminders, client sign-off and new worker forms run by themselves. <b>Less chasing on Friday.</b>',
     food:'Catering requests, follow-ups and supplier invoices get handled for you. <b>You stay in the kitchen.</b>',
     shop:'Reorder lists, special orders and the weekly numbers are done for you. <b>You stay with your clients.</b>'};
-  function paintJobs(){closeEx();paintKinds();var hk={law:'law office',property:'rental business',office:'office',restaurant:'restaurant',cafe:'cafe',bakery:'bakery',salon:'salon',shop:'shop'}[MYKIND];$('forYou').textContent='Set up for your '+(MASTER?DEFK[S.trade]+' business':(HASK?(hk||MYKIND+' business'):({hvac:'heating and air business',land:'lawn care business',office:'office',staff:'staffing business',food:'restaurant',home:(GAVE?'trade business':'business'),shop:'shop or salon'}[S.trade]||'business')));JOBS=SETS[S.trade]||SETS.home;$('subl').innerHTML=SUBL[S.trade]||SUBL.home;
+  function paintJobs(){closeEx();paintKinds();var hk={law:'law office',property:'rental business',office:'office',restaurant:'restaurant',cafe:'cafe',bakery:'bakery',salon:'salon',shop:'shop'}[MYKIND];$('forYou').textContent='Set up for your '+(((!MASTER)&&HASK)?(hk||MYKIND+' business'):({hvac:'heating and air business',land:'lawn care business',office:'office',staff:'staffing business',food:'restaurant',home:((GAVE||MASTER)?'trade business':'business'),shop:'shop or salon'}[S.trade]||'business'));JOBS=SETS[S.trade]||SETS.home;$('subl').innerHTML=SUBL[S.trade]||SUBL.home;
     $('jobs').innerHTML=JOBS.map(function(j,i){return '<button class="job'+(i===0&&!SEEN?' hint':'')+'" data-j="'+i+'" aria-label="'+j[1]+': see an example"><svg viewBox="0 0 24 24">'+IC[j[0]]+'</svg><span><b>'+j[1]+'</b><small>'+j[2]+'</small></span></button>'}).join('');
     $('picks').innerHTML=JOBS.map(function(j){return '<button type="button" data-c="'+j[3]+'">'+j[1]+'</button>'}).join('')+'<button type="button" data-c="">Something else</button>';}
   /* v5.5 rounds 21-30: an example under every card (Randy, Dec 15, 2:37 AM: "it should exactly show what the job looks like").
@@ -1119,7 +1123,7 @@ body.s2 #toMaster{display:none}
   /* v5.1: only the real website can reach the request counter. Anywhere else (the claude.ai preview,
      a saved file) is a practice copy: it says so and shows the success screen without sending anything. */
   var REAL=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
-  if(!REAL){var pn=document.createElement('p');pn.className='note';pn.innerHTML='<b>Practice copy.</b> Nothing is sent from this page.';$('ask').insertBefore(pn,$('ask').firstChild)}
+  if(!REAL){var pn=document.createElement('p');pn.className='note';pn.style.margin='0 0 12px';pn.innerHTML='<b>Practice copy.</b> Nothing is sent from this page.';$('ask').insertBefore(pn,$('ask').firstChild)}
   if(REF){$('tContact').innerHTML='A better email or phone for you <small>(you can skip this)</small>'}
   var BUSY=false;
   $('ask').addEventListener('submit',function(e){e.preventDefault();
