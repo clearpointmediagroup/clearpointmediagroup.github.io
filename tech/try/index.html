@@ -22,6 +22,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.8 (Dec 16, 2026, 12:33 AM ET): round 26, simplify. Tonight's numbers: 6 boxes -> 4 (reminders folded into "Sent for you";
+    "Typed by you" box removed, the map's done banner still says "You typed nothing").
   v7.7 (Dec 16, 2026, 12:30 AM ET): round 25, simplify (Randy: "keep cleaning, refining, and simplifying"). "A sample week" hidden
     (two "week" sections confused; the calculator stays); shorter fine print, done banner, free-job lines, box labels, password line.
   v7.6 (Dec 16, 2026, 12:27 AM ET): round 24. Email visitors: contact label reads plainly; "Got it" says where Randy writes back;
@@ -188,7 +190,7 @@ body.noscroll{overflow:hidden}
 .sec{display:flex;align-items:baseline;gap:8px;margin-top:16px;flex-wrap:wrap}
 .sec h2{font-size:19px;font-weight:800;color:var(--green)}
 .sec small{font-size:13px;color:var(--muted);font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
 .tile{text-align:left;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:10px 11px;min-height:78px;transition:box-shadow .3s,transform .15s}
 .tile:active{transform:scale(.97)}
 .tile b{display:block;font-size:clamp(24px,6.6vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.05}
@@ -358,7 +360,7 @@ body.s2 #toMaster{display:none}
   .grid{grid-template-columns:1.75fr 1fr}
   .under{grid-column:1/-1;grid-row:2}
   #feed{max-height:430px}
-  .tiles{grid-template-columns:repeat(6,1fr)}
+  .tiles{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:600px){.bar{flex-wrap:nowrap}.brand{font-size:13px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;min-width:0}
   .steps{padding:7px 2px 6px;margin-top:10px}.st b{width:24px;height:24px;font-size:13px}.st span{font-size:13px;margin-top:3px}
@@ -712,20 +714,18 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   /* ---- numbers ---- */
   var TILES=[
     ['req','Requests in','came in tonight',0,'blue'],
-    ['sent','Sent or saved','emails, reports, lists',0],
-    ['rem','Reminders sent','on the right day',0,'blue'],
-    ['ok','Waiting for your OK','or for its send date',0],
-    ['hrs','Hours of typing saved','Randy\'s guess',0],
-    ['typed','Typed by you','nothing tonight',0,'zero']
+    ['sent','Sent for you','emails, reminders, reports',0],
+    ['ok','Waiting for your OK','or for its send date',0,'blue'],
+    ['hrs','Hours of typing saved','Randy\'s guess',0]
   ];
   function paintTiles(){
     $('tiles').innerHTML=TILES.map(function(t){
-      var v=S.tiles[t[0]]||0;
+      var v=(S.tiles[t[0]]||0)+(t[0]==='sent'?(S.tiles.rem||0):0);
       var show=t[0]==='hrs'?(v/60).toFixed(1):String(v);
       return '<button class="tile '+(t[4]||'')+'" data-k="'+t[0]+'" id="t_'+t[0]+'"><b>'+show+'</b><span>'+t[1]+'</span><small>'+t[2]+'</small></button>'}).join('');
   }
   function paintBig(){var t=S.tiles;$('bign').innerHTML='<div><b>'+(t.sent||0)+'</b><span>Sent or saved</span></div><div><b>'+(t.rem||0)+'</b><span>Reminders</span></div><div><b>0</b><span>Typed by you</span></div>'}
-  function bump(k,add){S.tiles[k]=(S.tiles[k]||0)+add;paintTiles();paintBig();var b=$('t_'+k);if(b){b.classList.add('bump');setTimeout(function(){b&&b.classList.remove('bump')},700)}}
+  function bump(k,add){S.tiles[k]=(S.tiles[k]||0)+add;paintTiles();paintBig();var b=$('t_'+(k==='rem'?'sent':k));if(b){b.classList.add('bump');setTimeout(function(){b&&b.classList.remove('bump')},700)}}
   $('tiles').addEventListener('click',function(e){var b=e.target.closest('.tile');if(!b)return;touched();openTile(b.getAttribute('data-k'))});
 
   /* ---- week buckets ---- */
@@ -837,7 +837,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     $('sheet').classList.remove('hide')}
   function openTile(k){
     var T={req:['Requests in','Everything that came in tonight. Each one was added to your list.',function(e){return e.k==='in'}],
-      sent:['Sent or saved','Emails and reports sent from your own Gmail, and lists kept up for you.',function(e){return e.k==='out'||e.k==='rep'}],
+      sent:['Sent for you','Emails, reminders and reports sent from your own Gmail, and lists kept up for you.',function(e){return e.k==='out'||e.k==='rep'||e.k==='rem'}],
       rem:['Reminders','Polite reminders, sent on the right day. Nobody had to chase.',function(e){return e.k==='rem'}],
       ok:['Waiting for your OK','Ready, and waiting for your OK or for its send date. Nothing goes out early.',function(e){return e.k==='ok'}],
       hrs:['Hours of typing saved','Randy\'s guess at how long each job takes by hand. Yours may be different.',function(e){return !!e.min}],
