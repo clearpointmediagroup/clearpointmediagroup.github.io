@@ -22,6 +22,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.9 (Dec 16, 2026, 12:35 AM ET): round 28, simplify examples. Check line "Randy sets it up once. No list yet? He makes one."
+    (was 14 words); example foot "Your own words and prices go in." (the Sample tag at its top already says sample).
   v7.8 (Dec 16, 2026, 12:33 AM ET): round 26, simplify. Tonight's numbers: 6 boxes -> 4 (reminders folded into "Sent for you";
     "Typed by you" box removed, the map's done banner still says "You typed nothing").
   v7.7 (Dec 16, 2026, 12:30 AM ET): round 25, simplify (Randy: "keep cleaning, refining, and simplifying"). "A sample week" hidden
@@ -1096,7 +1098,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   };
   var LOOK={email:'What goes out',sheet:'What you get',report:'What you get',form:'What your client sees',clean:'Before and after',inbox:'What you get',domain:'Before and after'};
   function howHTML(hw,x){return '<p class="why">'+esc(hw[0])+'</p><div class="hw"><div class="hwt">How it works</div>'+
-    [['Starts',hw[1]],['By itself',hw[2]],['Your part',hw[3]]].map(function(r,i){return '<div class="hs"><i>'+(i+1)+'</i><span><b>'+r[0]+':</b> '+esc(r[1])+'</span></div>'}).join('')+'<div class="hs"><i>&#10003;</i><span>Randy sets this up once. No list or form yet? He makes it for you.</span></div></div><div class="hwt lk">'+(x.look||LOOK[x.t])+'</div>'}
+    [['Starts',hw[1]],['By itself',hw[2]],['Your part',hw[3]]].map(function(r,i){return '<div class="hs"><i>'+(i+1)+'</i><span><b>'+r[0]+':</b> '+esc(r[1])+'</span></div>'}).join('')+'<div class="hs"><i>&#10003;</i><span>Randy sets it up once. No list yet? He makes one.</span></div></div><div class="hwt lk">'+(x.look||LOOK[x.t])+'</div>'}
   function exHTML(x){
     var h='';
     if(x.t==='email'){h='<div class="em"><div class="emh"><b>From:</b> You &lt;you@yourbusiness.com&gt;<br><b>To:</b> '+esc(x.to)+'<br><b>Subject:</b> '+esc(x.subj)+'</div><div class="emb">'+x.lines.map(function(l){return '<p>'+esc(l)+'</p>'}).join('')+
@@ -1121,7 +1123,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     var after=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);cards[i].classList.add('sel');
     var d=document.createElement('div');d.className='exp';d.setAttribute('role','region');d.setAttribute('aria-label','Example: '+j[1]);
     d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Back to the jobs">&#8249; Back</button></div>'+swap(howHTML((HOW[S.trade]||HOW.home)[i],x))+swap(exHTML(x))+
-      '<button class="cta exgo">Get this job free &#8250;</button><button class="exnext">See the next example &#8250;</button><p class="tiny">Sample names. Your own words and prices go in.</p>';
+      '<button class="cta exgo">Get this job free &#8250;</button><button class="exnext">See the next example &#8250;</button><p class="tiny">Your own words and prices go in.</p>';
     cards[after].insertAdjacentElement('afterend',d);
     d.querySelector('.exx').addEventListener('click',closeEx);
     d.querySelector('.exgo').addEventListener('click',function(){pickJob(i)});
