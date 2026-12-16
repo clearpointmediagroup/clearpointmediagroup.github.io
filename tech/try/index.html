@@ -22,6 +22,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.10 (Dec 16, 2026, 12:36 AM ET): round 29, simplify first screen. Name line drops "ClearPoint Media Group" (the top bar says it);
+    on phones the second line (which repeats the card names) is hidden, so all 8 cards show sooner.
   v7.9 (Dec 16, 2026, 12:35 AM ET): round 28, simplify examples. Check line "Randy sets it up once. No list yet? He makes one."
     (was 14 words); example foot "Your own words and prices go in." (the Sample tag at its top already says sample).
   v7.8 (Dec 16, 2026, 12:33 AM ET): round 26, simplify. Tonight's numbers: 6 boxes -> 4 (reminders folded into "Sent for you";
@@ -369,7 +371,7 @@ body.s2 #toMaster{display:none}
   .chips{margin-top:8px}.grid{margin-top:10px}.maphead{font-size:13px;letter-spacing:.04em}}
 @media (max-width:600px){.job{padding:8px 8px 9px;min-height:0;gap:8px}.job svg{width:26px;height:26px;padding:5px}.job b{font-size:13.5px}.job small{font-size:13px}.jobs{gap:6px}}
 @media (max-width:380px){.tile span{font-size:13px}.week{gap:4px}.day{padding:7px 5px}.day strong{font-size:17px}}
-.by{font-size:15px;font-weight:600;color:var(--text);margin:6px 0 2px;line-height:1.35}.by .g{color:var(--green)}
+.by{font-size:15px;font-weight:600;color:var(--text);margin:6px 0 2px;line-height:1.35}.by .g{color:var(--green);white-space:nowrap}
 .nojs{margin:14px;padding:16px;border-radius:14px;background:#0b1f4a;box-shadow:0 0 0 2px #35f0a0 inset;color:#fff;font-size:17px;line-height:1.45;text-align:center}
 .nojs a{display:block;margin-top:10px;padding:14px;border-radius:12px;background:#35f0a0;color:#03231a;font-weight:800;text-decoration:none}
 .slow{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b1f4a;box-shadow:0 0 0 2px #5cc8ff inset;color:#fff;font-size:16px;line-height:1.45}
@@ -394,6 +396,7 @@ body.s2 #toMaster{display:none}
 .fsb{font-size:15px!important;min-height:40px}
 :focus-visible{outline:3px solid #35f0a0;outline-offset:2px}
 body.s2 #liveTag{display:none}
+@media (max-width:600px){#subl{display:none}}
 .gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -413,7 +416,7 @@ body.s2 #liveTag{display:none}
     <div class="top">
       <div>
         <h1>Your paperwork, <em>done and kept running.</em></h1>
-        <p class="by">Set up for you by <b>Randy Turner</b>, ClearPoint Media Group. <b class="g">Your first job is free.</b></p>
+        <p class="by">Set up for you by <b>Randy Turner</b>. <b class="g">Your first job is free.</b></p>
         <p class="sub" id="subl">Quotes, bills and the Monday numbers go out by themselves. <b>Less paperwork on the weekend.</b></p>
       </div>
     </div>
