@@ -22,6 +22,9 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.4 (Dec 15, 2026, 11:58 PM ET): rounds 16-18 (email + demo as one piece). Restaurant "Catering quotes" and staffing "Rate quotes"
+    say "Sent the same day, after your OK" (their examples wait for OK); rate-quote sample says "You tap OK". New #see link word opens
+    the first example at once (for email draft v1.6's "See what goes out" button; existing links unchanged).
   v7.3 (Dec 15, 2026, 11:24 PM ET): rounds 11-15. Contact box no longer forces the email keyboard (phone numbers typed easily);
     bright green focus ring; the sample night starts once a third of the map shows (short laptop screens never started it); share picture for texts and Facebook (og.png); page description says "sent with your OK"; shop reorder sample uses supplier names, not "Vendor A".
   v7.2 (Dec 15, 2026, 10:37 PM ET): Randy: an obvious Back button on every screen. Client view (from master) has a big
@@ -639,7 +642,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     restaurant:'restaurant',cafe:'cafe',bakery:'bakery',food:'food',retail:'shop',store:'shop',shop:'shop',salon:'salon',accounting:'accounting',cpa:'accounting',bookkeeping:'bookkeeping',
     lawyer:'law',law:'law',realestate:'real estate','real':'real estate',property:'property',insurance:'insurance',office:'office',staffing:'staffing',recruiting:'staffing',staff:'staffing'},MYKIND='';
   var DEFK={hvac:'heating and air',home:'trade',land:'lawn care',office:'office',staff:'staffing',food:'food',shop:'shop or salon'};
-  var GAVE=false,WANTF=false;hs.forEach(function(h){if(h==='free'){WANTF=true;return}if(h==='master'){WANTM=true;return}if(KIND[h])MYKIND=KIND[h];h=ALIAS[h]||h;if(TR[h]){S.trade=h;GAVE=true}});
+  var GAVE=false,WANTF=false;var WANTS=false;hs.forEach(function(h){if(h==='see'){WANTS=true;return}if(h==='free'){WANTF=true;return}if(h==='master'){WANTM=true;return}if(KIND[h])MYKIND=KIND[h];h=ALIAS[h]||h;if(TR[h]){S.trade=h;GAVE=true}});
   var MYTRADE=S.trade;
   var HASK=!!MYKIND;
   /* round 30: a plumber's link shows plumbing jobs, an electrician's shows electrical jobs (same 8 cards, their own words). */
@@ -881,6 +884,8 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   $('go').addEventListener('click',function(){if(BUSY){show(2);return}freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
   /* v6.9: a link ending in #free opens the free-job form right away (used by the buttons on the other website pages). */
   if(WANTF)setTimeout(function(){try{$('go').click()}catch(e){}},0);
+  /* v7.4: a link with #see (email button "See what goes out") opens the first example right away, so the owner sees what goes out. */
+  if(WANTS&&!WANTF)setTimeout(function(){try{openEx(0);var x=$('forYou');if(x)x.scrollIntoView({block:'start'})}catch(e){}},50);
   $('back').addEventListener('click',function(){show(1)});$('back2').addEventListener('click',function(){show(1)});
 
   /* ---- free first job request (same as live v4.5) ---- */
@@ -919,13 +924,13 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     staff:[['bell','Timesheet reminders','No chasing on Friday','Timesheet reminders'],
       ['form','Timesheets in one place','Every sheet lands in one list','Timesheets into one sheet'],
       ['doc','Weekly invoices','Made from the hours','Weekly invoices sent for me'],
-      ['swap','Rate quotes','Sent the same day','Rate quotes sent for me'],
+      ['swap','Rate quotes','Sent the same day, after your OK','Rate quotes sent for me'],
       ['mail','New worker forms','See whose papers are missing','New worker form'],
       ['broom','Candidate list cleanup','Doubles taken out','Clean up my candidate list'],
       ['chart','Monday report','Hours, billed, owed','A weekly report by email'],
       ['at','Email setup','Your own business name','Business email and domain setup']],
     food:[['mail','Catering requests','All in one list','Catering requests into one list'],
-      ['doc','Catering quotes','Sent the same day','Catering quotes sent for me'],
+      ['doc','Catering quotes','Sent the same day, after your OK','Catering quotes sent for me'],
       ['swap','Supplier orders','Emailed every week','Supplier order emails'],
       ['chart','Sales report','Every Monday','A weekly sales report by email'],
       ['form','Staff schedule','Emailed to the crew','Staff schedule emailed each week'],
@@ -995,7 +1000,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
       E('Ray Kim','Timesheet due by 5 PM today',['Hi Ray,','Please send your hours for this week by 5 PM.'],[['Week','Dec 7 to Dec 11'],['Site','Carter Warehouse']],'Send my hours','Goes to every worker who has not sent hours. Stops when they do.'),
       SH('Timesheets, week of Dec 7',['Worker','Site','Hours','In?'],[['Luis Ortega','Carter Warehouse','40','Yes'],['Mia Chen','Front desk, Kim Co.','32','Yes'],['Ray Kim','Carter Warehouse','—','Asked']],'Every timesheet lands in one list. You see who is missing at a glance.'),
       E('Carter Warehouse','Invoice for week of Dec 7',['Hi,','Here is this week\'s invoice.'],[['Luis Ortega, 40 hrs x $25','$1,000'],['Ray Kim, 38 hrs x $25','$950'],['Total','$1,950']],'','Made from the timesheets and sent Friday afternoon. No retyping.'),
-      E('Kim Co.','Rate quote: front desk temp',['Hi,','Thanks for asking. Here is the rate.'],[['Front desk temp, per hour','$24.50'],['Start','Monday']],'Yes, send someone','Sent the same day they ask, from your rate sheet.'),
+      E('Kim Co.','Rate quote: front desk temp',['Hi,','Thanks for asking. Here is the rate.'],[['Front desk temp, per hour','$24.50'],['Start','Monday']],'Yes, send someone','Ready the same day they ask, from your rate sheet. You tap OK and it goes.'),
       FM('New worker form',[['Name','Dana Brooks'],['Start date','Dec 18'],['Papers in','2 of 3']],['Dec 15','Dana Brooks','Dec 18','Missing 1 paper'],'New workers fill it before day one. Their row lands in your sheet.'),
       CL(['Mia Chen · 555-0119 · front desk','mia chen · 5550119 · Front Desk','Ray Kim · no number','Ray Kim · 555-0187'],['Mia Chen · 555-0119 · Front desk','Ray Kim · 555-0187'],'Doubles taken out, numbers written the same way, dead rows marked.'),
       RP('Your Monday report',[['426','hours'],['$10,650','billed'],['$1,950','still owed',1]],[['Carter Warehouse',100,'$5,600'],['Kim Co.',60,'$3,100'],['Brooks Dental',30,'owes $1,950',1]],'Every Monday at 7 AM: hours, billed, still owed.'),
