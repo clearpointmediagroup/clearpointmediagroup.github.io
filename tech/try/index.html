@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClearPoint demo: your office, running by itself</title>
 <meta property="og:title" content="Your paperwork, done and kept running">
-<meta property="og:description" content="Quotes, bills, reminders and reports that go out by themselves. Set up and kept running by Randy Turner. Your first job is free.">
-<meta name="description" content="Quotes, bills, reminders and reports that go out by themselves. Set up and kept running by Randy Turner. Your first job is free.">
+<meta property="og:description" content="Quotes, bills, reminders and reports made for you, sent with your OK. Set up and kept running by Randy Turner. Your first job is free.">
+<meta property="og:image" content="https://clearpointmediagroup.github.io/tech/try/og.png">
+<meta property="og:url" content="https://clearpointmediagroup.github.io/tech/try/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Quotes, bills, reminders and reports made for you, sent with your OK. Set up and kept running by Randy Turner. Your first job is free.">
 <meta name="claude:search" content="A one-screen live demo from ClearPoint Media Group, remote tech help for small business. Cards show the jobs set up for you (quotes, reminders, reports, forms, list cleanup, email setup). A navy town map at night with the owner's office in the middle: requests fly in, quotes, bills and reminders fly out, money flies back, and big tappable numbers count up. It ends on a free first job request. No prices. Sample names and numbers are made up.">
 <!--
   CPMG_LiveBoard_Demo.html
@@ -19,6 +22,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.3 (Dec 15, 2026, 11:24 PM ET): rounds 11-15. Contact box no longer forces the email keyboard (phone numbers typed easily);
+    bright green focus ring; the sample night starts once a third of the map shows (short laptop screens never started it); share picture for texts and Facebook (og.png); page description says "sent with your OK"; shop reorder sample uses supplier names, not "Vendor A".
   v7.2 (Dec 15, 2026, 10:37 PM ET): Randy: an obvious Back button on every screen. Client view (from master) has a big
     "Back to all business types" bar; examples, number lists and full screen say "Back" (were "Close"), all big and bright.
   v7.1 (Dec 15, 2026, 10:33 PM ET): Randy: the business-type row scrolled sideways, so the types on the right were hidden. It now wraps, all 7 show.
@@ -373,6 +378,7 @@ body.s2 #toMaster{display:none}
 .sheet h3 button{font-size:16px;min-height:44px;padding:8px 16px;color:#fff;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset}
 .exx{font-size:16px!important;color:#fff!important;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset!important}
 .fsb{font-size:15px!important;min-height:40px}
+:focus-visible{outline:3px solid #35f0a0;outline-offset:2px}
 .gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -496,7 +502,7 @@ body.s2 #toMaster{display:none}
         <div class="picks" id="picks" role="group" aria-label="Pick a job"></div>
         <label class="hide" id="lChore">Tell me the job<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>&#9998; Type your name and business here <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
-        <label id="lContact"><span id="tContact">&#9998; Type your email or phone here, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
+        <label id="lContact"><span id="tContact">&#9998; Type your email or phone here, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert" style="font-size:16px;font-weight:800;color:#fff;border:2px solid #5cc8ff;border-radius:12px;padding:10px 12px;background:#0b1f4a"></p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
@@ -1185,7 +1191,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
         (function(){var r=pick('food','List cleanup');r[1]='Guest list cleanup';r[3]='Clean up my guest list';r[5]=H_CLEAN('So your guest emails from five places become one clean list.');return r})()],
       shop:[
         ['chart','Reorder list','What is running low','A reorder list by email',
-          SH('Running low',['Item','Left','Order from'],[['Hand cream','2','Vendor A'],['Gift wrap','1','Vendor B'],['Candles','3','Vendor A']],''),
+          SH('Running low',['Item','Left','Order from'],[['Hand cream','2','Bloom Supply'],['Gift wrap','1','Paper Wrap Co.'],['Candles','3','Bloom Supply']],''),
           ['So you order before you run out.','You save your register\'s stock file to one folder.','Low items are listed by vendor and emailed to you.','You check it and place the orders.']],
         pick('shop','Special orders'),
         ['doc','Stylist pay sheet','No calculator','A weekly pay sheet for stylists',
@@ -1269,7 +1275,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   function startWhenSeen(){
     if(RM)[].forEach.call(document.querySelectorAll('#map animate,#map animateTransform'),function(a){a.remove()});
     if(!('IntersectionObserver' in window)){STARTED=true;play();return}
-    prep();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6&&!STARTED){STARTED=true;io.disconnect();play()}})},{threshold:[0,.6,1]});
+    prep();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=(innerWidth>=900?.12:.35)&&!STARTED){STARTED=true;io.disconnect();play()}})},{threshold:[0,.12,.2,.35,.6,1],rootMargin:'0px 0px -110px 0px'});
     io.observe($('map'))}
   var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(OPEN>=0)openEx(OPEN,true);if(layout()){if(STARTED)play();else prep()}},300)});
   setMode(MASTER);
