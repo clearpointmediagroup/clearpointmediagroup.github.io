@@ -10,7 +10,7 @@
 <meta name="claude:search" content="A one-screen live demo from ClearPoint Media Group, remote tech help for small business. Cards show the jobs set up for you (quotes, reminders, reports, forms, list cleanup, email setup). A navy town map at night with the owner's office in the middle: requests fly in, quotes, bills and reminders fly out, money flies back, and big tappable numbers count up. It ends on a free first job request. No prices. Sample names and numbers are made up.">
 <!--
   CPMG_LiveBoard_Demo.html
-  Version v5.4 · Dec 15, 2026, 2:38 AM ET · Claude for Randy Turner (CPMG)
+  Version v7.0 · Dec 15, 2026, 10:25 PM ET · Claude for Randy Turner (CPMG)
   WHAT IT IS: the prospect demo rebuilt with the same feel as Randy's live sender screen
   (navy map, one computer in the middle, winged mail flying out and back, a live light,
   big numbers you can tap for the list behind them). Here the computer is the OWNER's office.
@@ -19,6 +19,11 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.0 (Dec 15, 2026, 10:25 PM ET): 10 critic rounds (thread "Improve prospect demo, Opus restart"; log in
+    /mnt/project-files/demo/ten-rounds/CPMG_Demo_10Rounds_Log.md). Randy Turner named on the first screen; slow send never says
+    "did not go through"; email fallback if the code fails; d (watched) only after a real tap; all text 13 px+; the night waits
+    until the map is on screen; "Sent the same night, after your OK"; office kinds in their own words; real-estate link fixed;
+    reduce-motion; new: "Your week, roughly", "Send this page to someone", master "Copy this client link".
   v6.14 (Dec 15, 2026, 8:08 AM ET): Randy decided (8:04 AM): no passwords ever; setup is done with the owner on a Google Meet
     while they stay signed in and say OK to each change. The free-job screen now says so.
   v6.13 (Dec 15, 2026, 7:47 AM ET): Randy: the name and email boxes were not obvious. They are now white boxes with a
@@ -82,30 +87,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* top bar, like the sender screen */
 .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0 8px}
-.brand{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-right:auto}
 .brand i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.live{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--green);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset}
+.live{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--green);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,240,160,.8)}70%{box-shadow:0 0 0 9px rgba(53,240,160,0)}100%{box-shadow:0 0 0 0 rgba(53,240,160,0)}}
-.tbtn{white-space:nowrap;flex:none;font-size:12.5px;font-weight:800;color:var(--lb);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:32px}
+.tbtn{white-space:nowrap;flex:none;font-size:13px;font-weight:800;color:var(--lb);padding:6px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:32px}
 .tbtn:active{transform:scale(.97)}
 
 /* head */
-.kick{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.kick{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 h1{font-size:clamp(27px,7.6vw,46px);line-height:1.07;font-weight:800;letter-spacing:-.02em;margin-top:4px}
 h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,.45)}
 .sub{font-size:clamp(14.5px,3.9vw,18px);line-height:1.38;color:var(--muted);margin-top:6px;font-weight:600}
 .sub b{color:var(--text)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset}
+.chips button{flex:none;font-size:13px;font-weight:700;color:var(--muted);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset}
 .chips button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
 
 /* stepper, like Resting / Waiting / Sending / Done */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:9px 4px 8px;position:relative}
 .st{text-align:center;position:relative}
 .st b{display:grid;place-items:center;width:28px;height:28px;margin:0 auto;border-radius:50%;font-size:13px;font-weight:800;color:var(--dim);box-shadow:0 0 0 1.6px var(--line) inset;transition:all .3s;background:var(--navy)}
-.st span{display:block;font-size:12px;font-weight:800;color:var(--dim);margin-top:4px;transition:color .3s}
+.st span{display:block;font-size:13px;font-weight:800;color:var(--dim);margin-top:4px;transition:color .3s}
 .st.on b{background:var(--green);color:#03231a;box-shadow:0 0 0 4px rgba(53,240,160,.18),0 0 16px rgba(53,240,160,.6)}
 .st.on span{color:var(--green)}
 .st.did b{color:var(--lb);box-shadow:0 0 0 1.6px var(--lb) inset}
@@ -115,7 +120,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 .under{display:block;min-width:0}.grid>*{min-width:0}.under .chips{margin-top:6px}
 .mapbox{position:relative;background:linear-gradient(180deg,#0a1c44,#061230);border-radius:18px;box-shadow:0 0 0 1.5px var(--lb),0 0 26px rgba(92,200,255,.18);overflow:hidden}
-.maphead{position:absolute;left:12px;top:9px;right:12px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lb);pointer-events:none}
+.maphead{position:absolute;left:12px;top:9px;right:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--lb);pointer-events:none}
 .maphead em{font-style:normal;margin-left:auto;color:var(--muted);letter-spacing:.02em;text-transform:none;font-weight:700}
 #map{display:block;width:100%;height:auto}
 .mtx{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:800}
@@ -125,7 +130,7 @@ h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,
 .house.owe .hb{fill:#123a6e}
 .maphead{right:120px;white-space:nowrap}
 @media (max-width:600px){.maphead .ph{display:none}}
-.fsb{position:absolute;right:8px;top:6px;z-index:3;font-size:12px;font-weight:800;color:var(--green);padding:6px 10px;border-radius:999px;background:rgba(7,22,52,.9);box-shadow:0 0 0 1.5px var(--green) inset;min-height:30px}
+.fsb{position:absolute;right:8px;top:6px;z-index:3;font-size:13px;font-weight:800;color:var(--green);padding:6px 10px;border-radius:999px;background:rgba(7,22,52,.9);box-shadow:0 0 0 1.5px var(--green) inset;min-height:30px}
 .mapbox.big{position:fixed;inset:0;z-index:50;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;background:#061230}
 .mapbox.big{flex-direction:column}
 .mapbox.big #map{width:100%;flex:1;min-height:0;height:auto;margin-top:38px}
@@ -137,22 +142,22 @@ body.noscroll{overflow:hidden}
 @media (max-height:480px){.mapbox.big .bign div{padding:4px 10px;display:flex;align-items:baseline;gap:8px}.mapbox.big .bign b{font-size:17px}}
 .bign div{background:rgba(11,31,74,.92);border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 10px}
 .bign b{display:block;font-size:22px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
-.bign span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.bign span{display:block;font-size:13px;font-weight:700;color:var(--muted)}
 .done{position:absolute;inset:auto 10px 10px 10px;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(7,22,52,.94);box-shadow:0 0 0 1.5px var(--green) inset,0 0 18px rgba(53,240,160,.3);opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none}
 .done.on{opacity:1;transform:none;pointer-events:auto}
 .done b{display:block;color:var(--green);font-size:15px}
-.done small{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.done small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .done button{margin-left:auto;flex:none}
 
 /* what just happened (like "What came back") */
 .feed{background:var(--panel);border-radius:16px;box-shadow:0 0 0 1px var(--line) inset;padding:11px 12px}
-.ft{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px}
+.ft{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:8px}
 .ft em{font-style:normal;margin-left:auto;color:var(--dim);text-transform:none;letter-spacing:0;font-weight:700}
 #feed{list-style:none;margin-top:7px}
 #feed li{display:grid;grid-template-columns:62px 22px 1fr;align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.3;animation:slide .45s ease}
 #feed li:first-child{border-top:0}
-#feed time{font-size:12px;color:var(--dim);font-weight:800;font-variant-numeric:tabular-nums}
-#feed i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+#feed time{font-size:13px;color:var(--dim);font-weight:800;font-variant-numeric:tabular-nums}
+#feed i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
 #feed i.in{color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset}
 #feed i.out{color:var(--green);box-shadow:0 0 0 1.5px var(--green) inset}
 #feed i.pay{background:var(--green);color:#03231a}
@@ -164,14 +169,14 @@ body.noscroll{overflow:hidden}
 /* numbers, like the Results tiles */
 .sec{display:flex;align-items:baseline;gap:8px;margin-top:16px;flex-wrap:wrap}
 .sec h2{font-size:19px;font-weight:800;color:var(--green)}
-.sec small{font-size:12.5px;color:var(--muted);font-weight:600}
+.sec small{font-size:13px;color:var(--muted);font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .tile{text-align:left;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1px var(--line) inset;padding:10px 11px;min-height:78px;transition:box-shadow .3s,transform .15s}
 .tile:active{transform:scale(.97)}
 .tile b{display:block;font-size:clamp(24px,6.6vw,32px);font-weight:800;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums;line-height:1.05}
 .tile.blue b{color:var(--lb)}
-.tile span{display:block;font-size:12.5px;font-weight:800;color:var(--text);margin-top:3px;line-height:1.2}
-.tile small{display:block;font-size:12px;font-weight:600;color:var(--dim);margin-top:2px}
+.tile span{display:block;font-size:13px;font-weight:800;color:var(--text);margin-top:3px;line-height:1.2}
+.tile small{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-top:2px}
 .tile.bump{box-shadow:0 0 0 1.8px var(--green) inset,0 0 18px rgba(53,240,160,.35)}
 .tile.zero{box-shadow:0 0 0 1.5px var(--green) inset}
 
@@ -183,7 +188,7 @@ body.noscroll{overflow:hidden}
 .job svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:#0e3a3a;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .job:nth-child(even) svg{background:#0d3460;stroke:var(--lb)}
 .job b{display:block;font-size:14.5px;font-weight:800;line-height:1.2}
-.job small{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:2px}
+.job small{display:block;font-size:13px;font-weight:600;color:var(--muted);line-height:1.3;margin-top:2px}
 @media (min-width:900px){.jobs{grid-template-columns:repeat(4,minmax(0,1fr))}.job b{font-size:15.5px}.job small{font-size:13px}}
 
 /* v6.0: an example under every card */
@@ -193,10 +198,10 @@ body.noscroll{overflow:hidden}
 .exp>*{max-width:560px;margin-left:auto;margin-right:auto}
 .exh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .exh b{font-size:16.5px;font-weight:800;color:var(--green)}
-.smp{font-size:12px;font-weight:800;color:var(--lb);padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1.3px var(--lb) inset;text-transform:uppercase;letter-spacing:.06em}
+.smp{font-size:13px;font-weight:800;color:var(--lb);padding:2px 8px;border-radius:999px;box-shadow:0 0 0 1.3px var(--lb) inset;text-transform:uppercase;letter-spacing:.06em}
 .exx{margin-left:auto;flex:none;height:44px;padding:0 12px;border-radius:999px;font-size:14px;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset;font-weight:800}
 .em,.xs{background:#eef4ff;color:#0b1f4a;border-radius:10px;overflow:hidden;font-weight:600}
-.emh{background:#d6e4fb;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#2c4577;word-break:break-word}
+.emh{background:#d6e4fb;padding:8px 11px;font-size:13px;line-height:1.5;color:#2c4577;word-break:break-word}
 .emh b{color:#0b1f4a}
 .emb{padding:9px 11px 11px;font-size:14px;line-height:1.4}
 .emb p{margin-top:4px}
@@ -205,12 +210,12 @@ body.noscroll{overflow:hidden}
 .er:first-child{border-top:0}.er b{text-align:right;font-weight:800}
 .er.tot{background:#d6e4fb}
 .ebtn{display:inline-block;margin-top:9px;background:#19c37d;color:#03231a;font-weight:800;font-size:13.5px;padding:7px 14px;border-radius:8px}
-.esig{color:#3d5687;font-size:12.5px;margin-top:8px}
+.esig{color:#3d5687;font-size:13px;margin-top:8px}
 .xst{background:#19c37d;color:#03231a;font-weight:800;font-size:13.5px;padding:7px 10px;display:flex;justify-content:space-between;gap:8px}
-.xst small{font-weight:700;font-size:12px}
-.xsg{display:grid;font-size:12.5px}
+.xst small{font-weight:700;font-size:13px}
+.xsg{display:grid;font-size:13px}
 .xsg span{padding:6px 6px;border-top:1px solid #d6e4fb;border-left:1px solid #d6e4fb;overflow-wrap:anywhere;line-height:1.25}
-.xsg .hd{font-weight:800;background:#d6e4fb;font-size:12px}
+.xsg .hd{font-weight:800;background:#d6e4fb;font-size:13px}
 .xsg .new{background:#c9f7e3;font-weight:800}
 .fin{animation:fin .5s ease both}
 @keyframes fin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -218,7 +223,7 @@ body.noscroll{overflow:hidden}
 .xk div{background:#d6e4fb;border-radius:8px;padding:7px 4px;text-align:center}
 .xk b{display:block;font-size:17px;font-weight:800;color:#0b6b47}
 .xk .o b{color:#1f4fa3}
-.xk span{font-size:12px;color:#2c4577}
+.xk span{font-size:13px;color:#2c4577}
 .xb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:7px;font-size:13px}
 .xb i{height:8px;background:#d6e4fb;border-radius:9px;overflow:hidden}
 .xb u{display:block;height:100%;background:#19c37d;border-radius:9px}
@@ -226,29 +231,29 @@ body.noscroll{overflow:hidden}
 .xb span:last-child{font-weight:800;text-align:right}
 .phn{background:#eef4ff;color:#0b1f4a;border-radius:14px;padding:10px 11px 12px;max-width:300px;margin:0 auto;border:3px solid #1f3d7a;font-weight:600}
 .pht{font-weight:800;font-size:15px}
-.phn label{display:block;font-size:12px;color:#2c4577;margin-top:7px}
+.phn label{display:block;font-size:13px;color:#2c4577;margin-top:7px}
 .phn label span{display:block;background:#fff;border:1.5px solid #b9cdf0;border-radius:7px;padding:6px 8px;color:#0b1f4a;font-size:14px;margin-top:2px}
 .arw{text-align:center;color:var(--green);font-weight:800;font-size:13px;margin:7px 0}
 .xc>div:not(.arw){border-radius:10px;padding:8px 10px;font-weight:600}
 .xc>div:first-child{background:#0a1838;box-shadow:0 0 0 1.5px var(--line) inset;color:var(--muted)}
 .xc>div:last-child{background:#eef4ff;color:#0b1f4a}
-.xc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-bottom:3px}
+.xc b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;margin-bottom:3px}
 .xc b.bad{color:var(--lb)}.xc b.good{color:#0b6b47}
 .xc span{display:block;font-size:13.5px;padding:3px 0;overflow-wrap:anywhere}
 .xc span.bg2{font-size:18px;font-weight:800}
 .xi{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;align-items:center;padding:6px 0;border-top:1px solid #d6e4fb;font-size:13px}
 .xi:first-child{border-top:0}
-.xi em{grid-row:1/3;font-style:normal;font-size:12px;font-weight:800;background:#c9f7e3;color:#0b6b47;padding:3px 8px;border-radius:999px;min-width:92px;text-align:center}
+.xi em{grid-row:1/3;font-style:normal;font-size:13px;font-weight:800;background:#c9f7e3;color:#0b6b47;padding:3px 8px;border-radius:999px;min-width:92px;text-align:center}
 .xi b,.xi span{grid-column:2}
 .xn{font-size:13.5px;line-height:1.4;font-weight:700;color:var(--text);margin-top:9px}
 .exp .cta{margin-top:10px;min-height:48px;font-size:16px;animation:none}
-.exp .tiny{font-size:12px}
+.exp .tiny{font-size:13px}
 
-.mbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:12px;font-size:12.5px;font-weight:600;color:var(--muted);box-shadow:0 0 0 1.5px var(--lb) inset}
+.mbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:7px 10px;border-radius:12px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:0 0 0 1.5px var(--lb) inset}
 .mbar b{color:var(--lb)}.mbar button{margin-left:auto}
 body.pro .mbar,body.pro #chips,body.pro .kinds{display:none}
-.kinds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.kinds button{font-size:12.5px;font-weight:800;color:var(--lb);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:34px}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.kinds button{font-size:13px;font-weight:800;color:var(--lb);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--lb) inset;min-height:34px}
 .job{position:relative}
 .job::after{content:"\25BE";position:absolute;right:8px;bottom:5px;font-size:13px;color:var(--lb);opacity:.9}
 .job.sel::after{content:"\25B4";color:var(--green)}
@@ -258,23 +263,23 @@ body.pro .mbar,body.pro #chips,body.pro .kinds{display:none}
 body.exopen .foot{display:none}
 .why{font-size:15.5px;line-height:1.35;font-weight:800;color:var(--text)}
 .hw{margin-top:8px;margin-bottom:2px;background:#0a1838;border-radius:10px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 10px 9px}
-.hwt{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--lb)}
+.hwt{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--lb)}
 .hwt.lk{margin-top:10px;margin-bottom:5px}
 .hs{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:14px;line-height:1.35;font-weight:600;color:var(--muted)}
-.hs i{flex:none;font-style:normal;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green);color:#03231a;margin-top:1px}
+.hs i{flex:none;font-style:normal;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--green);color:#03231a;margin-top:1px}
 .hs b{color:var(--text)}
 body.s2 #toMaster{display:none}
 /* week buckets */
 .week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
 .day{background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 8px 9px}
-.day b{display:block;font-size:12.5px;font-weight:800}
+.day b{display:block;font-size:13px;font-weight:800}
 .day strong{display:block;font-size:20px;font-weight:800;color:var(--green);margin-top:2px;font-variant-numeric:tabular-nums}
 .day i{display:block;height:5px;border-radius:9px;background:#081838;margin-top:5px;overflow:hidden}
 .day i u{display:block;height:100%;width:100%;background:var(--green2);border-radius:9px}
-.day small{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.day small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
 .day.now{box-shadow:0 0 0 1.8px var(--green) inset,0 0 14px rgba(53,240,160,.25)}
 .day.now i u{background:repeating-linear-gradient(45deg,var(--green2) 0 6px,#2ad895 6px 12px);transition:width .5s}
-.fine{font-size:12px;color:var(--dim);font-weight:600;margin-top:8px;line-height:1.4}
+.fine{font-size:13px;color:var(--dim);font-weight:600;margin-top:8px;line-height:1.4}
 
 /* sticky call to action */
 .foot{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(5,13,36,0),rgba(5,13,36,.94) 28%);}
@@ -282,7 +287,7 @@ body.s2 #toMaster{display:none}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:16px;background:linear-gradient(180deg,#4dfbb3,#19c37d);color:#03231a;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px var(--green),0 0 26px rgba(53,240,160,.45);animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 3px var(--navy),0 0 0 4.5px var(--green),0 0 38px rgba(53,240,160,.7)}}
 .cta[disabled]{opacity:.7;animation:none}
-.tiny{text-align:center;font-size:12px;color:var(--dim);margin-top:6px;font-weight:600}
+.tiny{text-align:center;font-size:13px;color:var(--dim);margin-top:6px;font-weight:600}
 
 /* drill-down, like tapping a Results number */
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(3,8,22,.72);display:flex;align-items:flex-end;justify-content:center}
@@ -293,8 +298,8 @@ body.s2 #toMaster{display:none}
 .sheet ul{list-style:none;margin-top:10px}
 .sheet li{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-weight:600}
 .sheet li.one{display:block}
-.sheet li time{font-size:12px;color:var(--dim);font-weight:800}
-.sheet li em{font-style:normal;font-size:12px;font-weight:800;color:var(--green)}
+.sheet li time{font-size:13px;color:var(--dim);font-weight:800}
+.sheet li em{font-style:normal;font-size:13px;font-weight:800;color:var(--green)}
 
 /* free first job screen (same request as live v4.5) */
 .scr{display:none}.scr.on{display:block}
@@ -303,7 +308,7 @@ body.s2 #toMaster{display:none}
 .narrow{max-width:560px;margin:0 auto}
 .pickd{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;font-weight:800;color:var(--green);padding:8px 13px;border-radius:999px;box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.25)}
 .ask{display:block;margin-top:14px;padding:12px 13px 13px;background:var(--panel);border-radius:16px;box-shadow:0 0 0 1.5px var(--green),0 0 22px rgba(53,240,160,.2)}
-.ask .ct{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.ask .ct{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .picks button{font-size:13px;font-weight:700;color:var(--muted);padding:8px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset;min-height:36px}
 .picks button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
@@ -313,7 +318,7 @@ body.s2 #toMaster{display:none}
 .ask input:focus,.ask textarea:focus{outline:none;border-color:#5cc8ff;box-shadow:0 0 0 4px rgba(92,200,255,.45)}
 .ask textarea::placeholder,.ask input::placeholder{color:#5a6b8c;font-weight:500}
 .ask .cta{margin-top:14px}
-.note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}.note b{color:var(--text)}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}.note b{color:var(--text)}
 .err{font-size:13px;font-weight:700;color:var(--lb);margin-top:8px}
 .sent{margin-top:14px;padding:12px 13px;border-radius:14px;font-size:14px;line-height:1.45;color:var(--muted);box-shadow:0 0 0 1.5px var(--green) inset,0 0 14px rgba(53,240,160,.2)}
 .sent b{display:block;color:var(--green);font-size:15.5px;margin-bottom:3px}
@@ -321,7 +326,7 @@ body.s2 #toMaster{display:none}
 .sent.got{font-size:15px}.sent.got b{font-size:18px}
 .copy{display:inline-block;text-decoration:none;margin:8px 6px 0 0;font-size:13px;font-weight:800;color:var(--lb);padding:7px 12px;border-radius:10px;box-shadow:0 0 0 1.5px var(--lb) inset}
 .next{margin-top:14px;padding:10px 13px;background:var(--panel);border-radius:14px;box-shadow:0 0 0 1.5px var(--line) inset}
-.next .ct{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lb)}
+.next .ct{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lb)}
 .how{margin-top:4px;font-size:14.5px;line-height:1.4;font-weight:700}
 .how span{display:flex;gap:9px;align-items:flex-start;margin-top:7px}
 .how b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--lb);box-shadow:0 0 0 1.8px var(--lb),0 0 10px rgba(92,200,255,.35)}
@@ -337,14 +342,34 @@ body.s2 #toMaster{display:none}
   #feed{max-height:430px}
   .tiles{grid-template-columns:repeat(6,1fr)}
 }
-@media (max-width:600px){.bar{flex-wrap:nowrap}.brand{font-size:12px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;min-width:0}
-  .steps{padding:7px 2px 6px;margin-top:10px}.st b{width:24px;height:24px;font-size:12px}.st span{font-size:12px;margin-top:3px}
-  .chips{margin-top:8px}.grid{margin-top:10px}.maphead{font-size:12px;letter-spacing:.04em}}
-@media (max-width:600px){.job{padding:8px 8px 9px;min-height:0;gap:8px}.job svg{width:26px;height:26px;padding:5px}.job b{font-size:13.5px}.job small{font-size:12px}.jobs{gap:6px}}
-@media (max-width:380px){.tile span{font-size:12px}.week{gap:4px}.day{padding:7px 5px}.day strong{font-size:17px}}
+@media (max-width:600px){.bar{flex-wrap:nowrap}.brand{font-size:13px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;min-width:0}
+  .steps{padding:7px 2px 6px;margin-top:10px}.st b{width:24px;height:24px;font-size:13px}.st span{font-size:13px;margin-top:3px}
+  .chips{margin-top:8px}.grid{margin-top:10px}.maphead{font-size:13px;letter-spacing:.04em}}
+@media (max-width:600px){.job{padding:8px 8px 9px;min-height:0;gap:8px}.job svg{width:26px;height:26px;padding:5px}.job b{font-size:13.5px}.job small{font-size:13px}.jobs{gap:6px}}
+@media (max-width:380px){.tile span{font-size:13px}.week{gap:4px}.day{padding:7px 5px}.day strong{font-size:17px}}
+.by{font-size:15px;font-weight:600;color:var(--text);margin:6px 0 2px;line-height:1.35}.by .g{color:var(--green)}
+.nojs{margin:14px;padding:16px;border-radius:14px;background:#0b1f4a;box-shadow:0 0 0 2px #35f0a0 inset;color:#fff;font-size:17px;line-height:1.45;text-align:center}
+.nojs a{display:block;margin-top:10px;padding:14px;border-radius:12px;background:#35f0a0;color:#03231a;font-weight:800;text-decoration:none}
+.slow{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0b1f4a;box-shadow:0 0 0 2px #5cc8ff inset;color:#fff;font-size:16px;line-height:1.45}
+.slow a{color:#35f0a0;font-weight:800}
+@media (max-width:600px){.app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
+.calc{display:grid;gap:8px;margin-top:8px;padding:12px;border-radius:16px;background:rgba(11,31,74,.75);box-shadow:0 0 0 1.5px var(--line) inset}
+.crow{display:flex;align-items:center;gap:10px}.crow span{flex:1;font-size:15px;font-weight:700;color:var(--text)}
+.crow button{width:44px;height:44px;border-radius:12px;font-size:22px;font-weight:800;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset;background:transparent}
+.crow b{min-width:34px;text-align:center;font-size:20px;color:var(--green);font-variant-numeric:tabular-nums}
+.cout{margin-top:4px;padding:10px 12px;border-radius:12px;background:#0b1f4a;box-shadow:0 0 0 1.5px var(--green) inset;font-size:16px;color:#fff;line-height:1.4}
+.cout strong{color:var(--green);font-size:22px}.cout small{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.share .tbtn{min-height:44px;font-size:14px}.share span{font-size:14px;color:var(--green);font-weight:700}
+#copyLink{min-height:34px}
+@media (max-width:380px) and (max-height:700px){#subl{display:none}.top h1{font-size:25px}}
+@media (min-width:900px){.by{font-size:17px}}
+.job>span{padding-right:12px}
+.gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<noscript><div class="nojs"><b>Get your first job free.</b><br>Email Randy Turner and say which paperwork job you want set up.<a href="mailto:randy.turner@cpmgdata.com?subject=Free%20first%20job%20request">Email Randy for my free job</a></div></noscript>
 <div class="app">
   <div class="bar">
     <div class="brand"><i></i>ClearPoint Media Group</div>
@@ -358,12 +383,13 @@ body.s2 #toMaster{display:none}
     <div class="top">
       <div>
         <h1>Your paperwork, <em>done and kept running.</em></h1>
+        <p class="by">Set up for you by <b>Randy Turner</b>, ClearPoint Media Group. <b class="g">Your first job is free.</b></p>
         <p class="sub" id="subl">Quotes, bills and the Monday numbers go out by themselves. <b>Less paperwork on the weekend.</b></p>
       </div>
     </div>
 
     <div class="sec" style="margin-top:10px"><h2 id="forYou">Set up for your business</h2><small>tap one to see just what goes out</small></div>
-    <div class="mbar" id="mbar"><span><b>Master view.</b> Only you see this row of business types.</span><button class="tbtn" id="asPro">See it as a client</button></div>
+    <div class="mbar" id="mbar"><span><b>Master view.</b> Only you see this row of business types.</span><button class="tbtn" id="asPro">See it as a client</button><button class="tbtn" id="copyLink" type="button">Copy this client link</button></div>
     <div class="chips" id="chips" role="group" aria-label="Your kind of business"></div>
     <div class="kinds" id="kinds"></div>
     <div class="jobs" id="jobs"></div>
@@ -409,9 +435,9 @@ body.s2 #toMaster{display:none}
             </circle>
             <rect x="-62" y="-44" width="124" height="80" rx="10" fill="#0b1f4a" stroke="#5cc8ff" stroke-width="2"/>
             <rect x="-54" y="-36" width="108" height="56" rx="6" fill="#061230" stroke="#1f3d7a"/>
-            <text class="mtx" x="0" y="-17" text-anchor="middle" font-size="11" fill="#5cc8ff" letter-spacing="1">YOUR OFFICE</text>
+            <text class="mtx" x="0" y="-17" text-anchor="middle" font-size="13" fill="#5cc8ff" letter-spacing=".8">YOUR OFFICE</text>
             <text class="mtx" id="scrT" x="0" y="2" text-anchor="middle" font-size="13" fill="#35f0a0">Ready</text>
-            <text class="mtx" id="scrS" x="0" y="15" text-anchor="middle" font-size="9.5" fill="#a6b9da">nobody typing</text>
+            <text class="mtx" id="scrS" x="0" y="16" text-anchor="middle" font-size="13" fill="#a6b9da">nobody typing</text>
             <path d="M-14 36 L-20 50 H20 L14 36 Z" fill="#0b1f4a" stroke="#5cc8ff" stroke-width="1.5"/>
             <circle id="lamp" cx="50" cy="-36" r="4" fill="#35f0a0"/>
           </g>
@@ -432,17 +458,21 @@ body.s2 #toMaster{display:none}
       </div>
       <div class="feed">
         <div class="ft">What just happened <em>newest on top</em></div>
-        <ul id="feed"><li class="empty">Watch the map. Things start in a second.</li></ul>
+        <ul id="feed" aria-live="polite"><li class="empty">Watch the map. Things start in a second.</li></ul>
       </div>
     </div>
 
     <div class="sec"><h2>Tonight's numbers</h2><small>tap a number to see the list</small></div>
     <div class="tiles" id="tiles"></div>
 
+    <div class="sec"><h2>Your week, roughly</h2><small>tap + or &minus; to match your week</small></div>
+    <div class="calc" id="calc"></div>
+
     <div class="sec"><h2>A sample week</h2><small>made-up numbers: jobs done each night</small></div>
     <div class="week" id="week"></div>
 
     <p class="fine">Randy sets it up in your own Gmail and Google Sheets, tests it, and fixes it if it ever breaks. You approve each change first. No new app to learn. Demo: names and numbers are made up.</p>
+    <div class="share"><button class="tbtn" id="shareB" type="button">&#8599; Send this page to someone</button><span id="shareMsg" role="status"></span></div>
   </section>
 
   <!-- SCREEN 2: your free first job (same request path as live v4.5) -->
@@ -451,16 +481,17 @@ body.s2 #toMaster{display:none}
       <button class="back" id="back">&#8249; Back</button>
       <div class="free">Get your first job <em>free.</em></div>
       <p class="pickd hide" id="pickd"></p>
-      <p class="sub">One chore, set up for you. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
+      <p class="sub">One job, set up for you: the paperwork chore you like least. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
       <form class="ask" id="ask" novalidate>
         <div class="ct">Pick the one you want set up <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
-        <div class="picks" id="picks" role="group" aria-label="Pick a chore"></div>
-        <label class="hide" id="lChore">Tell me the chore<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
+        <div class="picks" id="picks" role="group" aria-label="Pick a job"></div>
+        <label class="hide" id="lChore">Tell me the job<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
         <label>&#9998; Type your name and business here <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
         <label id="lContact"><span id="tContact">&#9998; Type your email or phone here, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="email" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert" style="font-size:16px;font-weight:800;color:#fff;border:2px solid #5cc8ff;border-radius:12px;padding:10px 12px;background:#0b1f4a"></p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
+        <p class="slow hide" id="slow" role="status"><b>Still sending. This can take up to a minute.</b> Please keep this page open and do not tap again. If you would rather, email Randy at <a href="mailto:randy.turner@cpmgdata.com">randy.turner@cpmgdata.com</a>.</p>
         <p class="note">One tap. <b>Randy gets it and emails you back.</b></p>
       </form>
       <div class="sent got hide" id="practice" role="status" tabindex="-1">
@@ -470,6 +501,7 @@ body.s2 #toMaster{display:none}
       <div class="sent got hide" id="got" role="status" tabindex="-1">
         <b>&#10004; Got it. Your free job request is in.</b>
         Randy reads every request and writes back from randy.turner@cpmgdata.com. You do not need to do anything else.
+        <span class="gotme hide" id="gotme"></span>
       </div>
       <div class="sent hide" id="sent" role="alert" tabindex="-1">
         <b>That did not go through from this page.</b>
@@ -500,11 +532,17 @@ body.s2 #toMaster{display:none}
 </div></div>
 
 <script>
-/* CPMG_LiveBoard_Demo v5.4 (Dec 15, 2026, 2:38 AM ET). Plain JS, no libraries. */
+/* v7.0 safety net (Nora): if the page code below fails to start, the free-job button still opens an email to Randy. */
+setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go');if(!g)return;
+  g.onclick=function(){location.href='mailto:randy.turner@cpmgdata.com?subject=Free%20first%20job%20request&body='+encodeURIComponent('Hi Randy,\n\nI would like my free first job.\n\nPlease email me back.\n')}},2500);
+</script>
+<script>
+/* CPMG_LiveBoard_Demo v7.0 (Dec 15, 2026, 10:25 PM ET). Plain JS, no libraries. */
 (function(){
   'use strict';
   var $=function(id){return document.getElementById(id)};
   var NS='http://www.w3.org/2000/svg';
+  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---- step counter (same as live v4.5; only with ?r=code from an email link) ---- */
   var HIT='https://script.google.com/macros/s/AKfycbwu7z9V0174utwaeMJnhEK41bIJ4N48CtGsPPamAC4QeEKcN3N2fUT-5J7ILup89yzB/exec';
@@ -580,7 +618,7 @@ body.s2 #toMaster{display:none}
      MASTER view = the row of business types, for Randy to check every version. On the real website the client view is the
      rule; master needs #master in the link. A practice copy (not on the website) opens in master view. */
   var ONSITE=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
-  var hs=(location.hash||'').replace('#','').toLowerCase().split(/[-,+]/),WANTM=false;
+  var hs=(location.hash||'').replace('#','').toLowerCase().replace(/real[-_ ]?estate/g,'realestate').replace(/heating[-_ ]?and[-_ ]?air/g,'hvac').split(/[-,+]/),WANTM=false;
   /* the owner's own kind of business, in words, so the page reads as made for them */
   var KIND={hvac:'heating and air',plumbing:'plumbing',electric:'electrical',roofing:'roofing',landscaping:'lawn care',landscape:'lawn care',lawn:'lawn care',land:'lawn care',
     restaurant:'restaurant',cafe:'cafe',bakery:'bakery',food:'food',retail:'shop',store:'shop',shop:'shop',salon:'salon',accounting:'accounting',cpa:'accounting',bookkeeping:'bookkeeping',
@@ -594,16 +632,16 @@ body.s2 #toMaster{display:none}
     'heating and air':{'AC not cooling':'No heat upstairs','AC repair, parts and labor':'Furnace repair, parts and labor','AC repair':'Furnace repair','Leaky water heater':'Furnace not heating','Water heater leak':'Furnace not heating','Water heater, installed':'New furnace, installed','$1,650':'$4,800','water heater':'furnace','Water heater':'New furnace','Drain repair':'Duct cleaning','Drain is slow':'Heat is weak','Panel upgrade':'New AC unit','Roof patch':'Furnace repair','roof patch':'furnace repair'},
     'plumbing':{'Time for your fall check-up':'Get your pipes ready for winter','Want us to look things over before winter?':'Want us to check your pipes and water heater before the first freeze?','Fall check-up':'Winter pipe check','AC repair, parts and labor':'Drain repair, parts and labor','AC not cooling':'Kitchen drain clogged','AC repair':'Drain repair','Drain repair':'Toilet repair','Panel upgrade':'Repipe, one bath','Roof patch':'Faucet repair','roof patch':'faucet repair','Tune-up':'Water heater flush','New thermostat':'New faucet'},
     'electrical':{'Time for your fall check-up':'Time for a fall safety check','Want us to look things over before winter?':'Want us to check your panel and generator before winter storms?','Fall check-up':'Fall safety check','AC repair, parts and labor':'Outlet repair, parts and labor','AC not cooling':'Outlets not working','AC repair':'Outlet repair','Drain repair':'Light install','Drain is slow':'Breaker keeps tripping','Leaky water heater':'Need a car charger','Water heater leak':'Need a car charger','Water heater, installed':'Car charger, installed','water heater':'car charger','Water heater':'Car charger','Roof patch':'Switch repair','roof patch':'switch repair','Tune-up':'Safety check','New thermostat':'New ceiling fan'},
-    'insurance':{'We got your bank statements':'We got your driver license','We got them today. We still need your mileage log.':'We got it today. We still need your current policy page.','Your return':'Your quote','Papers we need for your tax return':'Papers we need for your quote','To finish your return, please send:':'To finish your quote, please send:','Bank statements':'Driver license','Mileage log':'Current policy page',"Last year's return":'List of drivers',
+    'insurance':{'where is my return?':'where is my policy?','Question about my return':'Question about my policy','Due dates':'Renewal dates','Reminders until done':'Reminded before renewal','We got your bank statements':'We got your driver license','We got them today. We still need your mileage log.':'We got it today. We still need your current policy page.','Your return':'Your quote','Papers we need for your tax return':'Papers we need for your quote','To finish your return, please send:':'To finish your quote, please send:','Bank statements':'Driver license','Mileage log':'Current policy page',"Last year's return":'List of drivers',
       'Reminder: estimated tax payment due Jan 15':'Reminder: your policy renews Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your policy renews in 30 days. Reply if anything changed.','4th quarter estimate':'Home, #4471','Payment':'Policy','Due</span><b>Jan 15':'Renews</span><b>Jan 14',
       'Monthly books, November':'Agency fee, November','Monthly books':'Auto policy','Need help with taxes':'Need a home quote','Payroll question':'Add a car to my policy','Tax return':'Home policy','Year-end books':'Business policy','Payroll setup':'Renters policy','Books review':'Policy review','Consult, 1 hour':'Coverage check','Here are my statements':'Here is my license','Do you do payroll?':'Do you do renters?'},
-    'property':{'We got your bank statements':'We got your application','We got them today. We still need your mileage log.':'We got it today. We still need proof of income.','Your return':'Your lease','Papers we need for your tax return':'Papers we need for your lease','To finish your return, please send:':'To finish your lease, please send:','Bank statements':'Proof of income','Mileage log':'Photo ID',"Last year's return":'Signed application',
+    'property':{'where is my return?':'when is my lease ready?','Question about my return':'Question about my lease','Due dates':'Lease dates','Reminders until done':'Before the lease ends','Intake forms':'Rental applications','New clients fill your sheet':'Applicants fill your sheet','We got your bank statements':'We got your application','We got them today. We still need your mileage log.':'We got it today. We still need proof of income.','Your return':'Your lease','Papers we need for your tax return':'Papers we need for your lease','To finish your return, please send:':'To finish your lease, please send:','Bank statements':'Proof of income','Mileage log':'Photo ID',"Last year's return":'Signed application',
       'Reminder: estimated tax payment due Jan 15':'Reminder: your lease ends Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your lease ends in 30 days. Reply to renew or to give notice.','4th quarter estimate':'Unit 4B','Payment':'Lease','Due</span><b>Jan 15':'Ends</span><b>Jan 14',
       'Monthly books, November':'Rent, November','Monthly books':'Lease renewal','Need help with taxes':'Is the 2-bedroom open?','Payroll question':'Repair request','Tax return':'Rent, unit 2A','Year-end books':'Rent, unit 4B','Payroll setup':'Deposit','Books review':'Late fee','Consult, 1 hour':'Application fee','Here are my statements':'Here is my application','Do you do payroll?':'Is the 2-bedroom open?'},
-    'law':{'We got your bank statements':'We got your signed agreement','We got them today. We still need your mileage log.':'We got it today. We still need your intake form.','Your return':'Your file','Papers we need for your tax return':'Papers we need to get started','To finish your return, please send:':'To get started, please send:','Bank statements':'Signed agreement','Mileage log':'Photo ID',"Last year's return":'Intake form',
+    'law':{'where is my return?':'where is my file?','Question about my return':'Question about my case','Due dates':'Signing dates','Reminders until done':'Reminded before they sign','We got your bank statements':'We got your signed agreement','We got them today. We still need your mileage log.':'We got it today. We still need your intake form.','Your return':'Your file','Papers we need for your tax return':'Papers we need to get started','To finish your return, please send:':'To get started, please send:','Bank statements':'Signed agreement','Mileage log':'Photo ID',"Last year's return":'Intake form',
       'Reminder: estimated tax payment due Jan 15':'Reminder: your signing is Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your signing is in 30 days. Reply if anything changed.','4th quarter estimate':'Will signing','Payment':'Visit','Due</span><b>Jan 15':'Date</span><b>Jan 14',
       'Monthly books, November':'Retainer, November','Monthly books':'A will','Need help with taxes':'Need a will','Payroll question':'Lease question','Tax return':'Will','Year-end books':'Estate plan','Payroll setup':'Lease review','Books review':'Contract review','Here are my statements':'Here are my papers','Do you do payroll?':'Do you do wills?'},
-    'real estate':{'We got your bank statements':'We got your signed listing form','We got them today. We still need your mileage log.':'We got it today. We still need a spare key.','Your return':'Your listing','Papers we need for your tax return':'Papers we need to list your home','To finish your return, please send:':'To list your home, please send:','Bank statements':'Signed listing form','Mileage log':'Spare key',"Last year's return":'Home details',
+    'real estate':{'where is my return?':'when do we close?','Question about my return':'Question about my closing','Paper chasing':'Listing papers','Reminded until it is in':'Reminded until signed','Status updates':'Closing updates','Clients stop asking':'Buyers stop asking','Due dates':'Closing dates','Reminders until done':'Reminded before closing','Intake forms':'Showing requests','New clients fill your sheet':'Buyers fill your sheet','We got your bank statements':'We got your signed listing form','We got them today. We still need your mileage log.':'We got it today. We still need a spare key.','Your return':'Your listing','Papers we need for your tax return':'Papers we need to list your home','To finish your return, please send:':'To list your home, please send:','Bank statements':'Signed listing form','Mileage log':'Spare key',"Last year's return":'Home details',
       'Reminder: estimated tax payment due Jan 15':'Reminder: your closing is Jan 14','Your next estimated tax payment is due in one month. Reply if anything changed.':'Your closing is in 30 days. Reply if anything changed.','4th quarter estimate':'14 Oak St','Payment':'Home','Due</span><b>Jan 15':'Closing</span><b>Jan 14',
       'Monthly books, November':'Property care, November','Monthly books':'Selling a home','Need help with taxes':'What is my home worth?','Payroll question':'Can I see 14 Oak St?','Tax return':'Listing photos','Year-end books':'Staging','Payroll setup':'Property care','Books review':'Sign rental','Consult, 1 hour':'Lockbox fee','Here are my statements':'Here is the signed form','Do you do payroll?':'Can I see 14 Oak St?'},
     'roofing':{'Time for your fall check-up':'Get your roof ready for winter','Want us to look things over before winter?':'Want us to check your roof and gutters before the first storm?','Fall check-up':'Fall roof check','AC repair, parts and labor':'Leak repair, parts and labor','AC not cooling':'Roof is leaking','AC repair':'Leak repair','Drain repair':'Gutter repair','Drain is slow':'Shingles missing','Leaky water heater':'Storm damage','Water heater leak':'Storm damage','Water heater, installed':'Roof section, replaced','water heater':'roof','Water heater':'Roof section','Panel upgrade':'Flashing repair','Tune-up':'Roof check','New thermostat':'Gutter cleaning'}
@@ -612,11 +650,12 @@ body.s2 #toMaster{display:none}
     office:[['accounting','Accountant'],['insurance','Insurance'],['property','Rental office'],['law','Law office'],['real estate','Real estate']],staff:[['staffing','Staffing']],
     food:[['restaurant','Restaurant'],['cafe','Cafe'],['bakery','Bakery']],shop:[['shop','Shop'],['salon','Salon']]};
   function paintKinds(){var k=$('kinds');k.innerHTML='<span>See one client\'s version:</span>'+(KINDSOF[S.trade]||[]).map(function(x){return '<button data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')}
-  function swap(t){var m=S.trade==='hvac'?SWAPS['heating and air']:(S.trade===MYTRADE&&!MASTER&&SWAPS[MYKIND]);if(!m)return t;
+  var SWRX=[];function swap(t){var m=S.trade==='hvac'?SWAPS['heating and air']:(S.trade===MYTRADE&&!MASTER&&SWAPS[MYKIND]);if(!m)return t;
+    for(var c=0;c<SWRX.length;c++)if(SWRX[c][0]===m)return String(t).replace(SWRX[c][1],function(k){return m[k]});
     var keys=Object.keys(m).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')});
-    return String(t).replace(new RegExp(keys.join('|'),'g'),function(k){return m[k]})}
+    var rx=new RegExp(keys.join('|'),'g');SWRX.push([m,rx]);return String(t).replace(rx,function(k){return m[k]})}
   var MASTER=WANTM||!ONSITE;
-  function setMode(m){var was=MASTER;MASTER=m;if(was!==m&&typeof play==='function'&&SPOT)play();if(typeof JOBS!=='undefined'&&JOBS){var o=OPEN;paintJobs()}document.body.classList.toggle('pro',!m);var tm=$('toMaster');if(tm)tm.classList.toggle('hide',m||ONSITE&&!WANTM)}
+  function setMode(m){var was=MASTER;MASTER=m;if(was!==m&&typeof play==='function'&&SPOT){if(STARTED)play();else prep()}if(typeof JOBS!=='undefined'&&JOBS){var o=OPEN;paintJobs()}document.body.classList.toggle('pro',!m);var tm=$('toMaster');if(tm)tm.classList.toggle('hide',m||ONSITE&&!WANTM)}
 
   function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
@@ -634,14 +673,14 @@ body.s2 #toMaster{display:none}
       el('path',{'class':'hb',d:'M-17 0 L0 -15 L17 0 V16 H-17 Z',fill:'#0b1f4a',stroke:'#5cc8ff','stroke-width':1.8,'stroke-linejoin':'round'},hg);
       el('rect',{x:-4,y:5,width:8,height:11,fill:'#5cc8ff',opacity:.55},hg);
       var t=el('text',{'class':'mtx',y:33,'text-anchor':'middle','font-size':13,fill:'#eef4ff'},hg);t.textContent=M.names[i];
-      var s=el('text',{'class':'mtx',id:'hs'+i,y:47,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},hg);s.textContent=S.trade==='staff'?(i<3?'client':'worker'):(S.trade==='food'?'guest':'client');
+      var s=el('text',{'class':'mtx',id:'hs'+i,y:47,'text-anchor':'middle','font-size':13,fill:'#6f86b3'},hg);s.textContent=S.trade==='staff'?(i<3?'client':'worker'):(S.trade==='food'?'guest':'client');
       hg.addEventListener('click',function(){touched();openHouse(i)});
     });
     var y=el('g',{transform:'translate('+YOU[0]+','+YOU[1]+')',id:'you'},g);
     el('rect',{x:-11,y:-19,width:22,height:36,rx:4,fill:'#0b1f4a',stroke:'#35f0a0','stroke-width':1.8},y);
     el('rect',{x:-7,y:-14,width:14,height:23,rx:1.5,fill:'#0e3a3a'},y);
     var yt=el('text',{'class':'mtx',y:32,'text-anchor':'middle','font-size':13,fill:'#35f0a0'},y);yt.textContent='YOU';
-    var ys=el('text',{'class':'mtx',y:46,'text-anchor':'middle','font-size':10.5,fill:'#6f86b3'},y);ys.textContent='at home';
+    var ys=el('text',{'class':'mtx',y:46,'text-anchor':'middle','font-size':13,fill:'#6f86b3'},y);ys.textContent='at home';
   }
 
   /* ---- numbers ---- */
@@ -690,12 +729,12 @@ body.s2 #toMaster{display:none}
   /* ---- flying things (same moves as the sender screen) ---- */
   function arc(from,to,lift){var mx=(from[0]+to[0])/2,my=Math.min(from[1],to[1])-lift;return function(p){var e=ease(p),a=1-e;return [a*a*from[0]+2*a*e*mx+e*e*to[0],a*a*from[1]+2*a*e*my+e*e*to[1]]}}
   function ring(x,y,color){var r=el('circle',{cx:x,cy:y,r:4,fill:'none',stroke:color,'stroke-width':2.2},$('fly'));var t0=performance.now();(function f(now){var p=Math.min(1,(now-t0)/700);r.setAttribute('r',4+22*p);r.setAttribute('opacity',1-p);if(p<1)requestAnimationFrame(f);else r.remove()})(t0)}
-  function label(text,color){var g=el('g',{},$('fly'));var w=text.length*7.2+18;el('rect',{x:-w/2,y:-38,width:w,height:20,rx:10,fill:'#071634',stroke:color,'stroke-width':1.3},g);var t=el('text',{'class':'mtx',y:-24,'text-anchor':'middle','font-size':11.5,fill:color},g);t.textContent=text;return g}
+  function label(text,color){var g=el('g',{},$('fly'));var w=text.length*8.1+18;el('rect',{x:-w/2,y:-38,width:w,height:20,rx:10,fill:'#071634',stroke:color,'stroke-width':1.3},g);var t=el('text',{'class':'mtx',y:-24,'text-anchor':'middle','font-size':13,fill:color},g);t.textContent=text;return g}
   function flyThing(use,from,to,text,color,id,ms){
     var g=el('g',{},$('fly'));el('use',{href:use},g);var lb=label(text,color);g.appendChild(lb);
     var path=arc(from,to,70+Math.random()*30);
     ring(from[0],from[1],color);
-    return tween(ms||1500,id,function(p){var q=path(p),s=0.85+0.4*Math.sin(p*Math.PI);g.setAttribute('transform','translate('+q[0]+','+q[1]+') scale('+s+')');var hw=(text.length*7.2+18)/2*s+4,dx=Math.max(hw,Math.min(VBW-hw,q[0]))-q[0];lb.setAttribute('transform','translate('+(dx/s)+','+(q[1]<75?58:0)+')')})
+    return tween(RM?300:(ms||1500),id,function(p){var q=path(p),s=0.85+0.4*Math.sin(p*Math.PI);g.setAttribute('transform','translate('+q[0]+','+q[1]+') scale('+s+')');var hw=(text.length*8.1+18)/2*s+4,dx=Math.max(hw,Math.min(VBW-hw,q[0]))-q[0];lb.setAttribute('transform','translate('+(dx/s)+','+(q[1]<75?58:0)+')')})
       .then(function(){g.remove();ring(to[0],to[1],color)},function(e){g.remove();throw e});
   }
   function officePulse(color){ring(OFF[0],OFF[1],color);var l=$('lamp');l.setAttribute('fill',color);setTimeout(function(){l.setAttribute('fill','#35f0a0')},600)}
@@ -762,7 +801,7 @@ body.s2 #toMaster{display:none}
       }
       step(4);screen('All done','see you tomorrow');
       [].forEach.call($('steps').children,function(s){s.classList.remove('on');s.classList.add('did')});
-      $('done').classList.add('on');S.playing=false;hit('d');
+      $('done').classList.add('on');S.playing=false;if(HITS.r)hit('d');
     }catch(e){/* stopped by a newer run */}
   }
 
@@ -775,7 +814,7 @@ body.s2 #toMaster{display:none}
       sent:['Sent or saved','Emails and reports sent from your own Gmail, and lists kept up for you.',function(e){return e.k==='out'||e.k==='rep'}],
       rem:['Reminders','Polite reminders, sent on the right day. Nobody had to chase.',function(e){return e.k==='rem'}],
       ok:['Waiting for your OK','Ready, and waiting for your OK or for its send date. Nothing goes out early.',function(e){return e.k==='ok'}],
-      hrs:['Hours of typing saved','Randy\'s guess at how long each chore takes by hand. Yours may be different.',function(e){return !!e.min}],
+      hrs:['Hours of typing saved','Randy\'s guess at how long each job takes by hand. Yours may be different.',function(e){return !!e.min}],
       typed:['Typed by you','Zero. You were at home. Randy set it up once and keeps it running.',function(){return false}]}[k];
     var rows=S.log.filter(function(x){return T[2](x.ev)}).map(function(x){return [x.time,x.ev.t.split(' · ')[0],k==='hrs'?x.ev.min+' min':(x.ev.t.split(' · ')[1]||'done')]});
     if(k==='typed')rows=[];
@@ -791,9 +830,9 @@ body.s2 #toMaster{display:none}
 
   /* ---- chips, replay, full screen ---- */
   function paintChips(){var c=$('chips');c.innerHTML='';Object.keys(TR).forEach(function(k){var b=document.createElement('button');b.textContent=TR[k].chip;b.className=k===S.trade?'on':'';
-    if(k===S.trade)setTimeout(function(){try{c.scrollLeft=Math.max(0,b.offsetLeft-c.offsetLeft-40)}catch(e){}},0);b.addEventListener('click',function(){touched();MYKIND='';HASK=false;MYTRADE=k;GAVE=true;S.trade=k;paintChips();paintJobs();play()});c.appendChild(b)})}
-  $('replay').addEventListener('click',function(){touched();show(1);play();try{$('map').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}});
-  $('replay2').addEventListener('click',function(){touched();play()});
+    if(k===S.trade)setTimeout(function(){try{c.scrollLeft=Math.max(0,b.offsetLeft-c.offsetLeft-40)}catch(e){}},0);b.addEventListener('click',function(){touched();MYKIND='';HASK=false;MYTRADE=k;GAVE=true;S.trade=k;paintChips();paintJobs();if(STARTED)play();else prep()});c.appendChild(b)})}
+  $('replay').addEventListener('click',function(){touched();show(1);STARTED=true;play();try{$('map').scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}});
+  $('replay2').addEventListener('click',function(){touched();STARTED=true;play()});
   /* v5.2: Full screen fills the screen with the map. Real full screen when the browser allows it;
      inside the Claude app (which blocks it) the map still fills the page. Tap again (Close) to go back. */
   function bigOn(on){var b=document.querySelector('.mapbox');b.classList.toggle('big',on);document.body.classList.toggle('noscroll',on);
@@ -820,7 +859,7 @@ body.s2 #toMaster{display:none}
   function show(n){if(n===2&&!$('s2').classList.contains('on'))hPush();$('s1').classList.toggle('on',n===1);$('s2').classList.toggle('on',n===2);$('foot').classList.toggle('hide',n===2);
     $('replay').classList.toggle('hide',n===2);
     document.body.classList.toggle('s2',n===2);window.scrollTo(0,0);if(n===2)hit('v')}
-  function freshForm(){$('ask').classList.remove('hide');['practice','got','sent','err'].forEach(function(k){$(k).classList.add('hide')});var b=$('claim');b.disabled=false;b.innerHTML='Ask for my free job &#8250;'}
+  function freshForm(){$('ask').classList.remove('hide');['practice','got','sent','err','slow'].forEach(function(k){$(k).classList.add('hide')});var b=$('claim');b.disabled=false;b.innerHTML='Ask for my free job &#8250;'}
   function setPick(label,c){[].forEach.call($('picks').children,function(x){x.classList.toggle('on',c!==null&&x.getAttribute('data-c')===c)});
     $('fChore').value=c||'';$('lChore').classList.toggle('hide',c!=='');
     if(c){$('pickd').textContent='\u2713 Your free job: '+label;$('pickd').classList.remove('hide')}else{$('pickd').classList.add('hide')}}
@@ -838,7 +877,7 @@ body.s2 #toMaster{display:none}
     swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',at:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/>'};
   /* v5.4 round 10: one master page, the cards change with the kind of business (Randy: different businesses, different pains). */
   var SETS={
-    home:[['doc','Quotes','Sent the same night','Quotes sent for me'],
+    home:[['doc','Quotes','Sent the same night, after your OK','Quotes sent for me'],
       ['bell','Bill reminders','For people who still owe','Bill reminders'],
       ['mail','Job requests','All in one list','Job requests into one list'],
       ['swap','Quote follow-ups','When nobody answers','Quote follow-ups'],
@@ -846,7 +885,7 @@ body.s2 #toMaster{display:none}
       ['form','Job forms','Fills your sheet','A form that fills a sheet'],
       ['broom','Client list cleanup','Doubles taken out','Clean up my client list'],
       ['at','Email setup','Your own business name','Business email and domain setup']],
-    land:[['doc','Quotes','Sent the same night','Quotes sent for me'],
+    land:[['doc','Quotes','Sent the same night, after your OK','Quotes sent for me'],
       ['form','Season sign-ups','Fills your sheet','Season sign-up form'],
       ['bell','Bill reminders','For people who still owe','Bill reminders'],
       ['swap','Quote follow-ups','When nobody answers','Quote follow-ups'],
@@ -895,7 +934,8 @@ body.s2 #toMaster{display:none}
     staff:'Timesheet reminders, client sign-off and new worker forms run by themselves. <b>Less chasing on Friday.</b>',
     food:'Catering requests, follow-ups and supplier invoices get handled for you. <b>You stay in the kitchen.</b>',
     shop:'Reorder lists, special orders and the weekly numbers are done for you. <b>You stay with your clients.</b>'};
-  function paintJobs(){closeEx();paintKinds();var hk={law:'law office',property:'rental business',office:'office',restaurant:'restaurant',cafe:'cafe',bakery:'bakery',salon:'salon',shop:'shop'}[MYKIND];$('forYou').textContent='Set up for your '+(((!MASTER)&&HASK)?(hk||MYKIND+' business'):({hvac:'heating and air business',land:'lawn care business',office:'office',staff:'staffing business',food:'restaurant',home:((GAVE||MASTER)?'trade business':'business'),shop:'shop or salon'}[S.trade]||'business'));JOBS=SETS[S.trade]||SETS.home;$('subl').innerHTML=SUBL[S.trade]||SUBL.home;
+  function paintJobs(){closeEx();paintKinds();var hk={law:'law office',property:'rental business',office:'office',restaurant:'restaurant',cafe:'cafe',bakery:'bakery',salon:'salon',shop:'shop'}[MYKIND];$('forYou').textContent='Set up for your '+(((!MASTER)&&HASK)?(hk||MYKIND+' business'):({hvac:'heating and air business',land:'lawn care business',office:'office',staff:'staffing business',food:'restaurant',home:((GAVE||MASTER)?'trade business':'business'),shop:'shop or salon'}[S.trade]||'business'));JOBS=(SETS[S.trade]||SETS.home).map(function(j){return [j[0],swap(j[1]),swap(j[2]),j[3]]});var SUBK={insurance:'Paper chasing, renewal reminders and status updates run by themselves. <b>Less falls through the cracks.</b>',property:'Rental applications, lease reminders and status updates run by themselves. <b>Less falls through the cracks.</b>',law:'Paper chasing, signing reminders and status updates run by themselves. <b>Less falls through the cracks.</b>','real estate':'Listing papers, closing updates and closing date reminders run by themselves. <b>Less falls through the cracks.</b>'};
+    $('subl').innerHTML=((!MASTER&&HASK&&S.trade===MYTRADE&&SUBK[MYKIND])||SUBL[S.trade]||SUBL.home);if(typeof paintCalc==='function')try{paintCalc()}catch(e){}
     $('jobs').innerHTML=JOBS.map(function(j,i){return '<button class="job'+(i===0&&!SEEN?' hint':'')+'" data-j="'+i+'" aria-label="'+j[1]+': see an example"><svg viewBox="0 0 24 24">'+IC[j[0]]+'</svg><span><b>'+j[1]+'</b><small>'+j[2]+'</small></span></button>'}).join('');
     $('picks').innerHTML=JOBS.map(function(j){return '<button type="button" data-c="'+j[3]+'">'+j[1]+'</button>'}).join('')+'<button type="button" data-c="">Something else</button>';}
   /* v5.5 rounds 21-30: an example under every card (Randy, Dec 15, 2:37 AM: "it should exactly show what the job looks like").
@@ -910,7 +950,7 @@ body.s2 #toMaster{display:none}
   var EMAILSET=DM('yourbusiness22@gmail.com','you@yourbusiness.com','Your email on your own business name. Set up with your domain, and it still works in the Gmail app you know.');
   var EX={
     home:[
-      E('Dana Brooks','Your quote: AC repair',['Hi Dana,','Thanks for asking. Here is your quote.'],[['AC repair, parts and labor','$480'],['Total','$480']],'Yes, call me','Made from your price list and sent at 9:46 PM, the same night she asked. You never typed it.'),
+      E('Dana Brooks','Your quote: AC repair',['Hi Dana,','Thanks for asking. Here is your quote.'],[['AC repair, parts and labor','$480'],['Total','$480']],'Yes, call me','Made from your price list. You tapped OK and it went out at 9:46 PM, the same night she asked. You never typed it.'),
       E('Luis Ortega','Friendly reminder: $180 still due',['Hi Luis,','Just a reminder that the bill for the roof patch on Dec 2 is still open.'],[['Roof patch','$180'],['Was due','Dec 7']],'','Goes out by itself 7 days after the bill. Stops the moment he pays.'),
       SH('Job requests',['When','Name','Job','Phone'],[['Mon 9:41 PM','Dana Brooks','AC not cooling','555-0142'],['Tue 7:10 AM','Ray Kim','Water heater leak','555-0187'],['Tue 6:22 PM','Mia Chen','New thermostat','555-0119']],'Every request from email or your form lands in one list. Nothing gets lost in the inbox.'),
       E('Mia Chen','Still want that water heater quote?',['Hi Mia,','I sent your quote on Monday. Want to get on the schedule this week?'],[['Water heater, installed','$1,650']],'Yes, call me','Sent 3 days after a quote with no answer. One nudge, polite, then it stops.'),
@@ -919,7 +959,7 @@ body.s2 #toMaster{display:none}
       CL(['dana brooks · 555 0142','Dana Brooks · 555-0142','SAM CARTER · (555)0163','luis ortega · no phone'],['Dana Brooks · 555-0142','Sam Carter · 555-0163','Luis Ortega · (phone missing)'],'Doubles taken out, names and numbers written the same way, gaps marked.'),
       EMAILSET],
     land:[
-      E('Dana Brooks','Your quote: spring cleanup',['Hi Dana,','Thanks for asking. Here is your quote for the spring cleanup.'],[['Spring cleanup, beds and leaves','$350'],['Total','$350']],'Yes, call me','Sent the same night she asked. No more quotes typed on Sunday.'),
+      E('Dana Brooks','Your quote: spring cleanup',['Hi Dana,','Thanks for asking. Here is your quote for the spring cleanup.'],[['Spring cleanup, beds and leaves','$350'],['Total','$350']],'Yes, call me','Ready the same night she asked. You tapped OK. No more quotes typed on Sunday.'),
       FM('Sign up for the season',[['Name','Mia Chen'],['Address','14 Oak St'],['Service','Mowing, every week']],['Dec 15','Mia Chen','14 Oak St','Weekly mowing'],'Clients sign up on their phone. Each one lands as a row in your season sheet.'),
       E('Luis Ortega','Friendly reminder: $95 still due',['Hi Luis,','Just a reminder that the bill for the hedge trim is still open.'],[['Hedge trim','$95'],['Was due','Dec 7']],'','Goes out by itself 7 days after the bill. Stops when he pays.'),
       E('Mia Chen','Still want your new flower bed?',['Hi Mia,','I sent your quote for the new flower bed. Still want it done?'],[['New flower bed','$1,120']],'Yes, call me','One polite nudge 3 days after a quote with no answer.'),
@@ -973,7 +1013,7 @@ body.s2 #toMaster{display:none}
   function H_SALES(){return ['So you see how the week went without adding up slips.','Every Monday at 7 AM.','Last week\'s sales are added up, day by day, and emailed to you.','You save the sales file from your register each week. The rest is done for you.']}
   var HOW={
     home:[
-      ['So a quote goes out the same night, not on the weekend.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
+      ['So a quote is ready the same night, not on the weekend.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
       H_REM,
       ['So no job request gets lost in your inbox.','A request comes in, by email or your form.','It is added to one list: who, what they need, phone.','You open one list in the morning and call back.'],
       H_FOL,
@@ -982,7 +1022,7 @@ body.s2 #toMaster{display:none}
       H_CLEAN('So every client is in your list one time, written right.'),
       H_MAIL],
     land:[
-      ['So a quote goes out the same night, not typed on Sunday.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
+      ['So a quote is ready the same night, not typed on Sunday.','A client asks for a price, by email or your form.','The quote is written from your price list and waits for you.','Tap OK and it goes from your own email. Nothing sends until you do.'],
       ['So spring sign-ups do not pile up as texts and calls.','A client fills a short sign-up form on their phone.','They land as a new row in your season sheet.','You plan your routes from one list.'],
       H_REM,H_FOL,
       ['So you do not call 30 people when it rains.','You pick the route and the new day in your list.','Every client on that route gets an email with the new day.','Two picks. That is all.'],
@@ -1052,7 +1092,7 @@ body.s2 #toMaster{display:none}
     var j=JOBS[i],x=(EX[S.trade]||EX.home)[i],cards=$('jobs').children,cols=getComputedStyle($('jobs')).gridTemplateColumns.split(' ').length;
     var after=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);cards[i].classList.add('sel');
     var d=document.createElement('div');d.className='exp';d.setAttribute('role','region');d.setAttribute('aria-label','Example: '+j[1]);
-    d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Close example">&#10005; Close</button></div>'+howHTML((HOW[S.trade]||HOW.home)[i],x)+swap(exHTML(x))+
+    d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Close example">&#10005; Close</button></div>'+swap(howHTML((HOW[S.trade]||HOW.home)[i],x))+swap(exHTML(x))+
       '<button class="cta exgo">Get this job free &#8250;</button><button class="exnext">See the next example &#8250;</button><p class="tiny">Sample names. Your own words and prices go in.</p>';
     cards[after].insertAdjacentElement('afterend',d);
     d.querySelector('.exx').addEventListener('click',closeEx);
@@ -1155,8 +1195,8 @@ body.s2 #toMaster{display:none}
   $('picks').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     var c=b.getAttribute('data-c');setPick(b.textContent,c);$('err').classList.add('hide');if(!c)$('fChore').focus()});
   function sendAsk(chore,name,contact,done){
-    var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(t2);done(ok)}
-    var tm=setTimeout(function(){end(false)},30000),t2=setTimeout(function(){if(!fin){try{$('claim').textContent='Still sending...'}catch(e){}}},8000);
+    var fin=false;function end(ok){if(fin)return;fin=true;clearTimeout(tm);clearTimeout(t2);clearTimeout(t3);done(ok)}
+    var tm=setTimeout(function(){if(!fin)done('slow')},30000),t3=setTimeout(function(){end('lost')},120000),t2=setTimeout(function(){if(!fin){try{$('claim').textContent='Still sending...'}catch(e){}}},8000);
     if(!HIT||!window.fetch){end(false);return}
     var q=function(k,v){return '&'+k+'='+encodeURIComponent(v)};
     var u=HIT+'?t=q'+q('r',REF)+q('chore',chore)+q('name',name)+q('contact',contact)+q('hp',$('fHp').value)+q('x',Date.now());
@@ -1179,25 +1219,55 @@ body.s2 #toMaster{display:none}
     $('err').classList.add('hide');$('sent').classList.add('hide');
     if(!chore)chore='Not picked yet. Ask me.';
     var subj='Free first job request'+(name?' - '+name:'');
-    var body='Hi Randy,\n\nI would like my free first job.\n\nThe chore: '+chore+'\n'+(name?'Me: '+name+'\n':'')+(contact?'Reach me at: '+contact+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
+    var body='Hi Randy,\n\nI would like my free first job.\n\nThe job: '+chore+'\n'+(name?'Me: '+name+'\n':'')+(contact?'Reach me at: '+contact+'\n':'')+'\nPlease email me back.\n'+(REF?'\nRef: '+REF+'\n':'');
     $('mailto').href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
     hit('f');
     BUSY=true;var btn=$('claim');btn.disabled=true;btn.textContent='Sending your request...';
     sendAsk(chore,name,contact,function(ok){
-      BUSY=false;btn.disabled=false;if(!$('s2').classList.contains('on'))show(2);
-      if(ok){$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
+      if(ok==='slow'){btn.textContent='Still sending... please wait';var sl=$('slow');if(sl)sl.classList.remove('hide');return}
+      if(ok==='lost'){BUSY=false;btn.disabled=false;btn.innerHTML='Ask for my free job &#8250;';var sl2=$('slow');if(sl2)sl2.innerHTML='<b>No answer from the mail system yet.</b> Your request may already be in. To be safe, email Randy at <a href="'+$('mailto').href+'">randy.turner@cpmgdata.com</a>. Please do not tap the button again.';return}
+      BUSY=false;btn.disabled=false;var sl3=$('slow');if(sl3)sl3.classList.add('hide');if(!$('s2').classList.contains('on'))show(2);
+      if(ok){var gm=$('gotme'),bits=[];if(chore&&chore.indexOf('Not picked')<0)bits.push('Your job: '+chore+'.');if(contact)bits.push('He will write to '+contact+'.');gm.textContent=bits.join(' ');gm.classList.toggle('hide',!bits.length);$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
       else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus()}catch(e){}}
     });
   });
   $('copy').addEventListener('click',function(){var b=this;function ok(){b.textContent='Copied'}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TO).then(ok,function(){})}else{ok()}});
 
-  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(OPEN>=0)openEx(OPEN,true);if(layout())play()},300)});
+  /* v7.0 round 4 (Kit): "Your week, roughly". The owner sets 3 counts; the page shows hours of typing a week.
+     Uses the same minutes as the map (Randy's guess). No money, no promise. */
+  var CALC={home:['Quotes','Bills','Reminders'],hvac:['Quotes','Bills','Tune-up reminders'],land:['Quotes','Bills','Reminders'],
+    office:['Paper requests','Status updates','Due date reminders'],staff:['Timesheets chased','Invoices','Rate quotes'],
+    food:['Catering quotes','Supplier orders','Deposit reminders'],shop:['Booking replies','Special orders','Reminders']},CMIN=[20,15,10],CV=[10,10,10];
+  function paintCalc(){var L=CALC[S.trade]||CALC.home,c=$('calc');if(!c)return;
+    c.innerHTML=L.map(function(n,i){return '<div class="crow"><span>'+esc(swap(n))+' a week</span><button type="button" data-i="'+i+'" data-d="-1" aria-label="Fewer '+esc(n)+'">&minus;</button><b id="cv'+i+'">'+CV[i]+'</b><button type="button" data-i="'+i+'" data-d="1" aria-label="More '+esc(n)+'">+</button></div>'}).join('')+'<div class="cout" id="cout"></div>';calcOut()}
+  function calcOut(){var m=CV[0]*CMIN[0]+CV[1]*CMIN[1]+CV[2]*CMIN[2],h=Math.round(m/6)/10;var o=$('cout');if(!o)return;
+    var L=(CALC[S.trade]||CALC.home).map(function(x){return swap(x).toLowerCase()});o.innerHTML='That is about <strong>'+h+' hours</strong> of typing a week that could run by itself.<small>Randy\'s guess: '+L[0]+' 20 minutes each, '+L[1]+' 15, '+L[2]+' 10. Yours may be different.</small>'}
+  if($('calc'))$('calc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;touched();var i=+b.getAttribute('data-i');CV[i]=Math.max(0,Math.min(200,CV[i]+(+b.getAttribute('data-d'))*(CV[i]>=20?5:1)));$('cv'+i).textContent=CV[i];calcOut()});
+  /* v7.0 round 4 (Kit): send this page to a partner or office manager. The link keeps their business but drops the email code,
+     so a forwarded copy does not count as the owner's clicks. */
+  function cleanLink(){var k=(MYKIND||'').replace(/ /g,'');var h=k?('#'+({'heatingandair':'hvac','lawncare':'landscaping'}[k]||k)):('#'+({home:'trades',land:'landscaping',food:'restaurant',staff:'staffing',shop:'shop'}[S.trade]||S.trade));
+    return 'https://clearpointmediagroup.github.io/tech/try/'+h}
+  function copyText(t,ok){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){window.prompt('Copy this link:',t)})}else{window.prompt('Copy this link:',t)}}
+  if($('shareB'))$('shareB').addEventListener('click',function(){touched();var u=cleanLink();
+    if(navigator.share){navigator.share({title:'ClearPoint: paperwork done and kept running',url:u}).catch(function(){})}else copyText(u,function(){$('shareMsg').textContent='Link copied. Paste it in a text or email.'})});
+  if($('copyLink'))$('copyLink').addEventListener('click',function(){var b=this;copyText(cleanLink(),function(){b.textContent='Copied'; setTimeout(function(){b.textContent='Copy this client link'},1800)})});
+  /* v7.0 (Dev, round 2): on a phone the map sat half below the screen and the sample night played where nobody saw it.
+     Now the night waits until most of the map is on screen, then plays. Reduce-motion users get short, still moves. */
+  var STARTED=false;
+  function prep(){layout();S.run++;M=nightFor(S.trade);drawHouses();paintTiles();paintBig();paintWeek(0,M.ev.length);
+    $('feed').innerHTML='<li class="empty">The sample night starts when the map is on your screen.</li>'}
+  function startWhenSeen(){
+    if(RM)[].forEach.call(document.querySelectorAll('#map animate,#map animateTransform'),function(a){a.remove()});
+    if(!('IntersectionObserver' in window)){STARTED=true;play();return}
+    prep();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6&&!STARTED){STARTED=true;io.disconnect();play()}})},{threshold:[0,.6,1]});
+    io.observe($('map'))}
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(OPEN>=0)openEx(OPEN,true);if(layout()){if(STARTED)play();else prep()}},300)});
   setMode(MASTER);
   $('kinds').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;MYKIND=b.getAttribute('data-k');HASK=true;MYTRADE=S.trade;setMode(false);window.scrollTo(0,0)});
   $('asPro').addEventListener('click',function(){setMode(false);window.scrollTo(0,0)});
   $('toMaster').addEventListener('click',function(){MYKIND='';HASK=false;setMode(true)});
-  paintChips();play();
+  paintChips();paintCalc();startWhenSeen();window.CPMG_OK=true;
 })();
 </script>
 </body>
