@@ -22,6 +22,10 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.7 (Dec 16, 2026, 12:30 AM ET): round 25, simplify (Randy: "keep cleaning, refining, and simplifying"). "A sample week" hidden
+    (two "week" sections confused; the calculator stays); shorter fine print, done banner, free-job lines, box labels, password line.
+  v7.6 (Dec 16, 2026, 12:27 AM ET): round 24. Email visitors: contact label reads plainly; "Got it" says where Randy writes back;
+    the "Sample" tag is hidden on the free-job screen (the request there is real).
   v7.5 (Dec 16, 2026, 12:20 AM ET): rounds 21-23. With an example open, the sticky green button stays on screen and reads
     "Get this job free" (it picks that job); the example's own green button is hidden, so still one green button. Email visitors
     landing on an example (#see) see the free-job button at once, also on small phones.
@@ -385,6 +389,7 @@ body.s2 #toMaster{display:none}
 .exx{font-size:16px!important;color:#fff!important;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset!important}
 .fsb{font-size:15px!important;min-height:40px}
 :focus-visible{outline:3px solid #35f0a0;outline-offset:2px}
+body.s2 #liveTag{display:none}
 .gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -465,7 +470,7 @@ body.s2 #toMaster{display:none}
           <g id="fly"></g>
         </svg>
         <div class="bign" id="bign"></div>
-        <div class="done" id="done"><span><b>&#10004; All done tonight.</b><small>You typed nothing. The daily jobs run again tomorrow. (Sample names.)</small></span><button class="tbtn" id="replay2">&#8635; Replay</button></div>
+        <div class="done" id="done"><span><b>&#10004; All done tonight.</b><small>You typed nothing. (Sample names.)</small></span><button class="tbtn" id="replay2">&#8635; Replay</button></div>
       </div>
 
       <div class="under">
@@ -489,10 +494,10 @@ body.s2 #toMaster{display:none}
     <div class="sec"><h2>Your week, roughly</h2><small>tap + or &minus; to match your week</small></div>
     <div class="calc" id="calc"></div>
 
-    <div class="sec"><h2>A sample week</h2><small>made-up numbers: jobs done each night</small></div>
-    <div class="week" id="week"></div>
+    <div class="sec hide" id="weekH"><h2>A sample week</h2><small>made-up numbers: jobs done each night</small></div>
+    <div class="week hide" id="week"></div>
 
-    <p class="fine">Randy sets it up in your own Gmail and Google Sheets, tests it, and fixes it if it ever breaks. You approve each change first. No new app to learn. Demo: names and numbers are made up.</p>
+    <p class="fine">Randy sets it up in your own Gmail and Google Sheets and keeps it running. You OK each change first. Names and numbers here are made up.</p>
     <div class="share"><button class="tbtn" id="shareB" type="button">&#8599; Send this page to someone</button><span id="shareMsg" role="status"></span></div>
   </section>
 
@@ -502,13 +507,13 @@ body.s2 #toMaster{display:none}
       <button class="back" id="back">&#8249; Back</button>
       <div class="free">Get your first job <em>free.</em></div>
       <p class="pickd hide" id="pickd"></p>
-      <p class="sub">One job, set up for you: the paperwork chore you like least. Up to 1 hour of work. <b>You pay nothing for it.</b></p>
+      <p class="sub">One paperwork chore, set up for you. Up to 1 hour of work. <b>Free.</b></p>
       <form class="ask" id="ask" novalidate>
         <div class="ct">Pick the one you want set up <small style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.85">(you can skip this)</small></div>
         <div class="picks" id="picks" role="group" aria-label="Pick a job"></div>
         <label class="hide" id="lChore">Tell me the job<textarea id="fChore" rows="2" placeholder="Example: every night I type up quotes"></textarea></label>
-        <label>&#9998; Type your name and business here <small>(you can skip this)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
-        <label id="lContact"><span id="tContact">&#9998; Type your email or phone here, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="Example: you@yourbusiness.com"></label>
+        <label>&#9998; Your name and business <small>(optional)</small><input id="fName" autocomplete="organization" placeholder="Example: Pat, Pat's Plumbing"></label>
+        <label id="lContact"><span id="tContact">&#9998; Your email or phone, so Randy can write back</span><input id="fContact" autocomplete="email" inputmode="text" autocapitalize="off" spellcheck="false" placeholder="Example: you@yourbusiness.com"></label>
         <input id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <p class="err hide" id="err" role="alert" style="font-size:16px;font-weight:800;color:#fff;border:2px solid #5cc8ff;border-radius:12px;padding:10px 12px;background:#0b1f4a"></p>
         <button class="cta" type="submit" id="claim">Ask for my free job &#8250;</button>
@@ -536,7 +541,7 @@ body.s2 #toMaster{display:none}
         <p class="how"><span><b>1</b> Randy emails you back with a plan.</span><span><b>2</b> You say OK. Randy sets it up with you on a video call (Google Meet). You stay signed in and watch.</span><span><b>3</b> It runs by itself. Yours to keep.</span></p>
       </div>
       <button class="back" id="back2" type="button" style="display:block;margin:14px auto 6px">&#8249; Back to the jobs</button>
-      <p class="small" style="font-size:14px;color:#fff"><b>You never give Randy a password.</b> You stay signed in to your own Gmail, you watch, and you say OK to each change. He does not log into your other apps.</p>
+      <p class="small" style="font-size:14px;color:#fff"><b>You never give Randy a password.</b> You stay signed in and OK each change.</p>
     </div>
   </section>
 </div>
@@ -1229,7 +1234,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
      a saved file) is a practice copy: it says so and shows the success screen without sending anything. */
   var REAL=/(^|\.)clearpointmediagroup\.github\.io$/.test(location.hostname);
   if(!REAL){var pn=document.createElement('p');pn.className='note';pn.style.margin='0 0 12px';pn.innerHTML='<b>Practice copy.</b> Nothing is sent from this page.';$('ask').insertBefore(pn,$('ask').firstChild)}
-  if(REF){$('tContact').innerHTML='Randy writes back to the email he wrote you at. Want a different one? Type it here <small>(you can skip this)</small>'}
+  if(REF){$('tContact').innerHTML='Randy will write back to the email address his email went to. Want a different one? Type it here <small>(optional)</small>'}
   var BUSY=false;
   $('fContact').addEventListener('input',function(){$('err').classList.add('hide')});
   $('ask').addEventListener('submit',function(e){e.preventDefault();
@@ -1250,7 +1255,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
       if(ok==='slow'){btn.textContent='Still sending... please wait';var sl=$('slow');if(sl)sl.classList.remove('hide');return}
       if(ok==='lost'){BUSY=false;btn.disabled=false;btn.innerHTML='Ask for my free job &#8250;';var sl2=$('slow');if(sl2)sl2.innerHTML='<b>No answer from the mail system yet.</b> Your request may already be in. To be safe, email Randy at <a href="'+$('mailto').href+'">randy.turner@cpmgdata.com</a>. Please do not tap the button again.';return}
       BUSY=false;btn.disabled=false;var sl3=$('slow');if(sl3)sl3.classList.add('hide');if(!$('s2').classList.contains('on'))show(2);
-      if(ok){var gm=$('gotme'),bits=[];if(chore&&chore.indexOf('Not picked')<0)bits.push('Your job: '+chore+'.');if(contact)bits.push('He will write to '+contact+'.');gm.textContent=bits.join(' ');gm.classList.toggle('hide',!bits.length);$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
+      if(ok){var gm=$('gotme'),bits=[];if(chore&&chore.indexOf('Not picked')<0)bits.push('Your job: '+chore+'.');if(contact)bits.push('He will write to '+contact+'.');else if(REF)bits.push('He will write back to the email address his email went to.');gm.textContent=bits.join(' ');gm.classList.toggle('hide',!bits.length);$('ask').classList.add('hide');$('got').classList.remove('hide');try{$('got').focus()}catch(e){}}
       else{btn.innerHTML='Try again &#8250;';$('sent').classList.remove('hide');try{$('sent').focus()}catch(e){}}
     });
   });
