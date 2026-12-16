@@ -19,6 +19,7 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.1 (Dec 15, 2026, 10:33 PM ET): Randy: the business-type row scrolled sideways, so the types on the right were hidden. It now wraps, all 7 show.
   v7.0 (Dec 15, 2026, 10:25 PM ET): 10 critic rounds (thread "Improve prospect demo, Opus restart"; log in
     /mnt/project-files/demo/ten-rounds/CPMG_Demo_10Rounds_Log.md). Randy Turner named on the first screen; slow send never says
     "did not go through"; email fallback if the code fails; d (watched) only after a real tap; all text 13 px+; the night waits
@@ -101,7 +102,7 @@ h1{font-size:clamp(27px,7.6vw,46px);line-height:1.07;font-weight:800;letter-spac
 h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(53,240,160,.45)}
 .sub{font-size:clamp(14.5px,3.9vw,18px);line-height:1.38;color:var(--muted);margin-top:6px;font-weight:600}
 .sub b{color:var(--text)}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:2px;scrollbar-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:2px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;font-size:13px;font-weight:700;color:var(--muted);padding:7px 11px;border-radius:999px;box-shadow:0 0 0 1.5px var(--line) inset}
 .chips button.on{color:var(--green);background:#0e3a3a;box-shadow:0 0 0 1.5px var(--green) inset,0 0 12px rgba(53,240,160,.3)}
@@ -364,6 +365,7 @@ body.s2 #toMaster{display:none}
 @media (max-width:380px) and (max-height:700px){#subl{display:none}.top h1{font-size:25px}}
 @media (min-width:900px){.by{font-size:17px}}
 .job>span{padding-right:12px}
+.chips button{min-height:40px}
 .gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
