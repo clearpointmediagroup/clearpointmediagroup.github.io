@@ -22,6 +22,9 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.5 (Dec 16, 2026, 12:20 AM ET): rounds 21-23. With an example open, the sticky green button stays on screen and reads
+    "Get this job free" (it picks that job); the example's own green button is hidden, so still one green button. Email visitors
+    landing on an example (#see) see the free-job button at once, also on small phones.
   v7.4 (Dec 15, 2026, 11:58 PM ET): rounds 16-18 (email + demo as one piece). Restaurant "Catering quotes" and staffing "Rate quotes"
     say "Sent the same day, after your OK" (their examples wait for OK); rate-quote sample says "You tap OK". New #see link word opens
     the first example at once (for email draft v1.6's "See what goes out" button; existing links unchanged).
@@ -271,7 +274,7 @@ body.pro .mbar,body.pro #chips,body.pro .kinds{display:none}
 .job.hint{animation:hint 1.6s ease-in-out infinite}
 @keyframes hint{50%{box-shadow:0 0 0 2px var(--green) inset,0 0 18px rgba(53,240,160,.45)}}
 .exnext{display:block;width:100%;margin-top:8px!important;min-height:44px;border-radius:12px;font-size:15px;font-weight:800;color:var(--lb);box-shadow:0 0 0 1.5px var(--lb) inset}
-body.exopen .foot{display:none}
+body.exopen .exgo{display:none}
 .why{font-size:15.5px;line-height:1.35;font-weight:800;color:var(--text)}
 .hw{margin-top:8px;margin-bottom:2px;background:#0a1838;border-radius:10px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 10px 9px}
 .hwt{font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--lb)}
@@ -881,7 +884,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   function setPick(label,c){[].forEach.call($('picks').children,function(x){x.classList.toggle('on',c!==null&&x.getAttribute('data-c')===c)});
     $('fChore').value=c||'';$('lChore').classList.toggle('hide',c!=='');
     if(c){$('pickd').textContent='\u2713 Your free job: '+label;$('pickd').classList.remove('hide')}else{$('pickd').classList.add('hide')}}
-  $('go').addEventListener('click',function(){if(BUSY){show(2);return}freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
+  $('go').addEventListener('click',function(){if(OPEN>=0&&document.querySelector('.exp')){pickJob(OPEN);return}if(BUSY){show(2);return}freshForm();setPick('',null);$('lChore').classList.add('hide');show(2)});
   /* v6.9: a link ending in #free opens the free-job form right away (used by the buttons on the other website pages). */
   if(WANTF)setTimeout(function(){try{$('go').click()}catch(e){}},0);
   /* v7.4: a link with #see (email button "See what goes out") opens the first example right away, so the owner sees what goes out. */
@@ -1106,9 +1109,9 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     return h;
   }
   var OPEN=-1,SEEN=false;
-  function closeEx(){var o=document.querySelector('.exp');if(o)o.remove();[].forEach.call(document.querySelectorAll('.job.sel'),function(b){b.classList.remove('sel')});OPEN=-1;document.body.classList.remove('exopen')}
+  function closeEx(){var o=document.querySelector('.exp');if(o)o.remove();[].forEach.call(document.querySelectorAll('.job.sel'),function(b){b.classList.remove('sel')});OPEN=-1;document.body.classList.remove('exopen');var g=$('go');if(g)g.innerHTML='Get my first job free &#8250;'}
   function openEx(i,quiet){if(!document.querySelector('.exp'))hPush();
-    var same=OPEN===i&&!quiet;closeEx();if(same)return;OPEN=i;SEEN=true;var hn=document.querySelector('.job.hint');if(hn)hn.classList.remove('hint');document.body.classList.add('exopen');
+    var same=OPEN===i&&!quiet;closeEx();if(same)return;OPEN=i;SEEN=true;var hn=document.querySelector('.job.hint');if(hn)hn.classList.remove('hint');document.body.classList.add('exopen');$('go').innerHTML='Get this job free &#8250;';
     var j=JOBS[i],x=(EX[S.trade]||EX.home)[i],cards=$('jobs').children,cols=getComputedStyle($('jobs')).gridTemplateColumns.split(' ').length;
     var after=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);cards[i].classList.add('sel');
     var d=document.createElement('div');d.className='exp';d.setAttribute('role','region');d.setAttribute('aria-label','Example: '+j[1]);
