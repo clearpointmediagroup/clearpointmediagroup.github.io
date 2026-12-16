@@ -19,6 +19,8 @@
     c = page opened, r = first tap on the board, d = one full night played, v = free-job screen, f = free-job tap, q = request.
   All names and numbers are made-up sample data.
   REVISION LOG
+  v7.2 (Dec 15, 2026, 10:37 PM ET): Randy: an obvious Back button on every screen. Client view (from master) has a big
+    "Back to all business types" bar; examples, number lists and full screen say "Back" (were "Close"), all big and bright.
   v7.1 (Dec 15, 2026, 10:33 PM ET): Randy: the business-type row scrolled sideways, so the types on the right were hidden. It now wraps, all 7 show.
   v7.0 (Dec 15, 2026, 10:25 PM ET): 10 critic rounds (thread "Improve prospect demo, Opus restart"; log in
     /mnt/project-files/demo/ten-rounds/CPMG_Demo_10Rounds_Log.md). Randy Turner named on the first screen; slow send never says
@@ -366,6 +368,11 @@ body.s2 #toMaster{display:none}
 @media (min-width:900px){.by{font-size:17px}}
 .job>span{padding-right:12px}
 .chips button{min-height:40px}
+#toMaster{order:9;flex:1 1 100%;font-size:16px;min-height:46px;color:#fff;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset;margin:6px 0 2px}
+.bar{flex-wrap:wrap}
+.sheet h3 button{font-size:16px;min-height:44px;padding:8px 16px;color:#fff;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset}
+.exx{font-size:16px!important;color:#fff!important;background:#0b1f4a;box-shadow:0 0 0 2px var(--lb) inset!important}
+.fsb{font-size:15px!important;min-height:40px}
 .gotme{display:block;margin-top:8px;color:#fff;font-weight:700}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -376,7 +383,7 @@ body.s2 #toMaster{display:none}
   <div class="bar">
     <div class="brand"><i></i>ClearPoint Media Group</div>
     <span class="live" id="liveTag"><i></i>Sample</span>
-    <button class="tbtn hide" id="toMaster">Master</button>
+    <button class="tbtn hide" id="toMaster">&#8249; Back to all business types</button>
     <button class="tbtn" id="replay">&#8635; Replay</button>
   </div>
 
@@ -528,7 +535,7 @@ body.s2 #toMaster{display:none}
 </div></div>
 
 <div class="sheet hide" id="sheet" role="dialog" aria-modal="true"><div class="card">
-  <h3><span id="shT"></span><button id="shX">Close</button></h3>
+  <h3><span id="shT"></span><button id="shX">&#8249; Back</button></h3>
   <p id="shP"></p>
   <ul id="shL"></ul>
 </div></div>
@@ -838,7 +845,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
   /* v5.2: Full screen fills the screen with the map. Real full screen when the browser allows it;
      inside the Claude app (which blocks it) the map still fills the page. Tap again (Close) to go back. */
   function bigOn(on){var b=document.querySelector('.mapbox');b.classList.toggle('big',on);document.body.classList.toggle('noscroll',on);
-    $('fs').innerHTML=on?'&#10005; Close':'&#x26F6; Full screen';$('fs').setAttribute('aria-label',on?'Close full screen':'Full screen')}
+    $('fs').innerHTML=on?'&#8249; Back':'&#x26F6; Full screen';$('fs').setAttribute('aria-label',on?'Back':'Full screen')}
   $('fs').addEventListener('click',function(){touched();var b=document.querySelector('.mapbox'),on=!b.classList.contains('big');
     bigOn(on);if(on)hPush();
     try{if(on){var de=document.documentElement,f=de.requestFullscreen||de.webkitRequestFullscreen;if(f){var r=f.call(de);if(r&&r.catch)r.catch(function(){})}}
@@ -1094,7 +1101,7 @@ setTimeout(function(){if(window.CPMG_OK)return;var g=document.getElementById('go
     var j=JOBS[i],x=(EX[S.trade]||EX.home)[i],cards=$('jobs').children,cols=getComputedStyle($('jobs')).gridTemplateColumns.split(' ').length;
     var after=Math.min(cards.length-1,Math.floor(i/cols)*cols+cols-1);cards[i].classList.add('sel');
     var d=document.createElement('div');d.className='exp';d.setAttribute('role','region');d.setAttribute('aria-label','Example: '+j[1]);
-    d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Close example">&#10005; Close</button></div>'+swap(howHTML((HOW[S.trade]||HOW.home)[i],x))+swap(exHTML(x))+
+    d.innerHTML='<div class="exh"><b>Example: '+esc(j[1])+'</b><span class="smp">Sample</span><button class="exx" aria-label="Back to the jobs">&#8249; Back</button></div>'+swap(howHTML((HOW[S.trade]||HOW.home)[i],x))+swap(exHTML(x))+
       '<button class="cta exgo">Get this job free &#8250;</button><button class="exnext">See the next example &#8250;</button><p class="tiny">Sample names. Your own words and prices go in.</p>';
     cards[after].insertAdjacentElement('afterend',d);
     d.querySelector('.exx').addEventListener('click',closeEx);
