@@ -1,0 +1,3 @@
+# robots.txt v1.4 (Dec 31, 2026): site closed, keep everything out of search engines.
+User-agent: *
+Disallow: /
