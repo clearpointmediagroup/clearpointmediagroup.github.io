@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Recipes page v1.0 (Dec 31, 2026): read-only copy of Randy's Recipe App. -->
+<!-- Recipes page v1.1 (Dec 31, 2026): read-only copy of Randy's Recipe App, now with pictures. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Randy's Recipes</title>
 <style>
 :root{--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a}
@@ -8,6 +8,7 @@ main{max-width:720px;margin:0 auto;padding:18px 16px 50px}h1{color:var(--green);
 input{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:3px solid var(--green);background:var(--panel);color:var(--text);margin-bottom:14px}
 button.card,button.back{font:inherit;text-align:left;width:100%;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
 button.back{width:auto;background:var(--green);color:var(--navy);font-weight:700;margin-bottom:14px}
+.thumb{width:96px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto}.hero{width:100%;border-radius:20px;margin:6px 0 14px;display:block}
 .card b{color:var(--green);display:block}.card small{color:var(--soft)}.e{font-size:36px}
 .facts{display:flex;gap:10px}.facts div{flex:1;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}.facts b{color:var(--tan);display:block;font-size:22px}
 ul,ol{padding-left:26px}li{margin:8px 0}li b{color:var(--tan)}.note{color:var(--soft)}
@@ -22,13 +23,14 @@ function list(){
   var box=el('div');v.appendChild(box);
   function draw(){box.textContent='';var s=q.value.trim().toLowerCase();
     R.filter(function(r){return !s||(r.title+' '+(r.category||'')).toLowerCase().indexOf(s)>=0}).forEach(function(r){
-      var b=el('button','card');b.type='button';b.appendChild(el('span','e',r.emoji||'🍽️'));
+      var b=el('button','card');b.type='button';if(r.pic){var im=el('img','thumb');im.src=r.pic;im.alt='';im.loading='lazy';b.appendChild(im)}else b.appendChild(el('span','e',r.emoji||'🍽️'));
       var d=el('div');d.appendChild(el('b',null,r.title));d.appendChild(el('small',null,r.category||''));b.appendChild(d);
       b.onclick=function(){location.hash=r.id};box.appendChild(b)});}
   q.oninput=draw;draw();}
 function show(r){
   v.textContent='';var b=el('button','back','← All recipes');b.type='button';b.onclick=function(){location.hash=''};v.appendChild(b);
   t.textContent=(r.emoji||'')+' '+r.title;
+  if(r.pic){var hi=el('img','hero');hi.src=r.pic;hi.alt=r.title;v.appendChild(hi)}
   if(r.facts&&r.facts.length){var f=el('div','facts');r.facts.forEach(function(x){var d=el('div');d.appendChild(el('b',null,x.big));d.appendChild(document.createTextNode(x.small));f.appendChild(d)});v.appendChild(f)}
   if(r.intro)v.appendChild(el('p','note',r.intro));
   if(r.ingredients&&r.ingredients.length){v.appendChild(el('h2',null,'🛒 Ingredients'));var u=el('ul');r.ingredients.forEach(function(i){var li=el('li');if(i.amt)li.appendChild(el('b',null,i.amt+' '));li.appendChild(document.createTextNode(i.text||''));u.appendChild(li)});v.appendChild(u)}

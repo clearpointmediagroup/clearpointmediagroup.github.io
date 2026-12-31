@@ -191,7 +191,8 @@
 ],
 "total": "about 25 minutes",
 "version": "Recipe v1.2 · Dec 17, 2026",
-"id": "fettuccine-alfredo"
+"id": "fettuccine-alfredo",
+"pic": "pics/fettuccine-alfredo.jpg"
 },
 {
 "category": "Dessert, Apples",
@@ -384,7 +385,8 @@
 "toppings": [],
 "total": "30 mins + 50 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "apple-crisp"
+"id": "apple-crisp",
+"pic": "pics/apple-crisp.jpg"
 },
 {
 "category": "Sandwich, Bacon",
@@ -529,7 +531,8 @@
 "toppings": [],
 "total": "25 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "avocado-blt"
+"id": "avocado-blt",
+"pic": "pics/avocado-blt.jpg"
 },
 {
 "category": "Salad, Chicken",
@@ -712,7 +715,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "avocado-chicken"
+"id": "avocado-chicken",
+"pic": "pics/avocado-chicken.jpg"
 },
 {
 "category": "Dressing",
@@ -827,7 +831,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "balsamic-vinaigrette"
+"id": "balsamic-vinaigrette",
+"pic": "pics/balsamic-vinaigrette.jpg"
 },
 {
 "category": "Baking, Bread",
@@ -1122,7 +1127,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "banana-bread"
+"id": "banana-bread",
+"pic": "pics/banana-bread.jpg"
 },
 {
 "category": "Beef, Main Dish",
@@ -1376,7 +1382,8 @@
 ],
 "total": "about 1 hour",
 "version": "Recipe v1.5 · Dec 17, 2026",
-"id": "beef-stroganoff"
+"id": "beef-stroganoff",
+"pic": "pics/beef-stroganoff.jpg"
 },
 {
 "category": "Fish, Cajun",
@@ -1543,7 +1550,8 @@
 "toppings": [],
 "total": "1 min + 7 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "blackened-tilapia"
+"id": "blackened-tilapia",
+"pic": "pics/blackened-tilapia.jpg"
 },
 {
 "category": "Dressing",
@@ -1702,7 +1710,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "blue-cheese-dressing"
+"id": "blue-cheese-dressing",
+"pic": "pics/blue-cheese-dressing.jpg"
 },
 {
 "category": "Dessert, Cake",
@@ -1865,7 +1874,8 @@
 "toppings": [],
 "total": "10 mins + 1 hour",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "blueberry-cheesecake"
+"id": "blueberry-cheesecake",
+"pic": "pics/blueberry-cheesecake.jpg"
 },
 {
 "category": "Soup, Cheese",
@@ -2114,7 +2124,8 @@
 "toppings": [],
 "total": "15 mins + 45 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "broccoli-cheese"
+"id": "broccoli-cheese",
+"pic": "pics/broccoli-cheese.jpg"
 },
 {
 "category": "Stew, Pork, Chicken, Main Dish",
@@ -2377,7 +2388,8 @@
 ],
 "total": "about 1 hour 45 minutes",
 "version": "Recipe v1.6 · Dec 17, 2026",
-"id": "brunswick-stew"
+"id": "brunswick-stew",
+"pic": "pics/brunswick-stew.jpg"
 },
 {
 "category": "Chicken, Appetizer",
@@ -2520,7 +2532,8 @@
 "toppings": [],
 "total": "10 mins + 30 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "buffalo-wings"
+"id": "buffalo-wings",
+"pic": "pics/buffalo-wings.jpg"
 },
 {
 "category": "Mexican, Main Dish",
@@ -2709,7 +2722,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "burrito-supreme"
+"id": "burrito-supreme",
+"pic": "pics/burrito-supreme.jpg"
 },
 {
 "category": "Breakfast",
@@ -2800,7 +2814,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "buttermilk-pancakes"
+"id": "buttermilk-pancakes",
+"pic": "pics/buttermilk-pancakes.jpg"
 },
 {
 "category": "Salad",
@@ -2917,7 +2932,8 @@
 "toppings": [],
 "total": "20 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "caesar-salad"
+"id": "caesar-salad",
+"pic": "pics/caesar-salad.jpg"
 },
 {
 "category": "Snack, Dessert",
@@ -3142,7 +3158,8 @@
 ],
 "total": "about 1 hour 45 minutes",
 "version": "Recipe v2.1 · Dec 25, 2026",
-"id": "caramel-popcorn"
+"id": "caramel-popcorn",
+"pic": "pics/caramel-popcorn.jpg"
 },
 {
 "category": "Sauce, BBQ",
@@ -3271,7 +3288,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "carolina-bbq"
+"id": "carolina-bbq",
+"pic": "pics/carolina-bbq.jpg"
 },
 {
 "category": "Beans, Mexican",
@@ -3532,7 +3550,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "charro-beans"
+"id": "charro-beans",
+"pic": "pics/charro-beans.jpg"
 },
 {
 "category": "Salad",
@@ -3709,7 +3728,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "chef-salad"
+"id": "chef-salad",
+"pic": "pics/chef-salad.jpg"
 },
 {
 "category": "Sandwich, Chicken",
@@ -3850,7 +3870,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "chicken-salad"
+"id": "chicken-salad",
+"pic": "pics/chicken-salad.jpg"
 },
 {
 "category": "Chicken, Main Dish",
@@ -3981,7 +4002,8 @@
 "toppings": [],
 "total": "5 mins + 24 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "chicken-thighs"
+"id": "chicken-thighs",
+"pic": "pics/chicken-thighs.jpg"
 },
 {
 "category": "Chicken, Main Dish",
@@ -4249,7 +4271,8 @@
 ],
 "total": "about 55 minutes",
 "version": "Recipe v1.8 · Dec 17, 2026",
-"id": "one-pot-chicken-and-rice"
+"id": "one-pot-chicken-and-rice",
+"pic": "pics/one-pot-chicken-and-rice.jpg"
 },
 {
 "category": "Eggs, Breakfast",
@@ -4484,7 +4507,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "chile-omelet"
+"id": "chile-omelet",
+"pic": "pics/chile-omelet.jpg"
 },
 {
 "category": "Cookies, Dessert",
@@ -4649,7 +4673,8 @@
 "toppings": [],
 "total": "5 mins + 12 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "chocolate-chip"
+"id": "chocolate-chip",
+"pic": "pics/chocolate-chip.jpg"
 },
 {
 "category": "Baking, Breakfast",
@@ -4958,7 +4983,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "cinnamon-rolls"
+"id": "cinnamon-rolls",
+"pic": "pics/cinnamon-rolls.jpg"
 },
 {
 "category": "Sandwich",
@@ -5123,7 +5149,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "club-sandwich"
+"id": "club-sandwich",
+"pic": "pics/club-sandwich.jpg"
 },
 {
 "category": "Salad",
@@ -5340,7 +5367,8 @@
 "toppings": [],
 "total": "25 mins + 5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "cobb-salad"
+"id": "cobb-salad",
+"pic": "pics/cobb-salad.jpg"
 },
 {
 "category": "Baking, Crust",
@@ -5433,7 +5461,8 @@
 "toppings": [],
 "total": "10 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "cookie-crust"
+"id": "cookie-crust",
+"pic": "pics/cookie-crust.jpg"
 },
 {
 "category": "Dressing",
@@ -5604,7 +5633,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "cranberry-vinaigrette"
+"id": "cranberry-vinaigrette",
+"pic": "pics/cranberry-vinaigrette.jpg"
 },
 {
 "category": "Spice Mix",
@@ -5763,7 +5793,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "creole-seasoning"
+"id": "creole-seasoning",
+"pic": "pics/creole-seasoning.jpg"
 },
 {
 "category": "Pizza, Main Dish",
@@ -6022,7 +6053,8 @@
 "toppings": [],
 "total": "30 mins + 35 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "deep-dish"
+"id": "deep-dish",
+"pic": "pics/deep-dish.jpg"
 },
 {
 "category": "Appetizer, Chinese",
@@ -6227,7 +6259,8 @@
 "toppings": [],
 "total": "30 mins + 45 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "egg-rolls"
+"id": "egg-rolls",
+"pic": "pics/egg-rolls.jpg"
 },
 {
 "category": "Drink, Holiday",
@@ -6410,7 +6443,8 @@
 "toppings": [],
 "total": "15 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "eggnog"
+"id": "eggnog",
+"pic": "pics/eggnog.jpg"
 },
 {
 "category": "Marinade, Mexican",
@@ -6545,7 +6579,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "fajita-marinade"
+"id": "fajita-marinade",
+"pic": "pics/fajita-marinade.jpg"
 },
 {
 "category": "Breakfast",
@@ -6684,7 +6719,8 @@
 "toppings": [],
 "total": "5 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "french-toast"
+"id": "french-toast",
+"pic": "pics/french-toast.jpg"
 },
 {
 "category": "Fish, Main Dish",
@@ -6817,7 +6853,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "fried-fish"
+"id": "fried-fish",
+"pic": "pics/fried-fish.jpg"
 },
 {
 "category": "Salsa, Fruit",
@@ -6970,7 +7007,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "fruit-salsa"
+"id": "fruit-salsa",
+"pic": "pics/fruit-salsa.jpg"
 },
 {
 "category": "Drink",
@@ -7099,7 +7137,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "fruit-smoothie"
+"id": "fruit-smoothie",
+"pic": "pics/fruit-smoothie.jpg"
 },
 {
 "category": "Spread, Bread",
@@ -7216,7 +7255,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "garlic-butter"
+"id": "garlic-butter",
+"pic": "pics/garlic-butter.jpg"
 },
 {
 "category": "Chicken, Main Dish",
@@ -7477,7 +7517,8 @@
 "toppings": [],
 "total": "2 hours + 1 hour 30 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "garlic-chicken"
+"id": "garlic-chicken",
+"pic": "pics/garlic-chicken.jpg"
 },
 {
 "category": "Dressing, Japanese",
@@ -7614,7 +7655,8 @@
 "toppings": [],
 "total": "3 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "ginger-dressing"
+"id": "ginger-dressing",
+"pic": "pics/ginger-dressing.jpg"
 },
 {
 "category": "Sauce, Japanese",
@@ -7713,7 +7755,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "ginger-sauce"
+"id": "ginger-sauce",
+"pic": "pics/ginger-sauce.jpg"
 },
 {
 "category": "Salad, Greek",
@@ -7946,7 +7989,8 @@
 "toppings": [],
 "total": "20 mins + 5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "greek-salad"
+"id": "greek-salad",
+"pic": "pics/greek-salad.jpg"
 },
 {
 "category": "Potatoes, Breakfast",
@@ -8069,7 +8113,8 @@
 "toppings": [],
 "total": "15 mins + 15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "hash-browns"
+"id": "hash-browns",
+"pic": "pics/hash-browns.jpg"
 },
 {
 "category": "Chicken, Japanese",
@@ -8306,7 +8351,8 @@
 "toppings": [],
 "total": "15 mins + 15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "hibachi-chicken"
+"id": "hibachi-chicken",
+"pic": "pics/hibachi-chicken.jpg"
 },
 {
 "category": "Shrimp, Japanese",
@@ -8445,7 +8491,8 @@
 "toppings": [],
 "total": "5 mins + 5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "hibachi-shrimp"
+"id": "hibachi-shrimp",
+"pic": "pics/hibachi-shrimp.jpg"
 },
 {
 "category": "Steak, Japanese",
@@ -8578,7 +8625,8 @@
 "toppings": [],
 "total": "10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "hibachi-steak"
+"id": "hibachi-steak",
+"pic": "pics/hibachi-steak.jpg"
 },
 {
 "category": "Chili, Beef, Main Dish",
@@ -8839,7 +8887,8 @@
 ],
 "total": "about 2 1/2 hours",
 "version": "Recipe v1.5 · Dec 17, 2026",
-"id": "bacon-hickory-chili"
+"id": "bacon-hickory-chili",
+"pic": "pics/bacon-hickory-chili.jpg"
 },
 {
 "category": "Pork, Holiday",
@@ -8978,7 +9027,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "honey-ham"
+"id": "honey-ham",
+"pic": "pics/honey-ham.jpg"
 },
 {
 "category": "Sauce",
@@ -9099,7 +9149,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "horseradish-sauce"
+"id": "horseradish-sauce",
+"pic": "pics/horseradish-sauce.jpg"
 },
 {
 "category": "Sauce",
@@ -9220,7 +9271,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "hot-mustard"
+"id": "hot-mustard",
+"pic": "pics/hot-mustard.jpg"
 },
 {
 "category": "Salad",
@@ -9407,7 +9459,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "house-salad"
+"id": "house-salad",
+"pic": "pics/house-salad.jpg"
 },
 {
 "category": "Salad, Japanese",
@@ -9624,7 +9677,8 @@
 "toppings": [],
 "total": "3 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "japanese-salad"
+"id": "japanese-salad",
+"pic": "pics/japanese-salad.jpg"
 },
 {
 "category": "Chicken, Jamaican",
@@ -9959,7 +10013,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "jerk-chicken"
+"id": "jerk-chicken",
+"pic": "pics/jerk-chicken.jpg"
 },
 {
 "category": "Sauce",
@@ -10098,7 +10153,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "lemon-butter"
+"id": "lemon-butter",
+"pic": "pics/lemon-butter.jpg"
 },
 {
 "category": "Dessert, Tart",
@@ -10277,7 +10333,8 @@
 "toppings": [],
 "total": "1 hour + 30 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "lemon-tart"
+"id": "lemon-tart",
+"pic": "pics/lemon-tart.jpg"
 },
 {
 "category": "Cookies, Dessert",
@@ -10462,7 +10519,8 @@
 "toppings": [],
 "total": "30 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "macadamia-cookies"
+"id": "macadamia-cookies",
+"pic": "pics/macadamia-cookies.jpg"
 },
 {
 "category": "Pizza, Italian",
@@ -10731,7 +10789,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "margarita-pizza"
+"id": "margarita-pizza",
+"pic": "pics/margarita-pizza.jpg"
 },
 {
 "category": "Pasta, Main Dish",
@@ -10966,7 +11025,8 @@
 ],
 "total": "about 1 hour",
 "version": "Recipe v1.4 · Dec 17, 2026",
-"id": "simple-italian-style-tomato-sauce-sugo-di-pomodoro"
+"id": "simple-italian-style-tomato-sauce-sugo-di-pomodoro",
+"pic": "pics/simple-italian-style-tomato-sauce-sugo-di-pomodoro.jpg"
 },
 {
 "category": "Beef, Main Dish",
@@ -11220,7 +11280,8 @@
 "toppings": [],
 "total": "10 mins + 1 hour",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "meatloaf"
+"id": "meatloaf",
+"pic": "pics/meatloaf.jpg"
 },
 {
 "category": "Chicken, Main Dish",
@@ -11343,7 +11404,8 @@
 "toppings": [],
 "total": "5 mins + 1 hour",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "mushroom-chicken"
+"id": "mushroom-chicken",
+"pic": "pics/mushroom-chicken.jpg"
 },
 {
 "category": "Sauce, BBQ",
@@ -11552,7 +11614,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "mustard-bbq"
+"id": "mustard-bbq",
+"pic": "pics/mustard-bbq.jpg"
 },
 {
 "category": "Pizza, Main Dish",
@@ -11823,7 +11886,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "new-york-pizza"
+"id": "new-york-pizza",
+"pic": "pics/new-york-pizza.jpg"
 },
 {
 "category": "Soup, Main Dish",
@@ -12116,7 +12180,8 @@
 ],
 "total": "about 1 hour 45 minutes",
 "version": "Recipe v1.6 · Dec 17, 2026",
-"id": "french-onion-soup-with-sourdough-provolone-and-bread-crumb-t"
+"id": "french-onion-soup-with-sourdough-provolone-and-bread-crumb-t",
+"pic": "pics/french-onion-soup-with-sourdough-provolone-and-bread-crumb-t.jpg"
 },
 {
 "category": "Breakfast",
@@ -12245,7 +12310,8 @@
 "toppings": [],
 "total": "5 mins + 15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pancakes"
+"id": "pancakes",
+"pic": "pics/pancakes.jpg"
 },
 {
 "category": "Fish, Main Dish",
@@ -12400,7 +12466,8 @@
 "toppings": [],
 "total": "10 mins + 8 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "parmesan-tilapia"
+"id": "parmesan-tilapia",
+"pic": "pics/parmesan-tilapia.jpg"
 },
 {
 "category": "Dessert, Peaches",
@@ -12587,7 +12654,8 @@
 "toppings": [],
 "total": "30 mins + 50 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "peach-crisp"
+"id": "peach-crisp",
+"pic": "pics/peach-crisp.jpg"
 },
 {
 "category": "Dessert, Pie",
@@ -12738,7 +12806,8 @@
 "toppings": [],
 "total": "35 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "peach-pies"
+"id": "peach-pies",
+"pic": "pics/peach-pies.jpg"
 },
 {
 "category": "Dough, Italian",
@@ -12898,7 +12967,8 @@
 "toppings": [],
 "total": "3 hours + 5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pizza-dough"
+"id": "pizza-dough",
+"pic": "pics/pizza-dough.jpg"
 },
 {
 "category": "Sauce, Italian",
@@ -13077,7 +13147,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pizza-sauce"
+"id": "pizza-sauce",
+"pic": "pics/pizza-sauce.jpg"
 },
 {
 "category": "Pork, Main Dish",
@@ -13212,7 +13283,8 @@
 "toppings": [],
 "total": "5 mins + 2 hours",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pork-ribs"
+"id": "pork-ribs",
+"pic": "pics/pork-ribs.jpg"
 },
 {
 "category": "Spice Mix, BBQ",
@@ -13333,7 +13405,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pork-rub"
+"id": "pork-rub",
+"pic": "pics/pork-rub.jpg"
 },
 {
 "category": "Beef, Main Dish",
@@ -13586,7 +13659,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pot-roast"
+"id": "pot-roast",
+"pic": "pics/pot-roast.jpg"
 },
 {
 "category": "Salad, Side Dish",
@@ -13771,7 +13845,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "potato-salad"
+"id": "potato-salad",
+"pic": "pics/potato-salad.jpg"
 },
 {
 "category": "Cake, Dessert",
@@ -13929,7 +14004,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "pound-cake"
+"id": "pound-cake",
+"pic": "pics/pound-cake.jpg"
 },
 {
 "category": "Pasta, Italian",
@@ -14086,7 +14162,8 @@
 "toppings": [],
 "total": "5 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "puttanesca"
+"id": "puttanesca",
+"pic": "pics/puttanesca.jpg"
 },
 {
 "category": "Beans, Pork, Main Dish, Louisiana",
@@ -14361,7 +14438,8 @@
 ],
 "total": "overnight soak + about 2 hours",
 "version": "Recipe v2.6 · Dec 17, 2026",
-"id": "red-beans-and-rice-on-monday"
+"id": "red-beans-and-rice-on-monday",
+"pic": "pics/red-beans-and-rice-on-monday.jpg"
 },
 {
 "category": "Spice Mix, BBQ",
@@ -14518,7 +14596,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "rib-rub"
+"id": "rib-rub",
+"pic": "pics/rib-rub.jpg"
 },
 {
 "category": "Beef, Main Dish",
@@ -14713,7 +14792,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "roast-beef"
+"id": "roast-beef",
+"pic": "pics/roast-beef.jpg"
 },
 {
 "category": "Salsa, Mexican",
@@ -14878,7 +14958,8 @@
 "toppings": [],
 "total": "30 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "salsa"
+"id": "salsa",
+"pic": "pics/salsa.jpg"
 },
 {
 "category": "Potatoes, Side Dish",
@@ -15035,7 +15116,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "scalloped-potatoes"
+"id": "scalloped-potatoes",
+"pic": "pics/scalloped-potatoes.jpg"
 },
 {
 "category": "Eggs, Breakfast",
@@ -15128,7 +15210,8 @@
 "toppings": [],
 "total": "10 mins + 5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "scrambled-eggs"
+"id": "scrambled-eggs",
+"pic": "pics/scrambled-eggs.jpg"
 },
 {
 "category": "Pasta, Shrimp",
@@ -15295,7 +15378,8 @@
 "toppings": [],
 "total": "10 mins + 20 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "shrimp-alfredo"
+"id": "shrimp-alfredo",
+"pic": "pics/shrimp-alfredo.jpg"
 },
 {
 "category": "Salad",
@@ -15442,7 +15526,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "spinach-salad"
+"id": "spinach-salad",
+"pic": "pics/spinach-salad.jpg"
 },
 {
 "category": "Beef, Main Dish",
@@ -15575,7 +15660,8 @@
 "toppings": [],
 "total": "5 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "steak"
+"id": "steak",
+"pic": "pics/steak.jpg"
 },
 {
 "category": "Dessert",
@@ -15714,7 +15800,8 @@
 "toppings": [],
 "total": "15 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "strawberry-dream"
+"id": "strawberry-dream",
+"pic": "pics/strawberry-dream.jpg"
 },
 {
 "category": "Dessert Sauce",
@@ -15789,7 +15876,8 @@
 "toppings": [],
 "total": "5 mins + 20 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "strawberry-sauce"
+"id": "strawberry-sauce",
+"pic": "pics/strawberry-sauce.jpg"
 },
 {
 "category": "Sauce, Chinese",
@@ -15888,7 +15976,8 @@
 "toppings": [],
 "total": "5 mins + 10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "sweet-and-sour"
+"id": "sweet-and-sour",
+"pic": "pics/sweet-and-sour.jpg"
 },
 {
 "category": "Sauce",
@@ -16003,7 +16092,8 @@
 "toppings": [],
 "total": "15 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "tartar-sauce"
+"id": "tartar-sauce",
+"pic": "pics/tartar-sauce.jpg"
 },
 {
 "category": "Salad, French",
@@ -16218,7 +16308,8 @@
 "toppings": [],
 "total": "10 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "tuna-nicoise"
+"id": "tuna-nicoise",
+"pic": "pics/tuna-nicoise.jpg"
 },
 {
 "category": "Sandwich, Tuna",
@@ -16407,7 +16498,8 @@
 "toppings": [],
 "total": "see steps",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "tuna-sandwich"
+"id": "tuna-sandwich",
+"pic": "pics/tuna-sandwich.jpg"
 },
 {
 "category": "Greens, Side Dish, Southern",
@@ -16738,7 +16830,8 @@
 ],
 "total": "about 1 hour 30 minutes",
 "version": "Recipe v1.8 · Dec 17, 2026",
-"id": "southern-turnip-greens-with-bacon"
+"id": "southern-turnip-greens-with-bacon",
+"pic": "pics/southern-turnip-greens-with-bacon.jpg"
 },
 {
 "category": "Beef, Soup, Main Dish",
@@ -17029,7 +17122,8 @@
 ],
 "total": "about 1 hour 30 minutes",
 "version": "Recipe v1.6 · Dec 17, 2026",
-"id": "vegetable-beef-soup"
+"id": "vegetable-beef-soup",
+"pic": "pics/vegetable-beef-soup.jpg"
 },
 {
 "category": "Salad",
@@ -17216,7 +17310,8 @@
 "toppings": [],
 "total": "20 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "wedge-salad"
+"id": "wedge-salad",
+"pic": "pics/wedge-salad.jpg"
 },
 {
 "category": "Spread",
@@ -17287,7 +17382,8 @@
 "toppings": [],
 "total": "8 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "whipped-butter"
+"id": "whipped-butter",
+"pic": "pics/whipped-butter.jpg"
 },
 {
 "category": "Dessert Topping",
@@ -17380,7 +17476,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "whipped-cream"
+"id": "whipped-cream",
+"pic": "pics/whipped-cream.jpg"
 },
 {
 "category": "Dressing",
@@ -17469,7 +17566,8 @@
 "toppings": [],
 "total": "1 min + 1 min",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "wine-vinaigrette"
+"id": "wine-vinaigrette",
+"pic": "pics/wine-vinaigrette.jpg"
 },
 {
 "category": "Sauce",
@@ -17580,7 +17678,8 @@
 "toppings": [],
 "total": "5 mins",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "wing-sauce"
+"id": "wing-sauce",
+"pic": "pics/wing-sauce.jpg"
 },
 {
 "category": "Sauce, Japanese",
@@ -17739,6 +17838,7 @@
 "toppings": [],
 "total": "5 mins + 2 hours",
 "version": "Recipe v1.2 · Dec 23, 2026",
-"id": "yum-yum-sauce"
+"id": "yum-yum-sauce",
+"pic": "pics/yum-yum-sauce.jpg"
 }
 ]
