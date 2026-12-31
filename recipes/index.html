@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Recipes page v1.0 (Dec 31, 2026): read-only copy of Randy's Recipe App. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Randy's Recipes</title>
+<style>
+:root{--navy:#0b1a33;--panel:#12274a;--line:#24406e;--green:#3fbf6b;--text:#c9f2d3;--soft:#8fc9a0;--tan:#e3c98a}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--text);font:21px/1.45 Verdana,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:18px 16px 50px}h1{color:var(--green);font-size:34px;margin:0 0 12px}h2{color:var(--green);margin:22px 0 8px}
+input{width:100%;font:inherit;padding:14px 16px;border-radius:14px;border:3px solid var(--green);background:var(--panel);color:var(--text);margin-bottom:14px}
+button.card,button.back{font:inherit;text-align:left;width:100%;color:var(--text);background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
+button.back{width:auto;background:var(--green);color:var(--navy);font-weight:700;margin-bottom:14px}
+.card b{color:var(--green);display:block}.card small{color:var(--soft)}.e{font-size:36px}
+.facts{display:flex;gap:10px}.facts div{flex:1;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center}.facts b{color:var(--tan);display:block;font-size:22px}
+ul,ol{padding-left:26px}li{margin:8px 0}li b{color:var(--tan)}.note{color:var(--soft)}
+</style></head><body><main>
+<h1 id="t">📖 Randy's Recipes</h1><div id="v"></div></main>
+<script>
+var R=[],v=document.getElementById('v'),t=document.getElementById('t');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function list(){
+  t.textContent="📖 Randy's Recipes";v.textContent='';
+  var q=el('input');q.type='search';q.placeholder='🔍 Search recipes';v.appendChild(q);
+  var box=el('div');v.appendChild(box);
+  function draw(){box.textContent='';var s=q.value.trim().toLowerCase();
+    R.filter(function(r){return !s||(r.title+' '+(r.category||'')).toLowerCase().indexOf(s)>=0}).forEach(function(r){
+      var b=el('button','card');b.type='button';b.appendChild(el('span','e',r.emoji||'🍽️'));
+      var d=el('div');d.appendChild(el('b',null,r.title));d.appendChild(el('small',null,r.category||''));b.appendChild(d);
+      b.onclick=function(){location.hash=r.id};box.appendChild(b)});}
+  q.oninput=draw;draw();}
+function show(r){
+  v.textContent='';var b=el('button','back','← All recipes');b.type='button';b.onclick=function(){location.hash=''};v.appendChild(b);
+  t.textContent=(r.emoji||'')+' '+r.title;
+  if(r.facts&&r.facts.length){var f=el('div','facts');r.facts.forEach(function(x){var d=el('div');d.appendChild(el('b',null,x.big));d.appendChild(document.createTextNode(x.small));f.appendChild(d)});v.appendChild(f)}
+  if(r.intro)v.appendChild(el('p','note',r.intro));
+  if(r.ingredients&&r.ingredients.length){v.appendChild(el('h2',null,'🛒 Ingredients'));var u=el('ul');r.ingredients.forEach(function(i){var li=el('li');if(i.amt)li.appendChild(el('b',null,i.amt+' '));li.appendChild(document.createTextNode(i.text||''));u.appendChild(li)});v.appendChild(u)}
+  if(r.toppings&&r.toppings.length){v.appendChild(el('h2',null,'🧀 Toppings'));var u2=el('ul');r.toppings.forEach(function(i){u2.appendChild(el('li',null,i.text||''))});v.appendChild(u2)}
+  if(r.steps&&r.steps.length){v.appendChild(el('h2',null,'👩‍🍳 Steps'));var o=el('ol');r.steps.forEach(function(s){var li=el('li');if(s.title)li.appendChild(el('b',null,s.title+'. '));li.appendChild(document.createTextNode(s.text||''));if(s.time)li.appendChild(el('div','note','⏱ '+s.time));o.appendChild(li)});v.appendChild(o)}
+  if(r.notes&&r.notes.length){v.appendChild(el('h2',null,'💡 Tips'));var u3=el('ul');r.notes.forEach(function(n){u3.appendChild(el('li',null,typeof n==='string'?n:(n.text||'')))});v.appendChild(u3)}
+  if(r.history){v.appendChild(el('h2',null,'📜 History'));String(r.history).split('\n').forEach(function(p){if(p.trim())v.appendChild(el('p',null,p))})}
+  window.scrollTo(0,0);}
+function route(){var id=decodeURIComponent(location.hash.slice(1));var r=R.filter(function(x){return x.id===id})[0];r?show(r):list()}
+fetch('recipes.json').then(function(x){return x.json()}).then(function(j){R=j;route()}).catch(function(){v.textContent='Could not load the recipes.'});
+window.addEventListener('hashchange',route);
+</script></body></html>
